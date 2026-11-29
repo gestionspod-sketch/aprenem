@@ -91,7 +91,7 @@ const V6={
   w:`forest;bosc;🌲|desert;desert;🏜️|river;riu;|lake;llac;|island;illa;🏝️|cave;cova;;1|volcano;volcà;🌋|waterfall;cascada/salt d'aigua;;1|ocean;oceà;🌊|coast;costa;;1|hill;turó/puig;;1|valley;vall;;1|storm;tempesta;⛈️|wind;vent;💨|fog;boira;🌫️;1|thunder;tro;;1|lightning;llamp;⚡;1|rubbish/litter/trash/garbage;fems/brossa/escombraries;🗑️|recycle;reciclar;♻️|pollution;contaminació;🏭|save;estalviar;;1|protect;protegir;;1|glass;vidre;;1|plastic bag;bossa de plàstic;🛍️;1|endangered animals/endangered species;animals en perill d'extinció;🐼;1`}
 };
 for(const[id,d]of Object.entries(V6)){const W=vocList(d.w);
- SK[id]={mat:'angles',ab:d.ab,curs:[6],bloc:VC,nom:d.nom,
+ SK[id]={mat:'angles',ab:d.ab,curs:[6],bloc:VC,nom:d.nom,words:W,
   teoria:[`${d.intro}`,'Truc: <b>llegeix la paraula en veu alta, tapa-la i escriu-la</b>. Fixa\'t bé en les lletres que no sonen com en català.',
    tbl(['Anglès','Català'],W.map(w=>[`${w.em?w.em+' ':''}<b>${esc(w.alts.join(' / '))}</b>`,esc(w.ca.join(' / '))]))],
   gen(lv){const w=pick(W.filter(x=>lv>0||!x.h)),toEn=lv===0||Math.random()<.7,en=w.en,ca=w.ca.join(' / '),nw=en.split(' ').length;
