@@ -332,5 +332,25 @@ T('en_will',[
  H('Errors típics')+'El verb de darrere va net: mai '+no('will goes')+', '+no('will to go')+' ni '+no('will went')+'. La negativa és <b>won\'t</b>, no '+no('willn\'t')+'. No facis servir do: mai '+no('Do you will...?')+' → <i>Will you...?</i>',
  H('Truc')+'<b>Will</b> és com una bola de vidre d\'endeví: serveix per endevinar el futur. <b>Going to</b> és com una agenda: hi apuntes els plans.']);
 
+/* =====================================================================
+   UNIT 8 · Celebrations (les festes)
+   ===================================================================== */
+T('en_voc_parade',[
+ H('Per a què serveix')+'Per parlar de festes, carnavals, aniversaris i desfilades: '+ex('The children who wore dragon costumes danced in the parade.','Els infants que duien disfresses de drac varen ballar a la desfilada.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_parade',[['Festes',['carnival','parade','float','funfair','fireworks','celebrate','decorations']],['Disfresses i personatges',['costume','mask','clown','pirate','dragon','witch','ghost','wizard','dancer','musician']],['Aniversaris',['balloon','present','candles']]]),
+ H('Frases útils')+exs([['What are you going to wear for carnival?','Què et posaràs per carnaval?'],['I\'m going to dress up as a pirate.','Em disfressaré de pirata.'],['We watched the fireworks from the beach.','Vàrem mirar els focs artificials des de la platja.'],['Blow out the candles!','Bufa les espelmes!'],['The floats were amazing.','Les carrosses eren increïbles.']]),
+ H('Dress up as')+'Per dir de què et disfresses: <b>dress up as</b> + personatge: <i>She dressed up <b>as</b> a witch.</i> Per dir què porta algú: <b>wear</b> (passat <i>wore</i>): <i>He <b>wore</b> a clown costume.</i>',
+ H('Compte!')+'<b>Costume</b> és la disfressa (no «costum», que és <i>custom</i>). <b>Fireworks</b> sempre va en plural. <b>Present</b> és un regal (també es diu <b>gift</b>) i també vol dir «present» (ara). <b>Fair</b> o <b>funfair</b> és la fira amb atraccions.',
+ H('Errors típics')+'No diguis '+no('disguise of pirate')+' → <i>a pirate costume</i> o <i>dressed up as a pirate</i>. No escriguis '+no('carnaval')+' → <i>carn<b>i</b>val</i>. <b>Wizard</b> és un mag (de contes); un mag que fa trucs és un <i>magician</i>.',
+ H('Truc')+TRUC_VOC+' Descriu la darrera festa del teu poble en tres frases: què hi havia, qui hi anava i de què anaven disfressats.']);
+
+T('en_relative',[
+ H('Què és')+'Els <b>pronoms relatius</b> uneixen dues idees en una sola frase i expliquen de <b>qui</b>, de <b>què</b> o de <b>quin lloc</b> parlam. En català fem servir «que» o «on».',
+ H('La regla')+tb(['Relatiu','Per a...','Exemple'],[['<b>who</b>','persones','A clown is a person <b>who</b> makes people laugh.'],['<b>which</b>','coses i animals','This is the costume <b>which</b> I wore.'],['<b>where</b>','llocs','That\'s the square <b>where</b> the parade starts.'],['<b>that</b>','persones i coses (més informal)','The girl <b>that</b> won is my cousin.']]),
+ H('Exemples')+exs([['A musician is someone who plays music.','Un músic és algú que toca música.'],['I\'ve got a mask which glows in the dark.','Tenc una màscara que brilla a les fosques.'],['This is the street where I live.','Aquest és el carrer on visc.'],['The boy who won the prize is in my class.','El nin que va guanyar el premi és a la meva classe.'],['A dragon is an animal which breathes fire.','Un drac és un animal que treu foc.'],['That\'s the park where we had the party.','Aquest és el parc on vàrem fer la festa.']]),
+ H('Definicions')+'Els relatius van molt bé per fer <b>definicions</b>, com un diccionari: <i>A <b>baker</b> is a person <b>who</b> makes bread.</i> · <i>A <b>fridge</b> is a machine <b>which</b> keeps food cold.</i> · <i>A <b>library</b> is a place <b>where</b> you can read books.</i>',
+ H('Errors típics')+'No facis servir <b>which</b> per a persones: '+no('the girl which won')+' → <i>the girl <b>who</b> won</i>. No facis servir <b>who</b> per a coses: '+no('the mask who I made')+' → <i>the mask <b>which</b> I made</i>. Per als llocs, <b>where</b>, no '+no('which')+'. I no posis «what» com a relatiu: '+no('the costume what I wore')+'.',
+ H('Truc')+'Pregunta-te: és una persona? → <b>who</b> («qui»). És una cosa o un animal? → <b>which</b>. És un lloc? → <b>where</b> («on»).']);
+
 
 })();
