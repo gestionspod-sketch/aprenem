@@ -735,3 +735,9 @@ button.av-chip.on{border-color:var(--pri);background:var(--pri-l)}
 /* Enrere / endavant dins la lliçó */
 .prof-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 @media (max-width:767px){.prof-nav>span{display:none}.prof-nav>button{flex:1 1 140px}}
+
+/* Canvia de tema (pràctica i lliçó triades per l'infant) */
+.canvi5{display:flex;justify-content:center;margin-top:12px}
+.canvi5 .ghost{font-size:15px}
+.ex5 .canvi5{justify-content:flex-end;margin:-6px -6px 6px 0}
+.ex5 .canvi5 .ghost{font-size:13px;padding:6px 14px;min-height:0}
