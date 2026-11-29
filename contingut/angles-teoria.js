@@ -266,5 +266,42 @@ T('en_voc_tech',[
  H('Errors típics')+'No confonguis '+no('an invent')+' → <i>an <b>invention</b></i> (invent és el verb). No escriguis '+no('pasword')+' → <i>pa<b>ss</b>word</i>. No diguis '+no('discharge an app')+' → <i><b>download</b> an app</i>.',
  H('Truc')+TRUC_VOC+' Mira al teu voltant a casa i digues el nom en anglès de cada aparell que vegis.']);
 
+/* =====================================================================
+   UNIT 6 · The environment (el medi ambient)
+   ===================================================================== */
+T('en_voc_energy',[
+ H('Per a què serveix')+'Per dir de què estan fetes les coses, com reciclar-les i com estalviar energia: '+ex('This bottle is made of glass. We should use solar power.','Aquesta botella és de vidre. Hauríem de fer servir energia solar.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_energy',[['Materials',['glass','plastic','cardboard','aluminium','wood','metal']],['Energia',['electricity','solar power','wind power','water']],['Les tres erres i el reciclatge',['reduce','reuse','recycle','bin','waste']],['Cuidar el planeta',['turn off','save energy','pollution']]]),
+ H('Frases útils')+exs([['What\'s it made of? — It\'s made of cardboard.','De què és? — És de cartró.'],['Put the plastic in the yellow bin.','Posa el plàstic al contenidor groc.'],['Turn off the lights when you leave.','Apaga els llums quan surtis.'],['We can reuse this jar.','Podem reutilitzar aquest pot.'],['Wind power is clean energy.','L\'energia eòlica és una energia neta.']]),
+ H('Made of')+'Per dir el material fem servir <b>be made of</b> + material: <i>The table <b>is made of</b> wood.</i> També podem posar el material davant del nom, com un adjectiu: <i>a <b>glass</b> bottle, a <b>plastic</b> bag, a <b>wooden</b> box</i>.',
+ H('Compte!')+'<b>Glass</b> vol dir vidre i també tassó. En britànic s\'escriu <b>aluminium</b> i en americà <b>aluminum</b>. Els materials no es compten: <i>some plastic</i>, no '+no('a plastic')+' (llevat que diguis <i>a plastic bag</i>). <b>Turn off / switch off</b> = apagar; <b>turn on / switch on</b> = encendre.',
+ H('Errors típics')+'No diguis '+no('made by wood')+' → <i>made <b>of</b> wood</i>. No diguis '+no('close the light')+' → <i><b>turn off</b> the light</i>. No escriguis '+no('reciclate')+' → <i>recycle</i>.',
+ H('Truc')+TRUC_VOC+' Recorda les tres erres en ordre: <b>reduce, reuse, recycle</b>.']);
+
+T('en_should',[
+ H('Què és')+'Fem servir <b>should</b> (hauria de) i <b>shouldn\'t</b> (no hauria de) per donar <b>consells</b> o dir el que està bé o malament fer: '+ex('We should recycle paper.','Hauríem de reciclar el paper.'),
+ H('La forma')+tb(['','Forma','Exemple'],[['Afirmativa','subjecte + <b>should</b> + verb','You <b>should</b> walk to school.'],['Negativa','subjecte + <b>shouldn\'t</b> + verb','We <b>shouldn\'t</b> waste water.'],['Pregunta','<b>Should</b> + subjecte + verb...?','<b>Should</b> I turn off the tap?'],['Resposta curta','Yes, ... should. / No, ... shouldn\'t.','Yes, you should.'],['Pregunta amb wh-','wh- + <b>should</b> + subjecte + verb?','<b>What should</b> we do?']])+'<b>shouldn\'t</b> = should not. És igual per a totes les persones.',
+ H('Exemples')+exs([['You should turn off the lights.','Hauries d\'apagar els llums.'],['We shouldn\'t throw rubbish on the beach.','No hauríem de tirar fems a la platja.'],['People should use public transport.','La gent hauria d\'anar en transport públic.'],['You shouldn\'t leave the TV on.','No hauries de deixar la tele encesa.'],['What should we do to save energy? — We should use less electricity.','Què hauríem de fer per estalviar energia? — Hauríem de gastar menys electricitat.'],['You look tired. You should go to bed.','Fas cara de cansat. Hauries d\'anar a dormir.']]),
+ H('Should o must?')+'<b>Should</b> és un consell (és bona idea). <b>Must</b> és una obligació o una norma (s\'ha de fer per força): <i>You <b>should</b> eat fruit.</i> (és un consell) · <i>You <b>must</b> stop at a red light.</i> (és obligatori).',
+ H('Errors típics')+'El verb de darrere va net: mai '+no('should to recycle')+', '+no('she shoulds')+' ni '+no('he should recycles')+'. No facis servir do: mai '+no('Do we should...?')+' ni '+no('don\'t should')+' → <i>Should we...? / shouldn\'t</i>.',
+ H('Truc')+'Should = «el meu consell és...». La <b>l</b> no sona: es pronuncia «xud». Per fer una llista de consells per al planeta, comença cada frase amb <i>We should...</i> o <i>We shouldn\'t...</i>']);
+
+T('en_modal',[
+ H('Què és')+'<b>Can, could, must</b> i <b>should</b> són verbs <b>modals</b>: verbs especials que es posen davant d\'un altre verb per afegir-hi una idea (saber fer, poder, haver de, aconsellar).',
+ H('Per a què serveix cada un')+tb(['Modal','Serveix per...','Exemple'],[['<b>can / can\'t</b>','saber fer, poder, demanar permís','I <b>can</b> swim. <b>Can</b> I go out?'],['<b>could / couldn\'t</b>','saber fer o poder, en el passat','I <b>could</b> read when I was five.'],['<b>must / mustn\'t</b>','obligació / prohibició (norma)','You <b>must</b> wear a helmet. You <b>mustn\'t</b> run.'],['<b>should / shouldn\'t</b>','consell','You <b>should</b> drink water.']]),
+ H('Les regles dels modals')+'1. El verb de darrere va en <b>infinitiu sense to</b>: <i>She can <b>swim</b>.</i><br>2. Són <b>iguals per a totes les persones</b> (sense -s): <i>I can, he can, they can.</i><br>3. La negativa es fa afegint <b>not / n\'t</b>: <i>can\'t, couldn\'t, mustn\'t, shouldn\'t</i>.<br>4. A la pregunta, el modal va <b>primer</b>: <i>Can you...? Should I...?</i> (sense do / does / did).',
+ H('Exemples')+exs([['Penguins can\'t fly.','Els pingüins no poden volar.'],['You must do your homework.','Has de fer els deures.'],['You mustn\'t touch the paintings.','No pots tocar els quadres (està prohibit).'],['We should help at home.','Hauríem d\'ajudar a casa.'],['Could you see the stars last night?','Vares poder veure les estrelles ahir vespre?']]),
+ H('Compte!')+'<b>Mustn\'t</b> vol dir «està prohibit». Si una cosa <b>no cal</b> fer-la, diem <b>don\'t have to</b>: <i>You <b>mustn\'t</b> shout.</i> (no pots cridar) · <i>You <b>don\'t have to</b> come.</i> (no cal que vinguis). <b>Can\'t</b> s\'escriu també <b>cannot</b>, tot junt.',
+ H('Errors típics')+'Mai '+no('can swims')+', '+no('can to swim')+' ni '+no('must to go')+'. Mai '+no('Do you can...?')+' → <i>Can you...?</i> Mai '+no('He musts')+' → <i>He must</i>.',
+ H('Truc')+'Ordena\'ls de més suau a més fort: <b>should</b> (un consell) → <b>must</b> (una norma). I recorda que tots els modals funcionen igual: modal + verb net.']);
+
+T('en_voc_nature',[
+ H('Per a què serveix')+'Per parlar dels paisatges, del temps i de com cuidar el planeta: '+ex('We must protect endangered animals.','Hem de protegir els animals en perill d\'extinció.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_nature',[['Paisatges',['forest','desert','river','lake','island','cave','volcano','waterfall','ocean','coast','hill','valley']],['El temps',['storm','wind','fog','thunder','lightning']],['Cuidar el planeta',['rubbish','recycle','pollution','save','protect','glass','plastic bag','endangered animals']]]),
+ H('Frases útils')+exs([['There\'s a waterfall in the forest.','Hi ha una cascada al bosc.'],['Majorca is an island.','Mallorca és una illa.'],['Don\'t drop litter!','No tiris fems!'],['Plastic bags are bad for the ocean.','Les bosses de plàstic són dolentes per a l\'oceà.'],['Pandas are endangered animals.','Els pandes són animals en perill d\'extinció.']]),
+ H('Noms amb the')+'Els noms propis de rius, mars i oceans porten <b>the</b>: <i>the Ebro, the Mediterranean Sea, the Atlantic Ocean</i>. Els llacs i les muntanyes soles, no: <i>Lake Como, Mount Everest</i>.',
+ H('Compte!')+'<b>Island</b> té una s que no sona («ailand»). <b>Rubbish</b> és britànic; als Estats Units diuen <b>trash</b> o <b>garbage</b>; <b>litter</b> és el fem que es tira a terra. <b>Save</b> vol dir estalviar (energia, aigua) i també salvar.',
+ H('Errors típics')+'No escriguis '+no('iland')+' → <i>i<b>s</b>land</i>. No diguis '+no('a rubbish')+': rubbish no es compta → <i>some rubbish, a piece of rubbish</i>. No confonguis <b>desert</b> (desert) amb <i>dessert</i> (postres, amb dues s).',
+ H('Truc')+TRUC_VOC+' Pensa en un mapa de Mallorca o de Menorca i digues en anglès què hi veus: <i>coast, hills, a cave...</i>']);
 
 })();
