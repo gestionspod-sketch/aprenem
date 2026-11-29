@@ -216,4 +216,26 @@ T('en_quant',[
  H('Errors típics')+'No diguis '+no('How many money')+' → <i>How <b>much</b> money</i>. No diguis '+no('There aren\'t some')+' → <i>There aren\'t <b>any</b></i>. No posis plural als no comptables: '+no('some breads')+' → <i>some bread</i>.',
  H('Truc')+'Si pots posar un número davant (<i>two apples</i>) → <b>many</b>. Si no pots (<i>two milks</i> no!) → <b>much</b>. I <b>any</b> va amb «no» i amb «?».']);
 
+/* =====================================================================
+   UNIT 4 · Music (música)
+   ===================================================================== */
+T('en_voc_instruments',[
+ H('Per a què serveix')+'Per parlar dels instruments, de qui els toca i de com sonen: '+ex('My brother plays the drums very loudly.','El meu germà toca la bateria molt fort.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_instruments',[['Instruments de corda',['guitar','electric guitar','violin','cello','harp']],['Instruments de vent',['flute','recorder','saxophone','trumpet','trombone']],['Percussió i teclat',['drums','cymbals','tambourine','keyboard']],['La música i els músics',['orchestra','band','composer','string','loud','quiet']]]),
+ H('Frases útils')+exs([['I play the guitar.','Toco la guitarra.'],['Can you play the violin?','Saps tocar el violí?'],['She\'s in a band.','És en un grup de música.'],['The orchestra played very quietly.','L\'orquestra va tocar molt fluix.'],['Turn it down! It\'s too loud.','Abaixa-ho! És massa fort.']]),
+ H('Play the + instrument')+'Amb els instruments diem <b>play the</b> + instrument: <i>play <b>the</b> piano, play <b>the</b> drums</i>. Amb els esports, en canvi, no hi ha <i>the</i>: <i>play football</i>. Per dir qui toca, sovint s\'afegeix <b>-ist</b> o <b>-er</b>: <i>guitar<b>ist</b>, violin<b>ist</b>, pian<b>ist</b>, drumm<b>er</b>, trumpet<b>er</b></i>.',
+ H('Compte!')+'<b>Recorder</b> és la flauta dolça (la de l\'escola) i <b>flute</b> és la flauta travessera. <b>Drums</b> (bateria) va en plural. <b>Keyboard</b> és el teclat (de música o d\'ordinador). <b>Loud</b> vol dir fort (de volum) i <b>quiet</b>, fluix o silenciós.',
+ H('Errors típics')+'No t\'oblidis el <b>the</b>: '+no('I play guitar')+' és americà; a l\'escola diem <i>I play <b>the</b> guitar</i>. No diguis '+no('I touch the piano')+': «tocar» un instrument és <b>play</b>. <b>Violin</b> s\'escriu amb una sola l.',
+ H('Truc')+TRUC_VOC+' Escolta una cançó i digues en anglès quins instruments sents.']);
+
+T('en_adverbs',[
+ H('Què és')+'Els <b>adjectius</b> diuen com és una cosa o una persona: <i>a <b>beautiful</b> song</i>. Els <b>adverbis de manera</b> diuen <b>com es fa</b> una acció: <i>she sings <b>beautifully</b></i>. En català, molts acaben en <b>-ment</b> (lentament) i en anglès, en <b>-ly</b>.',
+ H('Com es formen')+tb(['Adjectiu','Regla','Adverbi'],[['slow, quiet, loud, careful','+ <b>-ly</b>','slow<b>ly</b>, quiet<b>ly</b>, loud<b>ly</b>, careful<b>ly</b>'],['easy, happy, noisy','y → <b>-ily</b>','eas<b>ily</b>, happ<b>ily</b>, nois<b>ily</b>'],['gentle, terrible','-le → <b>-ly</b>','gent<b>ly</b>, terrib<b>ly</b>'],['good','irregular','<b>well</b>'],['fast, hard, late, early','igual que l\'adjectiu','fast, hard, late, early']]),
+ H('Exemples')+exs([['He plays the piano beautifully.','Toca el piano molt bé (de manera preciosa).'],['Please speak quietly.','Parla fluix, per favor.'],['She dances well.','Balla bé.'],['The drummer played very loudly.','El bateria va tocar molt fort.'],['Read the instructions carefully.','Llegeix les instruccions amb compte.'],['They ran fast.','Varen córrer molt.']]),
+ H('On van')+'L\'adverbi va <b>darrere del verb</b>, o darrere del complement si n\'hi ha: <i>She sings <b>well</b>.</i> · <i>She plays the violin <b>well</b>.</i> (mai entre el verb i el complement: '+no('She plays well the violin')+').',
+ H('Comparar adverbis')+'Per comparar com fan una cosa dues persones: adverbis en -ly → <b>more ... than</b>: <i>Ana sings <b>more beautifully than</b> me.</i> Els curts com <i>fast, hard</i> → <b>-er than</b>: <i>He runs <b>faster than</b> me.</i> I <b>well → better</b>: <i>She dances <b>better than</b> me.</i>',
+ H('Errors típics')+'L\'error més típic: '+no('goodly')+' o '+no('She sings good')+' → <i>She sings <b>well</b></i>. No posis -ly a <i>fast</i> o <i>hard</i>: '+no('fastly')+'. Compte: <b>hardly</b> vol dir «gairebé no», no «molt fort». I l\'adjectiu va amb noms: <i>a <b>slow</b> song</i>, no '+no('a slowly song')+'.',
+ H('Truc')+'Pregunta-te: parlo d\'una <b>cosa</b> (com és?) → adjectiu. Parlo d\'una <b>acció</b> (com es fa?) → adverbi. I recorda: <b>good</b> és com és; <b>well</b> és com es fa.']);
+
+
 })();
