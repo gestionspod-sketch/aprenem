@@ -39,10 +39,10 @@ const GT=sv('0 0 10 12','0.65em','M1 1 L9 6 L1 11','és més gran que');
 // Arrel quadrada: es veu √49 i es llegeix «arrel quadrada de 49»
 const RT=n=>`<span hidden> arrel quadrada de </span><span style="white-space:nowrap"><svg viewBox="0 0 12 20" width="0.62em" height="1.15em" style="vertical-align:-0.25em" aria-hidden="true"><path d="M1 12 L4 10 L7 18 L11.5 1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="border-top:1.6px solid currentColor;padding:0 2px">${n}</span></span>`;
 // Operació en columna (suma, resta, multiplicació): la veu llegeix «a + b = r»
-const col=(a,op,b,r)=>`<span style="display:inline-block;font-family:ui-monospace,Consolas,monospace;text-align:right;margin:6px 18px 6px 0;vertical-align:top;line-height:1.45"><span style="display:block">${a}</span><span style="display:block">${op} ${b}</span><span style="display:block;border-top:2px solid currentColor"><span hidden> = </span>${r}</span></span>`;
+const col=(a,op,b,r)=>`<span style="display:inline-block;font-family:ui-monospace,Consolas,monospace;text-align:right;margin:6px 18px 6px 0;vertical-align:top;line-height:1.45"><span style="display:block">${a}</span><span style="display:block">${op} ${b}</span><span style="display:block;border-top:2px solid currentColor"><span hidden> = </span>${r}<span hidden>.</span></span></span> `;
 // Colors del disseny Suau
 const C={l:'#8B6CF0',lv:'#E3D9FD',o:'#F2853A',p:'#FDE3B8',t:'#1E1B3A',m:'#D4F1E4'};
-const svgW=(w,h,inner,max)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${max}px;height:auto;display:block;margin:8px 0" aria-hidden="true">${inner}</svg>`;
+const svgW=(w,h,inner,max)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${max}px;height:auto;display:block;margin:8px 0" aria-hidden="true">${inner}</svg> `;
 // Barres de fracció. Cada fila: [parts, [[quantes, color], ...]]
 const bars=(rows,max=300)=>{const W=300,h=24,g=10;let s='';
  rows.forEach(([d,segs],i)=>{const y=2+i*(h+g),fills=[];segs.forEach(([q,c])=>{for(let k=0;k<q;k++)fills.push(c)});
