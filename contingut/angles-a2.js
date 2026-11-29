@@ -20,7 +20,7 @@
    angles-guess-what-6.js. Tots els textos i exercicis són originals. */
 // Fàbrica de temes de vocabulari (també la fa servir angles-lamines.js)
 function enVocTema(id,d){const A=enAlt,W=d.w.split('|').map(x=>{const[en,ca,em,h]=x.split(';'),alts=en.split('/');return{en:alts[0],alts,ca:ca.split('/'),em:em||'',h:+(h||0)}});
- SK[id]={mat:'angles',ab:d.ab,curs:[6],bloc:'Vocabulari i comprensió',nom:d.nom,
+ SK[id]={mat:'angles',ab:d.ab,curs:[6],bloc:'Vocabulari i comprensió',nom:d.nom,words:W,
   teoria:[d.intro,'Truc: <b>llegeix la paraula en veu alta, tapa-la i escriu-la</b>. Fixa\'t bé en les lletres que no sonen com en català.',
    `<table class="mini"><tr><th>Anglès</th><th>Català</th></tr>${W.map(w=>`<tr><td>${w.em?w.em+' ':''}<b>${esc(w.alts.join(' / '))}</b></td><td>${esc(w.ca.join(' / '))}</td></tr>`).join('')}</table>`],
   gen(lv){const w=pick(W.filter(x=>lv>0||!x.h)),toEn=lv===0||Math.random()<.7,en=w.en,ca=w.ca.join(' / '),nw=en.split(' ').length,big=w.em?`<div style="font-size:56px;line-height:1.2">${w.em}</div>`:'';

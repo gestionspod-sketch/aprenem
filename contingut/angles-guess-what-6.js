@@ -80,7 +80,7 @@ const VG={
   w:`costume;disfressa;|mask;màscara/careta;🎭|clown;pallasso/pallassa;🤡|pirate;pirata;🏴‍☠️|dragon;drac;🐉|dancer;ballarí/ballarina;💃|musician;músic/música;🎶|fireworks;focs artificials;🎆|funfair/fair;fira/atraccions;🎡|carnival;carnaval;🎊|celebrate;celebrar;🎉|balloon;globus;🎈|present/gift;regal;🎁|candles;espelmes/candeles;🕯️|witch;bruixa;🧙‍♀️|ghost;fantasma;👻|float;carrossa;;1|parade;desfilada/rua;;1|decorations;decoració/decoracions/adorns;;1|wizard;mag/bruixot;🧙;1`}
 };
 for(const[id,d]of Object.entries(VG)){const W=vocList(d.w);
- SK[id]={mat:'angles',ab:d.ab,curs:[6],bloc:VC,nom:d.nom,
+ SK[id]={mat:'angles',ab:d.ab,curs:[6],bloc:VC,nom:d.nom,words:W,
   teoria:[`${d.intro}`,'Truc: <b>llegeix la paraula en veu alta, tapa-la i escriu-la</b>. Fixa\'t bé en les lletres que no sonen com en català.',
    tbl(['Anglès','Català'],W.map(w=>[`${w.em?w.em+' ':''}<b>${esc(w.alts.join(' / '))}</b>`,esc(w.ca.join(' / '))]))],
   gen(lv){const w=pick(W.filter(x=>lv>0||!x.h)),toEn=lv===0||Math.random()<.7,en=w.en,ca=w.ca.join(' / '),nw=en.split(' ').length,big=w.em?`<div style="font-size:56px;line-height:1.2">${w.em}</div>`:'';
