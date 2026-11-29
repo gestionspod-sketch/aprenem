@@ -103,4 +103,34 @@ T('en_past_neg',[
  H('Errors típics')+'L\'error més típic: posar el passat dues vegades. <b>Did</b> ja diu que és passat, així que el verb va en infinitiu. Mai '+no('didn\'t went')+' → <i>didn\'t <b>go</b></i>. Mai '+no('Did you saw...?')+' → <i>Did you <b>see</b>...?</i> Mai '+no('didn\'t played')+' → <i>didn\'t <b>play</b></i>.',
  H('Truc')+'<b>Només un passat per frase.</b> Si ja hi ha <i>did</i> o <i>didn\'t</i>, el verb es queda net, com al diccionari: <i>did ... go, did ... eat, didn\'t ... buy</i>.']);
 
+/* =====================================================================
+   UNIT 1 · Camping (d'acampada)
+   ===================================================================== */
+T('en_voc_camping',[
+ H('Per a què serveix')+'Amb aquestes paraules pots preparar la motxilla per anar d\'acampada i explicar què vares fer: '+ex('Don\'t forget your sleeping bag and a torch!','No t\'oblidis el sac de dormir i una llanterna!'),
+ H('Les paraules, agrupades')+vocTb('en_voc_camping',[['Per dormir',['tent','sleeping bag','blanket','campsite']],['A la motxilla',['rucksack','water bottle','torch','map','compass','penknife','matches']],['Per menjar',['bowl','cup','plate','campfire']],['Per cuidar-te',['first aid kit','sun cream','insect repellent']]]),
+ H('Frases útils')+exs([['We put up the tent.','Vàrem muntar la tenda.'],['I need my torch. It\'s dark!','Necessit la llanterna. És fosc!'],['Let\'s light a campfire.','Encenguem una foguera.'],['Use the compass to find the way.','Fes servir la brúixola per trobar el camí.'],['Have you got the first aid kit?','Tens la farmaciola?']]),
+ H('Paraules compostes')+'Moltes paraules d\'acampada són dues paraules juntes. En anglès, la paraula important va al <b>final</b>: <i>sleeping <b>bag</b></i> (un sac per dormir), <i>water <b>bottle</b></i> (una botella per a l\'aigua), <i>camp<b>fire</b></i> (un foc de campament). En català, l\'ordre és al revés.',
+ H('Compte!')+'<b>Torch</b> és anglès britànic; als Estats Units diuen <b>flashlight</b>. El mateix amb <b>rucksack</b> i <b>backpack</b> (motxilla). <b>Matches</b> (llumins) gairebé sempre va en plural, i <b>a match</b> també vol dir «un partit». <b>Campsite</b> és el càmping (el lloc); <i>camping</i> és l\'activitat.',
+ H('Errors típics')+'No diguis '+no('bag sleeping')+': el nom principal va al final → <i>sleeping bag</i>. No escriguis '+no('compas')+' → <i>compa<b>ss</b></i> (dues s). I <b>first aid kit</b> s\'escriu amb <i>aid</i> (ajuda), no '+no('first aids kit')+'.',
+ H('Truc')+TRUC_VOC+' Imagina que fas la motxilla de veres: digues en veu alta cada cosa que hi poses, en anglès.']);
+
+T('en_verb_to',[
+ H('Què és')+'Quan un verb en porta un altre darrere, molts cops el segon va amb <b>to</b> + infinitiu. En català diem «vull <b>anar</b>», i en anglès «I want <b>to go</b>».',
+ H('La forma')+'<b>verb 1 + to + verb 2 (infinitiu)</b>'+tb(['Verb','Català','Exemple'],[['want to','voler','I <b>want to go</b> camping.'],['need to','necessitar, haver de','We <b>need to buy</b> matches.'],['try to','intentar','He <b>tried to light</b> the fire.'],['decide to','decidir','They <b>decided to stay</b>.'],['learn to','aprendre a','She <b>learnt to swim</b>.'],['forget to','oblidar-se de','I <b>forgot to bring</b> my torch.'],['hope to','esperar','We <b>hope to see</b> a deer.'],['would like to','m\'agradaria','I\'<b>d like to sleep</b> in a tent.']]),
+ H('Exemples')+exs([['I want to learn to dive.','Vull aprendre a bussejar.'],['We tried to find the river.','Vàrem intentar trobar el riu.'],['She doesn\'t want to sleep outside.','No vol dormir a fora.'],['Do you want to come?','Vols venir?'],['They forgot to close the tent.','Es varen oblidar de tancar la tenda.'],['I need to go to the toilet.','Necessit anar al lavabo.']]),
+ H('Com canvia el temps')+'Només el <b>primer verb</b> canvia de temps; el de darrere de <b>to</b> sempre queda en infinitiu: <i>She <b>wants</b> to go</i> (present) · <i>She <b>wanted</b> to go</i> (passat) · <i>She <b>didn\'t want</b> to go</i> (negativa) · <i><b>Does</b> she <b>want</b> to go?</i> (pregunta).',
+ H('Ask / tell + persona + to')+'Per demanar o dir a algú que faci una cosa: <i>Mum <b>asked me to help</b>.</i> (La mare em va demanar que l\'ajudàs.) · <i>The teacher <b>told us to be</b> quiet.</i> (El mestre ens va dir que féssim silenci.)',
+ H('Errors típics')+'No t\'oblidis el <b>to</b>: '+no('I want go')+' → <i>I want <b>to</b> go</i>. El verb de darrere no porta -s ni -ed: '+no('she wants to goes')+', '+no('I tried to lighted')+'. Però amb <b>can, must, should</b> no hi ha to: <i>I can go</i>, no '+no('I can to go')+'.',
+ H('Truc')+'Pensa en «<b>to</b>» com un pont entre dos verbs: el primer canvia, el segon es queda quiet a l\'altra banda del pont.']);
+
+T('en_irr_inf',[
+ H('Per a què serveix')+'Quan llegim un text en passat trobam formes com <i>bought, went, caught</i>. Per entendre-les i trobar-les al diccionari, hem de saber <b>de quin verb venen</b> (l\'infinitiu): '+ex('Yesterday I bought a map.','Ahir vaig comprar un mapa.')+' → <i>bought</i> ve de <b>buy</b>.',
+ H('Les tres formes')+'Cada verb té tres formes: infinitiu (el del diccionari), passat i participi. Al diccionari i a la Taula de verbs, el verb surt sempre en <b>infinitiu</b>.'+tb(['Passat','Infinitiu','Català'],[['went','<b>go</b>','anar'],['saw','<b>see</b>','veure'],['brought','<b>bring</b>','dur, portar'],['caught','<b>catch</b>','agafar, atrapar'],['left','<b>leave</b>','partir, deixar'],['found','<b>find</b>','trobar'],['slept','<b>sleep</b>','dormir'],['ran','<b>run</b>','córrer']]),
+ H('Exemples')+exs([['We slept in a tent.','Vàrem dormir en una tenda. (slept → sleep)'],['He caught a fish.','Va agafar un peix. (caught → catch)'],['They found a cave.','Varen trobar una cova. (found → find)'],['She took some photos.','Va fer unes fotos. (took → take)'],['I lost my compass.','Vaig perdre la brúixola. (lost → lose)']]),
+ H('Parelles que s\'assemblen')+'Compte amb els verbs que es poden confondre: <b>thought</b> (think, pensar) / <b>taught</b> (teach, ensenyar) / <b>brought</b> (bring, dur) / <b>bought</b> (buy, comprar). <b>Left</b> ve de <i>leave</i> (partir), no de «left» (esquerra). <b>Felt</b> ve de <i>feel</i> (sentir-se) i <b>fell</b> de <i>fall</i> (caure).',
+ H('Errors típics')+'No treguis l\'infinitiu llevant lletres a l\'atzar: <i>bought</i> no ve de '+no('bough')+' sinó de <b>buy</b>. I recorda que a les negatives i preguntes es fa servir l\'infinitiu: <i>I didn\'t <b>find</b></i>, no '+no('didn\'t found')+'.',
+ H('Truc')+'Digues els verbs en parelles de memòria, de les dues bandes: <i>go-went, went-go</i>. Quan dubtis, busca la forma a la columna del passat de la <b>Taula de verbs</b> i mira a quina fila és.']);
+
+
 })();
