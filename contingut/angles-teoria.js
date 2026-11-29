@@ -304,4 +304,33 @@ T('en_voc_nature',[
  H('Errors típics')+'No escriguis '+no('iland')+' → <i>i<b>s</b>land</i>. No diguis '+no('a rubbish')+': rubbish no es compta → <i>some rubbish, a piece of rubbish</i>. No confonguis <b>desert</b> (desert) amb <i>dessert</i> (postres, amb dues s).',
  H('Truc')+TRUC_VOC+' Pensa en un mapa de Mallorca o de Menorca i digues en anglès què hi veus: <i>coast, hills, a cave...</i>']);
 
+/* =====================================================================
+   UNIT 7 · Space (l'espai)
+   ===================================================================== */
+T('en_voc_space',[
+ H('Per a què serveix')+'Per parlar de l\'espai, dels planetes i dels viatges espacials: '+ex('Astronauts live on the space station.','Els astronautes viuen a l\'estació espacial.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_space',[['El sistema solar',['the sun','Earth','the moon','Mars','Jupiter','planets','stars','space','orbit','gravity']],['Viatjar a l\'espai',['astronaut','rocket','spacecraft','space station','space laboratory','spacesuit','land']],['Ciència-ficció',['alien']]]),
+ H('Frases útils')+exs([['The Earth goes round the sun.','La Terra gira al voltant del Sol.'],['Mars is called the red planet.','A Mart li diuen el planeta vermell.'],['The rocket is going to take off.','El coet s\'enlairarà.'],['Astronauts wear spacesuits.','Els astronautes porten vestits espacials.'],['There\'s no gravity in space.','A l\'espai no hi ha gravetat.']]),
+ H('Amb the o sense?')+'Diem <b>the sun</b>, <b>the moon</b> i <b>the Earth</b> (amb the, perquè només n\'hi ha un), però els noms dels planetes no porten the: <i>Mars, Jupiter, Venus</i>. <b>Space</b> (l\'espai) tampoc: <i>in space</i>, no '+no('in the space')+'. Els noms dels planetes s\'escriuen amb majúscula.',
+ H('Compte!')+'<b>Land</b> vol dir aterrar (i també terra, el sòl). El contrari és <b>take off</b> (enlairar-se). <b>Spacecraft</b> no canvia en plural: <i>two spacecraft</i>. <b>Alien</b> vol dir extraterrestre.',
+ H('Errors típics')+'No diguis '+no('in the space')+' → <i>in space</i>. No escriguis '+no('astronaute')+' → <i>astronaut</i>. No diguis '+no('the Mars')+' → <i>Mars</i>.',
+ H('Truc')+TRUC_VOC+' Recorda l\'ordre dels planetes amb una frase: <i>My Very Easy Method Just Speeds Up Naming</i> (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune).']);
+
+T('en_going',[
+ H('Què és')+'Fem servir <b>be going to + verb</b> per parlar de <b>plans</b> i intencions: coses que ja hem decidit fer en el futur: '+ex('Next summer I\'m going to visit London.','L\'estiu que ve aniré a Londres (ja ho tenc decidit).'),
+ H('La forma')+tb(['Persona','Afirmativa','Negativa','Pregunta'],[['I','I\'<b>m going to</b> play','I\'<b>m not going to</b> play','<b>Am</b> I <b>going to</b> play?'],['he / she / it','she\'<b>s going to</b> play','she <b>isn\'t going to</b> play','<b>Is</b> she <b>going to</b> play?'],['you / we / they','they\'<b>re going to</b> play','they <b>aren\'t going to</b> play','<b>Are</b> they <b>going to</b> play?']])+'Respostes curtes: <i>Yes, I am. / No, I\'m not. · Yes, she is. / No, she isn\'t.</i>',
+ H('Exemples')+exs([['We\'re going to watch the rocket launch.','Mirarem l\'enlairament del coet.'],['My sister is going to be an astronaut.','La meva germana serà astronauta (és el seu pla).'],['I\'m not going to go to bed late.','No aniré a dormir tard.'],['Are you going to come to the party? — Yes, I am.','Vendràs a la festa? — Sí.'],['What are you going to do this weekend?','Què faràs aquest cap de setmana?'],['Look at those clouds! It\'s going to rain.','Mira aquells núvols! Plourà.']]),
+ H('Paraules pista')+'<b>tomorrow</b> (demà), <b>next</b> week / month / year (que ve), <b>this</b> weekend / summer (aquest), <b>tonight</b> (aquest vespre), <b>soon</b> (aviat), <b>in the future</b>. També el fem servir quan <b>veiem</b> que una cosa passarà ara mateix: <i>Be careful! You\'re going to fall!</i>',
+ H('Errors típics')+'No t\'oblidis el verb be: '+no('I going to play')+' → <i>I<b>\'m</b> going to play</i>. El verb de darrere va net: '+no('she\'s going to plays')+'. No oblidis el to: '+no('I\'m going play')+'. A la pregunta, be va primer: <i><b>Are</b> you going to...?</i>',
+ H('Truc')+'Pensa que és el present continuous de <i>go</i> + <b>to</b> + verb: <i>I am going to + verb</i>. Si pots dir «tenc pensat...», fes servir <i>going to</i>.']);
+
+T('en_will',[
+ H('Què és')+'Fem servir <b>will + verb</b> per fer <b>prediccions</b>: dir el que pensam que passarà en el futur, sense que estigui decidit: '+ex('In 2050 people will live on Mars.','L\'any 2050 la gent viurà a Mart.'),
+ H('La forma')+tb(['','Forma','Exemple'],[['Afirmativa','subjecte + <b>will</b> (\'ll) + verb','Robots <b>will</b> clean our houses.'],['Negativa','subjecte + <b>won\'t</b> + verb','We <b>won\'t</b> use petrol cars.'],['Pregunta','<b>Will</b> + subjecte + verb...?','<b>Will</b> it rain tomorrow?'],['Resposta curta','Yes, ... will. / No, ... won\'t.','Yes, it will. / No, it won\'t.']])+'<b>won\'t</b> = will not. <b>I\'ll</b> = I will. És igual per a totes les persones.',
+ H('Exemples')+exs([['I think it will be sunny tomorrow.','Crec que demà farà sol.'],['Cars will fly in the future.','En el futur els cotxes volaran.'],['People won\'t need keys.','La gent no necessitarà claus.'],['Will we travel to other planets? — Yes, we will.','Viatjarem a altres planetes? — Sí.'],['I\'m sure you\'ll pass the exam.','Segur que aprovaràs l\'examen.'],['Maybe there will be cities under the sea.','Potser hi haurà ciutats davall la mar.']]),
+ H('Will o going to?')+'<b>Going to</b> = un pla ja decidit: <i>I\'m going to visit my aunt on Saturday.</i> <b>Will</b> = una predicció o una opinió sobre el futur: <i>I think robots will teach in schools.</i> Paraules que solen anar amb will: <b>I think, I\'m sure, maybe, probably, in the future, in 2100</b>. També fem servir will quan decidim una cosa en aquell moment: <i>I\'m thirsty. — I\'ll get you some water.</i>',
+ H('Errors típics')+'El verb de darrere va net: mai '+no('will goes')+', '+no('will to go')+' ni '+no('will went')+'. La negativa és <b>won\'t</b>, no '+no('willn\'t')+'. No facis servir do: mai '+no('Do you will...?')+' → <i>Will you...?</i>',
+ H('Truc')+'<b>Will</b> és com una bola de vidre d\'endeví: serveix per endevinar el futur. <b>Going to</b> és com una agenda: hi apuntes els plans.']);
+
+
 })();
