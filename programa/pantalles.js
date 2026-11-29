@@ -128,12 +128,14 @@ function finish(){const c=CUR;endSession();hideToast();if(!c)return home();
   <div class="card res5-lv">${ks.slice(0,4).map(lvB).join('')}</div>
   ${tot?`<div class="res5-2"><div class="res5-w"><b>Per vigilar</b>${errs.join('')||'<div class="res5-i"><span class="g">✓</span><div>Cap error típic en aquesta sessió.</div></div>'}</div>
    <div class="res5-g"><b>El que ja fas molt bé</b>${good.join('')||'<div class="res5-i"><span class="w">·</span><div>Continua practicant: cada exercici t\'ajuda a aprendre.</div></div>'}</div></div>`:''}
-  <div class="res5-btn"><button class="${nx?'sec':''}" onclick="home()">Tornar a l'inici</button>${nx?`<button id="rNx">${esc(nx.txt)}</button>`:''}</div></div></div>`,true);
- if(nx)$('#rNx').onclick=()=>start(nx.mode,[nx.k],15)}
+  ${c.ronda==='domina'?`<div class="fb ok" style="margin:0">Has encertat ${RONDA_SEGUITS} seguits a la primera: aquest tema ja el tens molt per la mà. Prova'n un altre!</div>`:''}
+  <div class="res5-btn"><button class="sec" onclick="home()">Tornar a l'inici</button>${one&&c.lliure?`<button class="sec" onclick="subject('${m}')">Tria un altre tema</button>${c.ronda?`<button class="sec" id="rAg">Una altra ronda</button>`:''}`:''}${nx&&!(c.ronda&&nx.k===ks[0])?`<button id="rNx">${esc(nx.txt)}</button>`:''}</div></div></div>`,true);
+ if($("#rNx"))$("#rNx").onclick=()=>start(nx.mode,[nx.k],15);
+ const ag=$('#rAg');if(ag)ag.onclick=()=>start('exercicis',[ks[0]],15)}
 
 /* ---------- Mode 1: professor particular ---------- */
 function mProf(el,done){const ks=CUR.skills;let i=0;
- el.innerHTML='<div id="pa"></div><div id="chatbox"></div>';chatUI($('#chatbox'));const pa=$('#pa');
+ el.innerHTML='<div id="pa"></div>'+(CUR.lliure&&ks.length===1?canviaTema(ks[0]):'')+'<div id="chatbox"></div>';chatUI($('#chatbox'));const pa=$('#pa');
  function theory(){if(i>=ks.length)return end();const s=SK[ks[i]];
   const llibre=i===0&&!CUR.lliure&&S.sessio.explicacio&&(S.sessio.skills||[]).includes(ks[0]);   // «Del teu llibre» només als temes de la sessió preparada (no a una lliçó qualsevol)
   const extra=llibre?`<div class="fb info" style="white-space:pre-line"><b>Del teu llibre:</b> ${esc(S.sessio.explicacio)}</div>`:'';
@@ -192,9 +194,15 @@ function justify(el,k,p,next){
 }
 
 /* ---------- Mode 3: exercicis interactius ---------- */
-function mEx(el,done){const ks=CUR.skills;let r=0;
- function next(){if(r>0&&timeUp()){el.innerHTML='<div class="card"><p>S\'ha acabat el temps d\'exercicis. Bona feina!</p><button id="c">Continuar →</button></div>';$('#c').onclick=done;return}
-  const k=ks[r%ks.length];r++;{const sg=[...(CUR.hist||[]).slice(-7).map(hst),"cur"];while(sg.length<8)sg.push("");setBar(k,sg,`Repte ${r}`)}el.innerHTML=`<div class="card ex5">${exLbl(k)}<div id="ex"></div></div>`;
+// Quan l'infant tria ell mateix un tema per practicar, es fa per RONDES de 10 exercicis (abans: exercicis sense fi fins que s'acabava el temps).
+// La ronda s'acaba abans si encerta 6 seguits a la primera. En qualsevol moment pot canviar de tema.
+const RONDA=10,RONDA_SEGUITS=6;
+const seguitsBe=()=>{let n=0;const h=CUR.hist||[];for(let i=h.length-1;i>=0&&h[i].ok&&!h[i].help;i--)n++;return n};
+const canviaTema=k=>`<div class="canvi5"><button class="ghost" onclick="subject('${matOf(k)}')">Canvia de tema</button></div>`;
+function mEx(el,done){const ks=CUR.skills;let r=0;const ronda=CUR.lliure&&CURPI==null;
+ function next(){if(!CUR)return;if(ronda&&r>0&&(r>=RONDA||seguitsBe()>=RONDA_SEGUITS)){CUR.ronda=r>=RONDA?'fi':'domina';return done()}
+  if(r>0&&timeUp()){el.innerHTML='<div class="card"><p>S\'ha acabat el temps d\'exercicis. Bona feina!</p><button id="c">Continuar →</button></div>';$('#c').onclick=done;return}
+  const k=ks[r%ks.length];r++;{const sg=ronda?Array.from({length:RONDA},(_,j)=>j<r-1?hst((CUR.hist||[])[(CUR.hist||[]).length-(r-1)+j]||{}):j===r-1?'cur':''):[...(CUR.hist||[]).slice(-7).map(hst),"cur"];while(sg.length<8)sg.push("");setBar(k,sg,ronda?`Exercici ${r} de ${RONDA}`:`Repte ${r}`)}el.innerHTML=`<div class="card ex5">${CUR.lliure?canviaTema(k):''}${exLbl(k)}<div id="ex"></div></div>`;
   if(r%2===1&&(k==='frac_equiv'||k==='frac_de_nombre'||k==='ci_ecosis'))manip($('#ex'),k,next);else exercise($('#ex'),k,{mode:'prac',showVis:true,onDone:next})}
  next();
 }
