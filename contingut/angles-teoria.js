@@ -678,5 +678,34 @@ T('en_verb_sig',[
  H('Errors típics')+'No diguis '+no('do a cake')+' → <i><b>make</b> a cake</i>. No diguis '+no('say me')+' → <i><b>tell</b> me</i>. No diguis '+no('talk English')+' → <i><b>speak</b> English</i>. No diguis '+no('see TV')+' → <i><b>watch</b> TV</i>.',
  H('Truc')+'Aprèn els verbs amb una paraula que els acompanyi, no sols: <i>make a cake, do homework, tell a story, watch TV</i>. Així no t\'equivocaràs de verb.']);
 
+/* =====================================================================
+   UNIT 16 · Reading and listening (llegir i escoltar)
+   ===================================================================== */
+T('en_read',[
+ H('Per a què serveix')+'Llegir textos en anglès t\'ajuda a aprendre paraules noves i a entendre com es fan les frases. A l\'examen, sovint hauràs de llegir un text curt i respondre preguntes. No cal saber totes les paraules!',
+ H('El mètode en tres passes')+'1. <b>Llegeix la pregunta</b> i mira la paraula interrogativa: <i>Who</i> (qui), <i>Where</i> (on), <i>When</i> (quan), <i>What</i> (què), <i>How</i> (com), <i>Why</i> (per què), <i>How many</i> (quants).<br>2. <b>Busca al text</b> les paraules de la pregunta: la resposta sol ser a prop.<br>3. <b>Respon curt</b>, amb una o dues paraules: <i>Where does Lucy live? — In Sóller.</i>',
+ H('Què et demana cada pregunta')+tb(['Pregunta','Busca...','Resposta (exemple)'],[['<b>Who</b>...?','una persona','Her brother.'],['<b>Where</b>...?','un lloc (in, at, on...)','At the beach.'],['<b>When</b>...?','un moment (on Monday, in May, at 5)','On Saturday.'],['<b>What time</b>...?','una hora','At half past four.'],['<b>How many</b>...?','un número','Three.'],['<b>Why</b>...?','una causa (because...)','Because it was raining.']]),
+ H('Exemple')+'<i>Lucy lives in Sóller with her parents and her dog, Max. Every Saturday she goes to the beach with her cousin. Last week they saw a dolphin!</i><br>'+exs([['Who does Lucy live with? — Her parents and her dog.','Amb qui viu la Lucy? — Amb els seus pares i el seu ca.'],['When does she go to the beach? — On Saturdays.','Quan va a la platja? — Els dissabtes.'],['What did they see? — A dolphin.','Què varen veure? — Un dofí.']]),
+ H('Paraules que no coneixes')+'Si trobes una paraula que no saps: mira si s\'assembla al català (<i>important, family, problem</i>), mira el dibuix, o endevina-la pel que diu la resta de la frase. Només si cal, busca-la al diccionari.',
+ H('Errors típics')+'No responguis sense llegir bé la pregunta: si demana <i>Where</i>, la resposta ha de ser un lloc. Fixa\'t en el <b>temps verbal</b>: si la pregunta és en passat (<i>did, was</i>), la resposta també. I copia les paraules del text <b>ben escrites</b>.',
+ H('Truc')+'Llegeix primer les preguntes i després el text: així ja saps què has de buscar. Subratlla les paraules clau.']);
+
+T('en_listen',[
+ H('Per a què serveix')+'Per entendre l\'anglès parlat cal <b>escoltar molt</b>. Al principi sembla molt ràpid, però l\'orella s\'hi acostuma. En aquest tema escoltes una paraula o una frase i l\'has d\'escriure.',
+ H('El mètode')+'1. Escolta-ho una vegada <b>sencer</b>, sense escriure.<br>2. Escolta-ho una altra vegada i escriu les paraules que entenguis.<br>3. Escolta-ho una tercera vegada per omplir els buits i revisa l\'ortografia.<br>Pots tornar a pitjar el botó d\'escoltar tantes vegades com vulguis.',
+ H('Les paraules no sonen com s\'escriuen')+tb(['S\'escriu','Sona més o menys','Català'],[['two','«tu»','dos'],['eight','«eit»','vuit'],['know','«nou» (la k no sona)','saber'],['write','«rait» (la w no sona)','escriure'],['listen','«lisen» (la t no sona)','escoltar'],['island','«ailand» (la s no sona)','illa'],['friend','«frend»','amic']]),
+ H('Paraules que sonen igual')+'Algunes paraules sonen igual però s\'escriuen diferent i volen dir coses diferents. El context t\'ajuda a triar: <i>two</i> (dos) / <i>too</i> (també) / <i>to</i> (a) · <i>see</i> (veure) / <i>sea</i> (mar) · <i>son</i> (fill) / <i>sun</i> (sol) · <i>right</i> (correcte, dreta) / <i>write</i> (escriure) · <i>their</i> / <i>there</i>.',
+ H('Les paraules s\'enganxen')+'Quan es parla ràpid, les paraules s\'uneixen: <i>What\'s your name?</i> sona com «uatsiornéim». Les paraules petites (<i>a, the, of, to, and</i>) gairebé no se senten. Fixa\'t en les paraules importants (noms i verbs) i després completa la resta.',
+ H('Errors típics')+'No escriguis com sona en català: '+no('frend')+' → <i>fr<b>ie</b>nd</i>. Revisa les contraccions: <i>I\'m, it\'s, don\'t</i> porten apòstrof. I les frases comencen amb majúscula.',
+ H('Truc')+'Escolta cançons, sèries o dibuixos en anglès amb subtítols en anglès. Com més escoltes, més fàcil és.']);
+
+T('en_vocab',[
+ H('Per a què serveix')+'Aprendre vocabulari és com omplir una motxilla de paraules: com més en tens, més coses pots dir i entendre. En aquest tema surt un dibuix i has d\'escriure com es diu en anglès.',
+ H('Com aprendre paraules')+'1. <b>Mira</b> el dibuix i digues la paraula <b>en veu alta</b>.<br>2. <b>Escriu-la</b> fixant-te en les lletres que no sonen com en català.<br>3. <b>Tapa-la</b> i torna-la a escriure de memòria.<br>4. <b>Repassa-la</b> l\'endemà i al cap d\'una setmana: el que es repassa es recorda.',
+ H('Exemples')+exs([['🐱 cat','gat'],['🍎 apple (amb dues p!)','poma'],['🏠 house','casa'],['📚 book','llibre'],['☀️ sun','sol'],['🐟 fish','peix']]),
+ H('Paraules amics i paraules trampa')+'Moltes paraules s\'assemblen al català i són fàcils (<i>animal, family, music, important, telephone</i>). Però compte amb les <b>paraules trampa</b>, que semblen catalanes i volen dir una altra cosa: <i>library</i> = biblioteca (no llibreria), <i>carpet</i> = catifa (no carpeta), <i>parents</i> = pares (no parents), <i>exit</i> = sortida (no èxit), <i>constipated</i> = restret (no constipat: refredat és <i>cold</i>).',
+ H('Lletres que no sonen')+'En anglès hi ha lletres mudes: la <b>k</b> de <i>knife, know</i>; la <b>w</b> de <i>write, wrong</i>; la <b>b</b> de <i>climb, thumb</i>; la <b>l</b> de <i>walk, half</i>; la <b>gh</b> de <i>night, daughter</i>. Per això cal mirar bé com s\'escriuen.',
+ H('Errors típics')+'L\'error més freqüent és escriure la paraula com sona: '+no('haus')+' → <i>house</i>. També oblidar les lletres dobles: '+no('aple')+' → <i>a<b>pp</b>le</i>, '+no('diner')+' → <i>di<b>nn</b>er</i> (sopar). I recorda que en anglès gairebé mai hi ha accents: <i>piano</i>, <i>radio</i>, <i>taxi</i>.',
+ H('Truc')+'Fes-te un quadern o unes targetes amb el dibuix a una cara i la paraula a l\'altra. Repassa\'n unes quantes cada dia: 5 minuts al dia valen més que una hora el dia abans de l\'examen.']);
 
 })();
