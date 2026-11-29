@@ -453,5 +453,53 @@ T('en_connect',[
  H('Errors típics')+'No confonguis <b>because</b> i <b>so</b>: '+no('I was tired, because I went to bed')+' → <i>I was tired, <b>so</b> I went to bed</i>. No escriguis '+no('becouse')+' → <i>bec<b>au</b>se</i>. I no repeteixis «and» a cada paraula: '+no('apples and pears and bananas')+'.',
  H('Truc')+'<b>because</b> mira enrere: explica <b>per què</b> ha passat. <b>so</b> mira endavant: explica <b>què passa després</b>.']);
 
+/* =====================================================================
+   UNIT 12 · Picture dictionary (làmines)
+   ===================================================================== */
+const LAM_TRUC='Mira la làmina, toca cada número i digues la paraula en veu alta. Després tapa les paraules (botó «Sense noms» de la làmina) i prova de dir-les totes.';
+T('en_lam_house',[
+ H('Per a què serveix')+'Per descriure casa teva: quines habitacions té i què hi ha a cada una: '+ex('There are three bedrooms. The sofa is in the living room.','Hi ha tres dormitoris. El sofà és a la sala d\'estar.'),
+ H('Les paraules de la làmina')+lamTb('house'),
+ H('Habitacions i coses')+'<b>Habitacions</b>: bedroom (dormitori), bathroom (bany), kitchen (cuina), living room (sala d\'estar), garden (jardí). <b>Mobles i coses</b>: bed, sofa, table, chair, fridge, bath, shower, toilet, clock, picture. <b>Fora</b>: roof (teulada), chimney (xemeneia), door, window, tree, flowers.',
+ H('Frases útils')+exs([['There\'s a fridge in the kitchen.','Hi ha una gelera a la cuina.'],['There are two windows in my bedroom.','Hi ha dues finestres a la meva habitació.'],['The clock is on the wall.','El rellotge és a la paret.'],['Is there a garden? — Yes, there is.','Hi ha jardí? — Sí.']]),
+ H('Compte!')+'Per dir què hi ha, fem servir <b>there is / there are</b>. Per dir a quina habitació és una cosa, <b>in</b>: <i>in the kitchen</i>. <b>Bath</b> és la banyera i <b>bathroom</b>, la cambra de bany. <b>Picture</b> és un quadre o una foto.',
+ H('Errors típics')+'No diguis '+no('in the kitchen there is two chairs')+' → <i>there <b>are</b> two chairs</i>. No diguis '+no('living')+' sol: és <i>living <b>room</b></i>. No escriguis '+no('kitchin')+' → <i>kitch<b>e</b>n</i>.',
+ H('Truc')+LAM_TRUC+' Després passeja per casa teva i digues en anglès el nom de cada cosa.']);
+
+T('en_lam_town',[
+ H('Per a què serveix')+'Per dir quins llocs hi ha al teu poble o ciutat i on són: '+ex('The bank is next to the school.','El banc és al costat de l\'escola.'),
+ H('Les paraules de la làmina')+lamTb('town'),
+ H('Llocs, carrer i transport')+'<b>Edificis</b>: school, hospital, library, bank, post office, supermarket, cinema, restaurant, hotel, church, museum. <b>Al carrer</b>: park, road, zebra crossing, traffic lights, bus stop, fountain. <b>Transport</b>: bus, car, bike.',
+ H('Dir on és')+tb(['Preposició','Català','Exemple'],[['<b>next to</b>','al costat de','The bank is next to the school.'],['<b>opposite</b>','davant de (a l\'altra banda)','The hospital is opposite the park.'],['<b>between</b>','entre','The café is between the bank and the hotel.'],['<b>behind</b>','darrere de','The car park is behind the museum.'],['<b>in front of</b>','davant de','The bus stop is in front of the library.'],['<b>on the corner</b>','a la cantonada','The church is on the corner.']]),
+ H('Frases útils')+exs([['Excuse me, where\'s the post office?','Perdoni, on és l\'oficina de correus?'],['Go straight on and turn left.','Ves tot recte i gira a l\'esquerra.'],['Cross at the zebra crossing.','Travessa pel pas de vianants.'],['Is there a cinema near here?','Hi ha un cinema per aquí a prop?']]),
+ H('Errors típics')+'No diguis '+no('library')+' per dir llibreria (botiga): <b>library</b> és la <b>biblioteca</b>; la llibreria és <i>bookshop</i>. No diguis '+no('next the school')+' → <i>next <b>to</b> the school</i>. Davant d\'<b>opposite</b> no hi posis «of»: '+no('opposite of the park')+'.',
+ H('Truc')+LAM_TRUC+' Després dibuixa el plànol del teu carrer i escriu-hi els llocs en anglès.']);
+
+T('en_lam_body',[
+ H('Per a què serveix')+'Per anomenar les parts del cos, descriure persones i dir què et fa mal: '+ex('She\'s got long hair. My knee hurts.','Té els cabells llargs. Em fa mal el genoll.'),
+ H('Les paraules de la làmina')+lamTb('body'),
+ H('Cap i cos')+'<b>Cap</b>: hair, head, eye, ear, nose, mouth, neck. <b>Braços i mans</b>: shoulder, arm, elbow, hand, fingers. <b>Cames i peus</b>: leg, knee, foot, toes. <b>Al mig</b>: stomach (panxa).',
+ H('Plurals especials')+'La majoria fan el plural amb -s (<i>eyes, ears, hands</i>), però n\'hi ha d\'irregulars: one <b>foot</b> → two <b>feet</b> · one <b>tooth</b> → two <b>teeth</b>. <b>Hair</b> (cabells) va en singular: <i>Her hair <b>is</b> long.</i>',
+ H('Frases útils')+exs([['He\'s got blue eyes and short hair.','Té els ulls blaus i els cabells curts.'],['My stomach hurts. / I\'ve got a stomachache.','Em fa mal la panxa.'],['Touch your toes!','Toca\'t els dits dels peus!'],['Wash your hands.','Renta\'t les mans.']]),
+ H('Errors típics')+'Mai '+no('foots')+' ni '+no('tooths')+' → <i>feet, teeth</i>. No diguis '+no('She has long hairs')+' → <i>She\'s got long hair</i>. En anglès, amb les parts del cos fem servir el possessiu: <i>I brushed <b>my</b> teeth</i>, no '+no('I brushed the teeth')+'.',
+ H('Truc')+LAM_TRUC+' Juga a «Simon says»: <i>Simon says touch your nose!</i>']);
+
+T('en_lam_clothes',[
+ H('Per a què serveix')+'Per dir què portes, què et poses segons el temps i descriure la roba: '+ex('I\'m wearing a red T-shirt and jeans.','Duc una camiseta vermella i uns texans.'),
+ H('Les paraules de la làmina')+lamTb('clothes'),
+ H('Per a cada temps')+'<b>Quan fa fred</b>: coat, scarf, gloves, hat, boots. <b>Quan fa calor</b>: T-shirt, shorts, swimsuit, cap, sunglasses, sandals. <b>Cada dia</b>: shirt, jeans, dress, socks, shoes, trainers. <b>Complements</b>: glasses, watch, bag.',
+ H('Sempre en plural')+'Algunes peces són «dobles» i sempre van en plural: <b>jeans, trousers, shorts, glasses, sunglasses</b>. Per això diem <i>My jeans <b>are</b> new</i> i, per comptar-les, <i>a pair of jeans</i> (uns texans). Les sabates, els mitjons i els guants també van en parelles: <i>a pair of shoes / socks / gloves</i>.',
+ H('Frases útils')+exs([['What are you wearing today?','Què duus avui?'],['Put on your coat. It\'s cold!','Posa\'t l\'abric. Fa fred!'],['Take off your shoes, please.','Lleva\'t les sabates, per favor.'],['I need a new pair of trainers.','Necessit unes sabatilles d\'esport noves.']]),
+ H('Errors típics')+'Per dir el que duus ara, present continuous: <i>I<b>\'m wearing</b></i>, no '+no('I wear')+'. Mai '+no('a jean')+' ni '+no('my jeans is')+' → <i>my jeans are</i>. L\'adjectiu va davant: <i>a <b>red</b> T-shirt</i>, no '+no('a T-shirt red')+'.',
+ H('Truc')+LAM_TRUC+' Cada matí, digues en anglès què et poses: <i>Today I\'m wearing...</i>']);
+
+T('en_lam_weather',[
+ H('Per a què serveix')+'Per dir quin temps fa i fer el «parte» del temps: '+ex('What\'s the weather like? — It\'s sunny.','Quin temps fa? — Fa sol.'),
+ H('Les paraules de la làmina')+lamTb('weather'),
+ H('Nom i adjectiu')+'Moltes paraules del temps tenen un <b>nom</b> i un <b>adjectiu</b> que acaba en <b>-y</b>: sun → sunn<b>y</b> · cloud → cloud<b>y</b> · rain → rain<b>y</b> · snow → snow<b>y</b> · wind → wind<b>y</b> · storm → storm<b>y</b> · fog → fogg<b>y</b>. Amb l\'adjectiu diem <i>It\'s sunny</i>.',
+ H('Ara mateix')+'Per dir el que està passant ara, fem servir el present continuous: <i>It\'s raining.</i> (Plou.) · <i>It\'s snowing.</i> (Neva.) · <i>The sun is shining.</i> (Fa sol.) Per a la temperatura: <i>It\'s hot / warm / cold. It\'s 25 degrees.</i>',
+ H('Exemples')+exs([['It\'s cloudy and windy today.','Avui està ennuvolat i fa vent.'],['Take an umbrella. It\'s raining.','Agafa un paraigua. Plou.'],['Yesterday it was stormy.','Ahir hi havia tempesta.'],['In winter it\'s cold and sometimes it\'s snowy.','A l\'hivern fa fred i de vegades neva.']]),
+ H('Errors típics')+'Sempre amb <b>it</b>: '+no('Is sunny')+' → <i>It\'s sunny</i>. No diguis '+no('It\'s sun')+' → <i>It\'s sunn<b>y</b></i>. No diguis '+no('It does sun')+' («fa sol») → <i>It\'s sunny</i>. I en passat: <i>It <b>was</b> cold</i>.',
+ H('Truc')+LAM_TRUC+' Cada matí mira per la finestra i digues el temps en anglès: <i>Today it\'s...</i>']);
 
 })();
