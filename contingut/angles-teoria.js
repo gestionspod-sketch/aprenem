@@ -132,5 +132,42 @@ T('en_irr_inf',[
  H('Errors típics')+'No treguis l\'infinitiu llevant lletres a l\'atzar: <i>bought</i> no ve de '+no('bough')+' sinó de <b>buy</b>. I recorda que a les negatives i preguntes es fa servir l\'infinitiu: <i>I didn\'t <b>find</b></i>, no '+no('didn\'t found')+'.',
  H('Truc')+'Digues els verbs en parelles de memòria, de les dues bandes: <i>go-went, went-go</i>. Quan dubtis, busca la forma a la columna del passat de la <b>Taula de verbs</b> i mira a quina fila és.']);
 
+/* =====================================================================
+   UNIT 2 · Talent show (espectacle de talents)
+   ===================================================================== */
+T('en_voc_talent',[
+ H('Per a què serveix')+'Per dir què sap fer cadascú i parlar d\'un concurs o un espectacle: '+ex('My cousin can juggle and tell jokes.','El meu cosí sap fer malabars i contar acudits.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_talent',[['Talents (accions)',['juggle','do cartwheels','do acrobatics','do tricks','make sculptures','paint portraits','play instruments','street dance','read poetry','tell jokes','sing','act','practise']],['L\'espectacle',['stage','audience','competition','prize','winner']]]),
+ H('Frases útils')+exs([['What can you do? — I can do magic tricks.','Què saps fer? — Sé fer trucs de màgia.'],['She\'s good at painting portraits.','Pinta molt bé retrats.'],['He practises every day.','Practica cada dia.'],['The audience clapped a lot.','El públic va aplaudir molt.'],['Who won the prize?','Qui va guanyar el premi?']]),
+ H('Verbs que van junts')+'Fixa\'t quin verb va amb cada activitat: <b>do</b> cartwheels / acrobatics / tricks · <b>make</b> sculptures · <b>paint</b> portraits · <b>play</b> instruments · <b>tell</b> jokes · <b>read</b> poetry. Aprèn-les com un bloc.',
+ H('Compte!')+'En anglès britànic, el verb és <b>practise</b> (amb s) i el nom <b>practice</b> (amb c). Als Estats Units ho escriuen tot amb c. <b>Audience</b> és el públic (un grup), i va en singular: <i>The audience <b>was</b> great.</i>',
+ H('Errors típics')+'No diguis '+no('make jokes')+' → <i><b>tell</b> jokes</i>. No diguis '+no('do sculptures')+' → <i><b>make</b> sculptures</i>. <b>Juggle</b> s\'escriu amb doble g.',
+ H('Truc')+TRUC_VOC+' Imagina\'t presentant el concurs: <i>And now... Laura can juggle!</i>']);
+
+T('en_better_at',[
+ H('Què és')+'Per dir que algú fa bé (o malament) una activitat fem servir <b>good at / bad at</b>. Com que <b>good</b> i <b>bad</b> són irregulars, per comparar diem <b>better at</b> (millor) i <b>the best at</b> (el millor).',
+ H('La forma')+tb(['Adjectiu','Comparatiu (+ than)','Superlatiu'],[['good (bo)','<b>better</b> (millor)','<b>the best</b> (el millor)'],['bad (dolent)','<b>worse</b> (pitjor)','<b>the worst</b> (el pitjor)']])+'<b>be + good at + verb -ing</b> (o un nom): <i>I\'m good at <b>drawing</b>. I\'m good at <b>maths</b>.</i>',
+ H('Exemples')+exs([['I\'m good at singing.','Cant bé. / Se\'m dona bé cantar.'],['My brother is bad at telling jokes.','El meu germà conta malament els acudits.'],['Lucy is better at juggling than me.','La Lucy fa malabars millor que jo.'],['I\'m worse at dancing than my sister.','Ballo pitjor que la meva germana.'],['Who is the best at acting?','Qui és el millor actuant?'],['Tom is the worst at cooking in my family.','En Tom és el que cuina pitjor de la família.']]),
+ H('Ortografia de -ing')+'Darrere de <b>at</b>, el verb porta <b>-ing</b>: sing → sing<b>ing</b> · dance → danc<b>ing</b> (perd la e) · swim → swi<b>mm</b>ing (dobla la consonant) · juggle → juggl<b>ing</b>.',
+ H('Errors típics')+'Mai '+no('gooder')+' ni '+no('more good')+' → <i>better</i>. Mai '+no('the goodest')+' → <i>the best</i>. Mai '+no('badder')+' → <i>worse</i>. No diguis '+no('good in')+' → <i>good <b>at</b></i>. I darrere at, -ing: '+no('good at sing')+' → <i>good at sing<b>ing</b></i>.',
+ H('Truc')+'Recorda la família: <b>good – better – the best</b> i <b>bad – worse – the worst</b>. El comparatiu va amb <b>than</b> (que) i el superlatiu, amb <b>the</b>.']);
+
+T('en_compar',[
+ H('Què és')+'El <b>comparatiu</b> serveix per comparar <b>dues</b> coses o persones. Sempre va seguit de <b>than</b> (que): '+ex('A dog is bigger than a cat.','Un ca és més gros que un moix.'),
+ H('La regla')+tb(['Adjectiu','Com es fa','Exemples'],[['curt (1 síl·laba)','+ <b>-er</b>','tall → tall<b>er</b>, fast → fast<b>er</b>, old → old<b>er</b>'],['acaba en -e','+ <b>-r</b>','nice → nice<b>r</b>, large → large<b>r</b>'],['vocal + consonant','dobla + <b>-er</b>','big → bi<b>gg</b>er, hot → ho<b>tt</b>er, thin → thi<b>nn</b>er'],['acaba en -y','y → <b>-ier</b>','happy → happ<b>ier</b>, easy → eas<b>ier</b>, funny → funn<b>ier</b>'],['llarg (2-3 síl·labes o més)','<b>more</b> + adjectiu','more beautiful, more expensive, more interesting'],['irregulars','forma pròpia','good → <b>better</b>, bad → <b>worse</b>, far → <b>further</b>']]),
+ H('Exemples')+exs([['My brother is taller than me.','El meu germà és més alt que jo.'],['Today is hotter than yesterday.','Avui fa més calor que ahir.'],['Maths is easier than English for me.','Per a mi, les mates són més fàcils que l\'anglès.'],['This film is more interesting than that one.','Aquesta pel·lícula és més interessant que aquella.'],['Your idea is better than mine.','La teva idea és millor que la meva.']]),
+ H('Altres maneres de comparar')+'<b>as ... as</b> = tan ... com: <i>I\'m <b>as tall as</b> my sister.</i> (Som tan alt com la meva germana.) · <b>not as ... as</b> = no tan ... com: <i>A cat is <b>not as big as</b> a horse.</i>',
+ H('Errors típics')+'No posis les dues coses: mai '+no('more bigger')+' → <i>bigger</i>. No diguis '+no('beautifuller')+' → <i>more beautiful</i>. No confonguis <b>than</b> (que) amb <b>then</b> (després): '+no('taller then')+' → <i>taller <b>than</b></i>.',
+ H('Truc')+'Compta les síl·labes: una síl·laba → <b>-er</b>; tres o més → <b>more</b>. Les de dues acabades en -y fan <b>-ier</b> (happy, easy, busy).']);
+
+T('en_super',[
+ H('Què és')+'El <b>superlatiu</b> diu quin és el número u d\'un grup (el més alt, el més ràpid, el millor). Sempre porta <b>the</b> davant: '+ex('The cheetah is the fastest animal in the world.','El guepard és l\'animal més ràpid del món.'),
+ H('La regla')+tb(['Adjectiu','Comparatiu','Superlatiu'],[['curt: tall','tall<b>er</b>','<b>the</b> tall<b>est</b>'],['acaba en -e: nice','nice<b>r</b>','<b>the</b> nice<b>st</b>'],['vocal + consonant: big','bi<b>gg</b>er','<b>the</b> bi<b>gg</b>est'],['acaba en -y: funny','funn<b>ier</b>','<b>the</b> funn<b>iest</b>'],['llarg: beautiful','more beautiful','<b>the most</b> beautiful'],['good','better','<b>the best</b>'],['bad','worse','<b>the worst</b>']]),
+ H('Exemples')+exs([['Mount Everest is the highest mountain in the world.','L\'Everest és la muntanya més alta del món.'],['Laura is the youngest in my class.','La Laura és la més jove de la classe.'],['It was the best day of my life!','Va ser el millor dia de la meva vida!'],['This is the most expensive restaurant in town.','Aquest és el restaurant més car del poble.'],['Who is the funniest person in your family?','Qui és la persona més divertida de la teva família?']]),
+ H('In o of?')+'Darrere del superlatiu, per dir el grup: <b>in</b> + un lloc o un grup (<i>in the world, in my class, in the family</i>) i <b>of</b> + un període o un nombre (<i>of the year, of my life, of the three</i>).',
+ H('Comparatiu o superlatiu?')+'Dues coses → comparatiu + than: <i>A dog is <b>bigger than</b> a cat.</i> Tres o més → superlatiu amb the: <i>The whale is <b>the biggest</b> animal.</i>',
+ H('Errors típics')+'No t\'oblidis el <b>the</b>: '+no('She is tallest')+' → <i>She is <b>the</b> tallest</i>. No posis dues vegades: '+no('the most biggest')+' → <i>the biggest</i>. No diguis '+no('the goodest')+' → <i>the best</i>.',
+ H('Truc')+'<b>-er</b> per a dos, <b>-est</b> per al número u. I el número u sempre porta <b>the</b>, com una medalla d\'or.']);
+
 
 })();
