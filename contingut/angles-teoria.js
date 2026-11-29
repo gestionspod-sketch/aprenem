@@ -169,5 +169,51 @@ T('en_super',[
  H('Errors típics')+'No t\'oblidis el <b>the</b>: '+no('She is tallest')+' → <i>She is <b>the</b> tallest</i>. No posis dues vegades: '+no('the most biggest')+' → <i>the biggest</i>. No diguis '+no('the goodest')+' → <i>the best</i>.',
  H('Truc')+'<b>-er</b> per a dos, <b>-est</b> per al número u. I el número u sempre porta <b>the</b>, com una medalla d\'or.']);
 
+/* =====================================================================
+   UNIT 3 · International food (menjar del món)
+   ===================================================================== */
+T('en_voc_dishes',[
+ H('Per a què serveix')+'Per parlar de plats de diferents països, de com són de gust i d\'una recepta: '+ex('Noodles are from China. This curry is very spicy!','Els fideus són de la Xina. Aquest curri pica molt!'),
+ H('Les paraules, agrupades')+vocTb('en_voc_dishes',[['Plats del món',['curry','dumplings','fish and chips','kebabs','noodles','rice and beans','stew']],['De quin gust és',['spicy','sweet','salty','sour','delicious','disgusting']],['Coberts',['fork','knife','spoon','chopsticks']],['A la cuina',['recipe','cook','taste']]]),
+ H('Frases útils')+exs([['What\'s your favourite dish?','Quin és el teu plat preferit?'],['Fish and chips is from the UK.','El peix amb patates és del Regne Unit.'],['It tastes sweet.','Té gust dolç.'],['In Japan people eat with chopsticks.','Al Japó la gent menja amb bastonets.'],['Can I taste it?','El puc tastar?']]),
+ H('Paraules iguals o semblants')+'Moltes paraules de plats es diuen gairebé igual en català: <i>paella, sushi, tacos, pizza, curry</i>. En canvi, els gustos són molt diferents: <b>spicy / hot</b> (picant), <b>salty</b> (salat), <b>sour</b> (agre).',
+ H('Compte!')+'<b>Knife</b> (ganivet) té una k que no sona, i el plural és <b>knives</b>. <b>Hot</b> vol dir calent, però també picant. <b>Cook</b> és cuinar i també cuiner. <b>Taste</b> és tastar i també gust.',
+ H('Errors típics')+'No diguis '+no('It\'s very salt')+' → <i>It\'s very <b>salty</b></i> (salt és la sal). No escriguis '+no('delicius')+' → <i>delic<b>ious</b></i>. <b>Chopsticks</b> va en plural: <i>a pair of chopsticks</i>.',
+ H('Truc')+TRUC_VOC+' Fes el menú d\'un restaurant imaginari amb plats de quatre països.']);
+
+T('en_want_obj',[
+ H('Què és')+'Per dir que volem que <b>una altra persona</b> faci una cosa, en anglès no diem «want that». Fem servir <b>want + persona + to + verb</b>: '+ex('My mum wants me to help in the kitchen.','La mare vol que l\'ajudi a la cuina.'),
+ H('La forma')+'<b>want / ask / tell + pronom complement + to + verb</b>'+tb(['Subjecte','Complement'],[['I','<b>me</b>'],['you','<b>you</b>'],['he','<b>him</b>'],['she','<b>her</b>'],['it','<b>it</b>'],['we','<b>us</b>'],['they','<b>them</b>']]),
+ H('Exemples')+exs([['I want you to try this curry.','Vull que tastis aquest curri.'],['The chef wants us to wash our hands.','El cuiner vol que ens rentem les mans.'],['Dad asked me to set the table.','El pare em va demanar que parés la taula.'],['The teacher told them to be quiet.','El mestre els va dir que fessin silenci.'],['Do you want me to cook?','Vols que cuini jo?'],['She doesn\'t want him to eat the cake.','No vol que ell es mengi el pastís.']]),
+ H('Want, ask i tell')+'<b>want</b> (voler que) · <b>ask</b> (demanar que, amb amabilitat) · <b>tell</b> (dir que, és més una ordre). En negativa, el <b>not</b> va davant del to: <i>She told me <b>not to</b> touch it.</i> (Em va dir que no ho toqués.)',
+ H('Errors típics')+'Mai '+no('I want that you help me')+' → <i>I want <b>you to</b> help me</i>. Fes servir el pronom complement: '+no('She wants I to go')+' → <i>She wants <b>me</b> to go</i>. No t\'oblidis el to: '+no('He wants me help')+' → <i>He wants me <b>to</b> help</i>.',
+ H('Truc')+'L\'ordre és sempre el mateix: <b>qui vol + a qui + to + què</b>. <i>Mum (qui) wants me (a qui) to cook (què).</i>']);
+
+T('en_purpose',[
+ H('Què és')+'Per explicar <b>per a què</b> fem una cosa (la finalitat), en anglès posam <b>to + verb</b>: '+ex('I went to the shop to buy some rice.','Vaig anar a la botiga per comprar arròs.'),
+ H('La forma')+'<b>acció + to + verb (infinitiu)</b>. On en català diem «per + verb», en anglès diem «to + verb».'+tb(['Català','Anglès'],[['per comprar','<b>to buy</b>'],['per aprendre','<b>to learn</b>'],['per veure','<b>to see</b>'],['per no fer tard','<b>not to be</b> late']]),
+ H('Exemples')+exs([['We use a knife to cut the bread.','Feim servir un ganivet per tallar el pa.'],['She went to Italy to learn to cook pasta.','Va anar a Itàlia per aprendre a cuinar pasta.'],['I got up early to make breakfast.','Em vaig aixecar d\'hora per fer el berenar.'],['He saved money to buy a bike.','Va estalviar doblers per comprar una bici.'],['Why did you go to the market? — To buy fruit.','Per què vares anar al mercat? — Per comprar fruita.']]),
+ H('Respondre a «Why?»')+'A una pregunta amb <b>Why...?</b> (per què) podem respondre només amb <b>To + verb</b>: <i>Why are you here? — <b>To see</b> you!</i> També podem respondre amb <b>because</b> (perquè): <i>Because I wanted to see you.</i>',
+ H('For + nom')+'Amb un <b>nom</b> sí que fem servir <b>for</b>: <i>I went to the shop <b>for</b> some bread.</i> · <i>This knife is <b>for</b> cutting meat.</i> (for + verb -ing, quan expliquem per a què serveix un objecte).',
+ H('Errors típics')+'És un error molt típic dir '+no('for buy')+' o '+no('for to buy')+'. Recorda: «per + verb» → <b>to</b> + verb: <i>I came <b>to</b> help</i>.',
+ H('Truc')+'Si darrere de «per» hi ha un <b>verb</b>, en anglès posa <b>to</b>. Si hi ha una <b>cosa</b>, posa <b>for</b>.']);
+
+T('en_voc_food',[
+ H('Per a què serveix')+'Per anar a comprar, fer una llista de la compra i dir quantitats: '+ex('Can I have a bottle of water and a slice of bread, please?','Em pot donar una botella d\'aigua i una llesca de pa, per favor?'),
+ H('Les paraules, agrupades')+vocTb('en_voc_food',[['Aliments bàsics',['rice','meat','chicken','vegetables','salt','sugar','honey','butter','flour','oil']],['Fruita i verdura',['onion','lettuce','grapes','peach','pear','lemon','pineapple','watermelon']],['Menjars i begudes',['juice','soup','sandwich','biscuits']],['Envasos i quantitats',['a bottle of','a glass of','a piece of','a slice of','a bowl of','a packet of','a can of']]]),
+ H('Com es diuen les quantitats')+'Moltes coses no es poden comptar (<i>water, bread, rice, butter</i>). Per dir-ne una quantitat fem servir un envàs o una porció + <b>of</b>: <i>a <b>bottle of</b> water, a <b>slice of</b> bread, a <b>packet of</b> rice, two <b>glasses of</b> juice, a <b>bowl of</b> soup, a <b>piece of</b> cake</i>.',
+ H('Frases útils')+exs([['We need some flour and two eggs.','Necessitam farina i dos ous.'],['I\'d like a glass of orange juice.','Voldria un tassó de suc de taronja.'],['There\'s a can of tomatoes in the cupboard.','Hi ha una llauna de tomàtigues a l\'armari.'],['How much sugar do we need?','Quant de sucre necessitam?'],['Two pieces of pizza, please.','Dos trossos de pizza, per favor.']]),
+ H('Compte!')+'<b>Vegetables</b> i <b>grapes</b> normalment van en plural (<i>I like grapes</i>). <b>Biscuits</b> és britànic; als Estats Units diuen <b>cookies</b>. <b>Can</b> (llauna) també és el verb «poder»; en britànic també es diu <b>tin</b>.',
+ H('Errors típics')+'No posis plural als noms que no es compten: '+no('breads')+', '+no('rices')+' → <i>some bread, two slices of bread</i>. En plural, canvia l\'envàs: <i>two bottle<b>s</b> of water</i>, no '+no('two bottle of waters')+'.',
+ H('Truc')+TRUC_VOC+' Fes la llista de la compra de casa teva en anglès, amb quantitats: <i>a packet of rice, two bottles of milk...</i>']);
+
+T('en_quant',[
+ H('Què és')+'Hi ha noms que es poden <b>comptar</b> (<i>an apple, two apples</i>) i noms que <b>no</b> es poden comptar (<i>milk, water, bread, rice, money, sugar</i>). Segons el tipus de nom fem servir <b>some / any</b> i <b>much / many</b>.',
+ H('Some i any')+tb(['','Comptables (plural)','No comptables'],[['Afirmativa: <b>some</b> (uns, una mica de)','There are <b>some</b> apples.','There is <b>some</b> milk.'],['Negativa: <b>any</b> (cap, gens de)','There aren\'t <b>any</b> apples.','There isn\'t <b>any</b> milk.'],['Pregunta: <b>any</b>','Are there <b>any</b> apples?','Is there <b>any</b> milk?']]),
+ H('Much, many i a lot of')+tb(['','Comptables','No comptables'],[['Molts / molt','<b>many</b> apples','<b>much</b> milk'],['Quants? / Quant?','<b>How many</b> apples?','<b>How much</b> milk?'],['Frases afirmatives','<b>a lot of</b> apples','<b>a lot of</b> milk']])+'<b>Much</b> i <b>many</b> s\'usen sobretot a les negatives i a les preguntes. A les afirmatives és més natural <b>a lot of</b> (o <i>lots of</i>).',
+ H('Exemples')+exs([['We need some eggs for the cake.','Necessitam ous per al pastís.'],['There isn\'t any sugar left.','No queda gens de sucre.'],['Have you got any brothers?','Tens germans?'],['How many people are coming?','Quantes persones vénen?'],['How much water do you drink?','Quanta aigua beus?'],['I don\'t eat much meat, but I eat a lot of vegetables.','No menj gaire carn, però menj moltes verdures.']]),
+ H('Casos especials')+'Per oferir o demanar coses amb amabilitat, fem servir <b>some</b> a la pregunta: <i>Would you like <b>some</b> juice?</i> · <i>Can I have <b>some</b> water?</i> <b>Money</b> no es compta: <i>How <b>much</b> money?</i> <b>People</b> és plural: <i>How <b>many</b> people?</i>',
+ H('Errors típics')+'No diguis '+no('How many money')+' → <i>How <b>much</b> money</i>. No diguis '+no('There aren\'t some')+' → <i>There aren\'t <b>any</b></i>. No posis plural als no comptables: '+no('some breads')+' → <i>some bread</i>.',
+ H('Truc')+'Si pots posar un número davant (<i>two apples</i>) → <b>many</b>. Si no pots (<i>two milks</i> no!) → <b>much</b>. I <b>any</b> va amb «no» i amb «?».']);
 
 })();
