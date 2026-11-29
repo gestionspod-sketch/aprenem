@@ -133,12 +133,19 @@ const hit=(txt,w)=>txt.includes(' '+w+(w.length<=3?' ':''));   // paraules curte
 function searchIndex(){const out=[];
  for(const m of Object.keys(SUBJ)){
   unitsOf(m).forEach(([un,uk],ui)=>uk.forEach(k=>{const v=SK[k];let teo='';try{teo=plain((v.teoria||[]).join(' '))}catch(e){}
-   out.push({t:'tema',m,k,un,ui,name:sfold(v.nom),ctx:sfold(un+' '+SUBJ[m].nom),body:sfold(teo)})}));
+   out.push({t:'tema',m,k,un,ui,name:sfold(v.nom+' '+(v.cerca||'')),ctx:sfold(un+' '+SUBJ[m].nom),body:sfold(teo)})}));
   for(const[kind,list]of[['làmina',LAMINES[m]||[]],['material',MATERIAL[m]||[]]])for(const x of list)out.push({t:kind,m,x,name:sfold(x.nom),ctx:sfold(SUBJ[m].nom+' '+(x.desc||'')),body:''})}
  return out}
-const qWords=q=>fold(q).replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w.length>1);
+// Paraules buides que no ajuden a cercar ("com es fa el past simple" → past, simple)
+const SW=new Set('de del dels la les el els un una i a al als en amb per que com es fa fer què quan on the and of a an is are'.split(' '));
+const qWords=q=>{const w=fold(q).replace(/[^a-z0-9]+/g,' ').split(' ').filter(x=>x.length>1);const f=w.filter(x=>!SW.has(x));return f.length?f:w};
 function searchHTML(q){const words=qWords(q);if(!words.length)return'';
- const res=searchIndex().map(e=>{let sc=0;for(const w of words){if(hit(e.name,w))sc+=e.name.startsWith(' '+w)?6:4;else if(hit(e.ctx,w))sc+=2;else if(hit(e.body,w))sc+=1;else return null}return{e,sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,12);
+ // No cal que hi siguin TOTES les paraules: amb 3 o més paraules se'n pot saltar alguna (p. ex. «past simple + to + infinitiu»).
+ // Primer surten els que en tenen més; a igualtat, els que les tenen al nom del tema.
+ // Les paraules poc freqüents (p. ex. «infinitiu») compten més que les molt freqüents («to», «past»).
+ const need=words.length<=2?words.length:Math.ceil(words.length*.6),idx=searchIndex();
+ const pes={};for(const w of words){const df=idx.filter(e=>hit(e.name,w)||hit(e.ctx,w)||hit(e.body,w)).length;pes[w]=1+Math.log((idx.length+1)/(df+1))}
+ const res=idx.map(e=>{let sc=0,n=0;for(const w of words){const p=pes[w];if(hit(e.name,w)){sc+=(e.name.startsWith(' '+w)?6:4)*p;n++}else if(hit(e.ctx,w)){sc+=2*p;n++}else if(hit(e.body,w)){sc+=p;n++}}return n>=need?{e,sc:sc+n*10}:null}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,12);
  if(!res.length)return`<div class="sres5 empty"><b>No he trobat res amb «${esc(q)}».</b><small>Prova amb una altra paraula o entra a una assignatura.</small></div>`;
  return`<div class="sres5"><div class="sres-h lbl">${res.length} ${res.length===1?'resultat':'resultats'}</div>${res.map(({e})=>e.t==='tema'
   ?topicRow(e.k,{show:`${SUBJ[e.m].nom} · Unitat ${e.ui+1}: ${esc(e.un)}`})

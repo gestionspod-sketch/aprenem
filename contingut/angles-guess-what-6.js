@@ -163,7 +163,8 @@ const VMU=[['I','like','rock music'],['My brother','likes','football'],['We','en
 
 /* ---------- temes de gramàtica ---------- */
 Object.assign(SK,{
- en_verb_to:{mat:'angles',ab:'Tv',curs:[6],bloc:EV,nom:'Verb + to + verb (want to, try to...)',
+ en_verb_to:{mat:'angles',ab:'Tv',curs:[6],bloc:EV,nom:'Verb + to + infinitiu (wanted to, tried to, ask / tell someone to)',cerca:'past simple passat wanted tried decided needed infinitive',   // paraules extra per al cercador
+ 
   teoria:['Quan un verb en porta un altre darrere, molts cops el segon va amb <b>to</b> + infinitiu: <i>I <b>want to go</b> camping. We <b>tried to light</b> a fire.</i>',
    'Verbs que funcionen així: <b>want, need, try, decide, hope, learn, forget, promise, would like</b>. Només el primer verb canvia (wanted, tries...); el segon queda sempre igual: <b>to</b> + verb.',
    'Per demanar o manar a algú: <b>ask / tell + persona + to</b>: <i>Mum <b>asked me to tidy</b> my room.</i> En negativa, <b>not to</b>: <i>The guide <b>told us not to run</b>.</i>'],
