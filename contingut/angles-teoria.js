@@ -237,5 +237,34 @@ T('en_adverbs',[
  H('Errors típics')+'L\'error més típic: '+no('goodly')+' o '+no('She sings good')+' → <i>She sings <b>well</b></i>. No posis -ly a <i>fast</i> o <i>hard</i>: '+no('fastly')+'. Compte: <b>hardly</b> vol dir «gairebé no», no «molt fort». I l\'adjectiu va amb noms: <i>a <b>slow</b> song</i>, no '+no('a slowly song')+'.',
  H('Truc')+'Pregunta-te: parlo d\'una <b>cosa</b> (com és?) → adjectiu. Parlo d\'una <b>acció</b> (com es fa?) → adverbi. I recorda: <b>good</b> és com és; <b>well</b> és com es fa.']);
 
+/* =====================================================================
+   UNIT 5 · Now and then (abans i ara)
+   ===================================================================== */
+T('en_voc_media',[
+ H('Per a què serveix')+'Per comparar com ens comunicàvem i ens informàvem abans i com ho feim ara: '+ex('My grandparents wrote letters. Now we send text messages.','Els meus padrins escrivien cartes. Ara enviam missatges.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_media',[['Abans',['letter','envelope','stamp','typewriter','newspaper','magazine','dictionary','encyclopedia','radio','television','phone call']],['Ara',['email','text message','e-book','website','online game','video call','search']]]),
+ H('Frases útils')+exs([['In the past, people wrote letters.','Antigament, la gent escrivia cartes.'],['Now we can make video calls.','Ara podem fer videotrucades.'],['I read the news on a website.','Llegeixo les notícies en una pàgina web.'],['My grandma still reads the newspaper.','La meva padrina encara llegeix el diari.'],['Search for it online.','Cerca-ho a internet.']]),
+ H('Abans i ara')+'Per comparar, fem servir <b>in the past / years ago</b> (abans, fa anys) amb el passat, i <b>now / nowadays / today</b> (ara, avui dia) amb el present: <i>Years ago people <b>listened</b> to the radio. Nowadays we <b>watch</b> videos online.</i>',
+ H('Compte!')+'<b>Letter</b> vol dir carta i també lletra (de l\'alfabet). <b>Stamp</b> és el segell de correus. <b>Text</b> pot ser un nom (un missatge) i un verb: <i>Text me!</i> (Envia\'m un missatge!). <b>E-mail</b> i <b>e-book</b> es poden escriure amb guió o sense.',
+ H('Errors típics')+'No escriguis '+no('enciclopedy')+' → <i>encyclop<b>e</b>dia</i>. No diguis '+no('send a letter by email')+' si és un correu electrònic: <i>send an email</i>. <b>News</b> (notícies) va en singular: <i>The news <b>is</b> on.</i>',
+ H('Truc')+TRUC_VOC+' Fes dues columnes, «Then» i «Now», i posa cada paraula a la seva.']);
+
+T('en_could',[
+ H('Què és')+'<b>Could / couldn\'t</b> és el passat de <b>can / can\'t</b>. Serveix per dir el que <b>sabíem</b> o <b>podíem</b> fer abans: '+ex('When I was four, I could swim.','Quan tenia quatre anys, ja sabia nedar.'),
+ H('La forma')+tb(['','Present','Passat'],[['Afirmativa','I <b>can</b> ride a bike.','I <b>could</b> ride a bike.'],['Negativa','She <b>can\'t</b> read.','She <b>couldn\'t</b> read.'],['Pregunta','<b>Can</b> you swim?','<b>Could</b> you swim?'],['Resposta curta','Yes, I can. / No, I can\'t.','Yes, I could. / No, I couldn\'t.']])+'És igual per a totes les persones, i el verb de darrere va en <b>infinitiu sense to</b>.',
+ H('Exemples')+exs([['My grandad could fix radios.','El meu padrí sabia arreglar ràdios.'],['I couldn\'t read when I was three.','No sabia llegir quan tenia tres anys.'],['Fifty years ago people couldn\'t send emails.','Fa cinquanta anys la gent no podia enviar correus.'],['Could you speak English when you were six? — No, I couldn\'t.','Sabies parlar anglès quan tenies sis anys? — No.'],['We couldn\'t go out because it was raining.','No vàrem poder sortir perquè plovia.']]),
+ H('Dos significats')+'<b>Could</b> vol dir «sabia fer» (habilitat: <i>I could swim</i>) i també «vaig poder / podia» (possibilitat: <i>We couldn\'t go out</i>). A més, <i>Could you...?</i> serveix per demanar coses amb molta educació: <i><b>Could</b> you help me, please?</i>',
+ H('Errors típics')+'El verb de darrere va net: mai '+no('she could reads')+', '+no('I could to swim')+' ni '+no('I could swam')+'. No facis servir did: mai '+no('I didn\'t could')+' → <i>I couldn\'t</i>. I a la pregunta, could va primer: <i>Could you...?</i>',
+ H('Truc')+'<b>can → could</b>, <b>can\'t → couldn\'t</b>. La <b>l</b> de could no sona: es pronuncia com «cud».']);
+
+T('en_voc_tech',[
+ H('Per a què serveix')+'Per parlar dels aparells que fem servir cada dia i dels grans invents: '+ex('Alexander Graham Bell invented the telephone.','Alexander Graham Bell va inventar el telèfon.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_tech',[['Aparells',['mobile phone','tablet','laptop','camera','printer','headphones','telescope','light bulb','wheel']],['Parts i accessoris',['screen','keyboard','battery','charger']],['A internet',['website','email','password','download','print','video game']],['Invents',['invent','invention','inventor']]]),
+ H('Frases útils')+exs([['My battery is low. Where\'s the charger?','Tinc poca bateria. On és el carregador?'],['Don\'t tell anyone your password.','No diguis a ningú la teva contrasenya.'],['Can I print this page?','Puc imprimir aquesta pàgina?'],['Who invented the light bulb?','Qui va inventar la bombeta?'],['The wheel is a very old invention.','La roda és un invent molt antic.']]),
+ H('Família de paraules')+'Del verb <b>invent</b> (inventar) surten <b>invention</b> (un invent) i <b>inventor</b> (qui inventa). Passa igual amb altres verbs: <i>print → printer</i> (impressora), <i>paint → painter</i>, <i>play → player</i>. La terminació <b>-er / -or</b> vol dir «qui fa» o «la màquina que fa».',
+ H('Compte!')+'<b>Mobile phone</b> és britànic; als Estats Units diuen <b>cell phone</b>. <b>Laptop</b> és l\'ordinador portàtil (<i>lap</i> = la falda). <b>Headphones</b> sempre va en plural. Per dir qui va inventar una cosa fem servir el passat: <i>invent<b>ed</b></i>.',
+ H('Errors típics')+'No confonguis '+no('an invent')+' → <i>an <b>invention</b></i> (invent és el verb). No escriguis '+no('pasword')+' → <i>pa<b>ss</b>word</i>. No diguis '+no('discharge an app')+' → <i><b>download</b> an app</i>.',
+ H('Truc')+TRUC_VOC+' Mira al teu voltant a casa i digues el nom en anglès de cada aparell que vegis.']);
+
 
 })();
