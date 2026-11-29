@@ -233,4 +233,97 @@ T('mt_frac_resta',[
  `${H('Errors típics')}Restar també els denominadors: ${F(5,6)} − ${F(1,2)} no és ${no(F(4,4))}. Fixa't que ${F(4,4)} = 1 i, en canvi, ${F(5,6)} ja és menys que 1: restant no pot sortir més! I oblidar convertir el numerador quan canvies el denominador.`,
  `${H('Truc per comprovar')}Fes la prova de la resta sumant: resultat + el que has restat = la primera fracció. ${F(7,12)} + ${F(2,12)} = ${F(9,12)} = ${F(3,4)}. És correcte.`]);
 
+/* =====================================================================
+   5 · NOMBRES DECIMALS
+   ===================================================================== */
+T('mt_frac_dec',[
+ `${H('Què és i per a què serveix')}Les fraccions i els nombres decimals són dues maneres d'escriure la mateixa quantitat. Un quart d'euro és ${F(1,4)} €, que és 0,25 €. Recorda que <b>una fracció és una divisió</b>: ${F(3,4)} = 3 : 4 = 0,75.`,
+ `${H('Les posicions decimals')}Després de la coma venen les <b>dècimes</b> (${F(1,10)} = 0,1), les <b>centèsimes</b> (${F(1,100)} = 0,01) i les <b>mil·lèsimes</b> (${F(1,1000)} = 0,001).`+tb(['U','','d','c','m'],[['4',',','7','2','5']])+`4,725 són 4 unitats, 7 dècimes, 2 centèsimes i 5 mil·lèsimes. Es llegeix «quatre coma set-cents vint-i-cinc» o «quatre unitats i set-centes vint-i-cinc mil·lèsimes».`,
+ `${H('De fracció a decimal, pas a pas')}${ol(['Si el denominador és 10, 100 o 1.000, escriu el numerador i deixa tantes xifres decimals com zeros té el denominador: '+F(7,10)+' = 0,7; '+F(23,100)+' = 0,23; '+F(5,1000)+' = 0,005.','Si no, divideix el numerador entre el denominador (afegint zeros després de la coma): '+F(7,8)+' = 7 : 8 = 0,875.','Una altra manera: busca una fracció equivalent amb denominador 10 o 100: '+F(3,5)+' = '+F(6,10)+' = 0,6 i '+F(9,20)+' = '+F(45,100)+' = 0,45.'])}`,
+ `${H('De decimal a fracció')}Escriu el nombre sense coma a dalt i, a baix, un 1 amb tants zeros com xifres decimals. Després simplifica: 0,35 = ${F(35,100)} = <b>${F(7,20)}</b>; 1,2 = ${F(12,10)} = <b>${F(6,5)}</b>; 0,125 = ${F(125,1000)} = <b>${F(1,8)}</b>.`,
+ `${H('Equivalències que convé saber')}`+tb(['Fracció',F(1,2),F(1,4),F(3,4),F(1,5),F(1,8),F(1,10),F(1,20),F(1,100)],[['Decimal','0,5','0,25','0,75','0,2','0,125','0,1','0,05','0,01']]),
+ `${H('Casos especials')}Algunes divisions no s'acaben mai: ${F(1,3)} = 0,333... i ${F(2,3)} = 0,666... (són decimals <b>periòdics</b>). Si la fracció és més gran que 1, el decimal també: ${F(7,4)} = 1,75. Els zeros a la dreta de l'última xifra decimal no canvien res: 0,5 = 0,50 = 0,500.`,
+ `${H('Errors típics')}Escriure ${F(3,4)} com ${no('3,4')}: la ratlla de la fracció no és una coma! Escriure ${F(7,100)} com ${no('0,7')}: com que 100 té dos zeros, calen dues xifres decimals: <b>0,07</b>.`,
+ `${H('Truc per comprovar')}El nombre de xifres decimals ha de coincidir amb els zeros del denominador (10, 100, 1.000). I si la fracció és més petita que 1, el decimal ha de començar per «0,».`]);
+
+T('mt_dec_ordre',[
+ `${H('Què és i per a què serveix')}Comparar decimals serveix per saber qui ha guanyat una cursa (12,35 s o 12,4 s?), quin producte és més barat o qui ha saltat més lluny.`,
+ `${H('Com es fa, pas a pas')}${ol(['Compara la <b>part entera</b>. Si és diferent, ja està: 7,1 '+GT+' 6,95.','Si és igual, compara les <b>dècimes</b>.','Si són iguals, compara les <b>centèsimes</b>, i després les <b>mil·lèsimes</b>.','Si t\'ajuda, afegeix zeros a la dreta perquè tots tenguin les mateixes xifres decimals.'])}`,
+ `${H('Exemples resolts')}${ul([`3,7 i 3,65 → 3,70 i 3,65 → 3,7 ${GT} 3,65.`,`0,09 i 0,1 → 0,09 i 0,10 → 0,1 és més gran.`,`Cursa: 12,35 s i 12,4 s → 12,35 i 12,40 → guanya qui ha fet <b>12,35 s</b> (menys temps).`,`Ordenar 2,5; 2,05; 2,55 i 2,505 → 2,500; 2,050; 2,550; 2,505 → 2,05 ${LT} 2,5 ${LT} 2,505 ${LT} 2,55.`])}`,
+ `${H('Casos especials')}Entre dos decimals sempre n'hi ha d'altres: entre 2,3 i 2,4 hi ha 2,31; 2,35; 2,399... (infinits!). Els zeros <b>de la dreta</b> no canvien el valor (0,5 = 0,50), però els zeros <b>de just després de la coma</b> sí: 0,5 no és el mateix que 0,05. A la recta numèrica, el nombre més gran és el que queda més a la dreta.`,
+ `${H('Errors típics')}Pensar que un decimal és més gran perquè té <b>més xifres</b>: 2,125 no és més gran que 2,3. Mirar la part decimal com si fos un nombre enter (125 és més que 3, però 0,125 és menys que 0,3).`,
+ `${H('Truc per comprovar')}Pensa en diners: 2,3 € són 2 euros i 30 cèntims, i 2,125 € són 2 euros i poc més de 12 cèntims. Clarament, 2,3 € és més.`]);
+
+T('decimals',[
+ `${H('Què és i per a què serveix')}Sumam i restam decimals cada vegada que pagam o miram el canvi: una revista d'1,80 € i un suc de 2,35 €, quant costen junts? La coma separa la part entera de la part decimal.`,
+ `${H('Com es fa, pas a pas')}${ol(['Col·loca els nombres un davall l\'altre amb les <b>comes alineades</b>: unitats davall unitats, dècimes davall dècimes...','Si un nombre té menys xifres decimals, afegeix-hi <b>zeros</b> a la dreta.','Suma o resta com si fossin nombres naturals.','Posa la coma al resultat, a la mateixa columna.'])}`,
+ `${H('Exemples resolts')}<br>${col('2,35','+','1,80','4,15')}${col('12,40','−','3,75','8,65')}${col('7,00','−','2,36','4,64')}<br>Fixa't que 1,8 s'escriu 1,80; 12,4 s'escriu 12,40; i el 7 s'escriu 7,00.`,
+ `${H('Casos especials')}Un nombre enter també té coma, encara que no la veguem: 7 = 7,00. Amb diners, sempre s'escriuen dues xifres decimals (4,5 € = 4,50 €). Es poden sumar més de dos nombres de la mateixa manera: 1,5 + 0,25 + 3 = 1,50 + 0,25 + 3,00 = 4,75.`,
+ `${H('Errors típics')}Alinear els nombres per la dreta, com amb els naturals: 2,35 + 1,8 no és ${no('2,53')}. Oblidar la coma al resultat. A la resta 7 − 2,36, no posar els zeros i restar només 7 − 2.`,
+ `${H('Truc per comprovar')}<b>Estima</b> amb nombres rodons: 2,35 + 1,8 és gairebé 2 + 2 = 4, i 4,15 hi és a prop. A la resta, comprova sumant: 8,65 + 3,75 = 12,40.`]);
+
+T('mt_dec_mult',[
+ `${H('Què és i per a què serveix')}Si un quilo de pomes costa 1,45 € i en compres 3 kg, pagues 1,45 × 3 = 4,35 €. Multiplicar decimals serveix per calcular preus, mesures i àrees.`,
+ `${H('Per 10, 100 o 1.000')}Corre la coma <b>1, 2 o 3 llocs cap a la dreta</b> (tants com zeros). Si falten xifres, hi posam zeros: 3,45 × 100 = 345; 0,7 × 1.000 = 700; 5,2 × 10 = 52.`,
+ `${H('Dos nombres qualssevol, pas a pas')}${ol(['Multiplica com si no hi hagués comes.','Compta les xifres decimals de <b>tots dos</b> factors i suma-les.','Al resultat, posa la coma deixant aquest nombre de xifres a la dreta.'])}`,
+ `${H('Exemples resolts')}${ul(['2,4 × 1,3 → 24 × 13 = 312. Hi ha 1 + 1 = 2 xifres decimals → <b>3,12</b>','1,45 × 3 → 145 × 3 = 435. Hi ha 2 xifres decimals → <b>4,35</b>','0,25 × 0,4 → 25 × 4 = 100. Hi ha 2 + 1 = 3 xifres decimals → 0,100 = <b>0,1</b>'])}`,
+ `${H('Casos especials')}${ul(['Si falten xifres per posar la coma, afegeix zeros a l\'esquerra: 0,3 × 0,2 → 3 × 2 = 6 → calen 2 decimals → <b>0,06</b>.','Multiplicar per 0,1 és com dividir entre 10, i per 0,01 com dividir entre 100: 56 × 0,1 = 5,6.','Multiplicar per un nombre més petit que 1 fa el resultat <b>més petit</b>: 8 × 0,5 = 4 (la meitat).'])}`,
+ `${H('Errors típics')}Posar la coma comptant només els decimals d'un factor: 2,4 × 1,3 no és ${no('31,2')}. A 0,3 × 0,2, escriure ${no('0,6')} (calen dues xifres decimals). I alinear les comes com a la suma: a la multiplicació no cal.`,
+ `${H('Truc per comprovar')}Estima: 2,4 × 1,3 és més que 2 × 1 = 2 i menys que 3 × 2 = 6. Per tant, 3,12 té sentit, però 31,2 o 0,312 no.`]);
+
+T('mt_dec_div',[
+ `${H('Què és i per a què serveix')}Si tres amics paguen a parts iguals un regal de 7,50 €, cadascú posa 7,50 : 3 = 2,50 €. Dividir decimals serveix per repartir diners i mesures, o per saber quantes vegades hi cap una quantitat.`,
+ `${H('Els quatre casos, pas a pas')}${ol(['<b>Entre 10, 100 o 1.000:</b> corre la coma 1, 2 o 3 llocs cap a l\'esquerra: 45,6 : 100 = 0,456; 3 : 1.000 = 0,003.','<b>Decimal entre natural:</b> divideix normalment i, quan baixis la primera xifra decimal, posa la coma al quocient.','<b>Natural entre natural amb residu:</b> posa una coma al quocient, afegeix un 0 al residu i continua dividint.','<b>Divisor decimal:</b> multiplica el dividend i el divisor per 10, 100... fins que el divisor no tengui coma. Després divideix.'])}`,
+ `${H('Exemples resolts')}${ul(['9,36 : 3 → 9 : 3 = 3; baixam el 3 (primera xifra decimal) i posam la coma al quocient; 3 : 3 = 1; 6 : 3 = 2 → <b>3,12</b>','7 : 4 → 1 i sobren 3; posam coma i un zero: 30 : 4 = 7 i sobren 2; 20 : 4 = 5 → <b>1,75</b>','4,5 : 0,15 → multiplicam tots dos per 100 → 450 : 15 = <b>30</b>','6 : 0,5 → multiplicam per 10 → 60 : 5 = <b>12</b> (en 6 hi caben 12 mitges)'])}`,
+ `${H('Casos especials')}${ul(['Si el dividend és més petit que el divisor, el quocient comença per 0: 2,4 : 6 = <b>0,4</b>.','Algunes divisions no s\'acaben mai: 10 : 3 = 3,333... Llavors aproximam, per exemple a les centèsimes: 3,33.','Dividir entre un nombre més petit que 1 fa el resultat <b>més gran</b>: 6 : 0,5 = 12.'])}`,
+ `${H('Errors típics')}Oblidar posar la coma al quocient: 9,36 : 3 no és ${no('312')}. Multiplicar per 10 o 100 només el divisor: 4,5 : 0,15 no es pot convertir en ${no('4,5 : 15')}; cal fer 450 : 15.`,
+ `${H('Truc per comprovar')}Multiplica el quocient pel divisor: ha de sortir el dividend. 3,12 × 3 = 9,36 i 30 × 0,15 = 4,5. És correcte.`]);
+
+/* =====================================================================
+   6 · PROPORCIONALITAT I PERCENTATGES
+   ===================================================================== */
+T('mt_proporcio',[
+ `${H('Què és i per a què serveix')}Dues magnituds són <b>directament proporcionals</b> si, quan una es multiplica per 2, per 3..., l'altra també es multiplica per 2, per 3... Per exemple, els quilos de pomes i el que pagues:`+tb(['Quilos','1','2','3','4','5'],[['Preu (€)','2,10','4,20','6,30','8,40','10,50']])+`Si divideixes el preu entre els quilos, sempre surt el mateix (2,10): és la <b>constant de proporcionalitat</b>.`,
+ `${H('Mètode 1: reducció a la unitat')}${ol(['Calcula quant val <b>una</b> unitat (divideix).','Multiplica pel nombre d\'unitats que et demanen.'])}<br>3 kg costen 6,30 €. 1 kg costa 6,30 : 3 = 2,10 €. 5 kg costen 2,10 × 5 = <b>10,50 €</b>.`,
+ `${H('Mètode 2: regla de tres')}Escriu les dades en dues files i multiplica en creu: si 3 kg → 6,30 €, aleshores 5 kg → 6,30 × 5 : 3 = <b>10,50 €</b>. Multiplicam els dos nombres que van en creu i dividim entre el que queda.`,
+ `${H('Més exemples')}${ul(['Una recepta per a 4 persones porta 300 g de farina. Per a 6 persones: 300 : 4 = 75 g per persona → 75 × 6 = <b>450 g</b>.','Un cotxe fa 160 km en 2 hores, sempre a la mateixa velocitat. En 5 hores: 160 : 2 = 80 km cada hora → 80 × 5 = <b>400 km</b>.'])}`,
+ `${H('Casos especials: quan NO és proporcional')}${ul(['L\'edat i l\'altura: als 6 anys no fas la meitat que als 12.','Un taxi que cobra 3 € per pujar més 1 € per quilòmetre: 1 km costa 4 € i 2 km costen 5 €, no 8 €.','Si 2 pintors pinten una paret en 6 dies, 4 pintors la pinten en 3 dies: quan una magnitud augmenta, l\'altra disminueix. Això és proporcionalitat <b>inversa</b> i no es resol igual.'])}<br>Per saber si una taula és directament proporcional, divideix cada parella de nombres: ha de sortir sempre el mateix.`,
+ `${H('Errors típics')}<b>Sumar</b> en lloc de multiplicar: si 3 kg costen 6 €, 4 kg no costen ${no('7 €')} (sumant 1), sinó 8 €. A la regla de tres, dividir entre el nombre equivocat.`,
+ `${H('Truc per comprovar')}Pensa si el resultat ha de ser més gran o més petit: 5 kg han de costar més que 3 kg. I divideix el resultat entre les unitats: 10,50 : 5 = 2,10, el mateix preu per quilo que abans.`]);
+
+T('percentatges',[
+ `${H('Què és i per a què serveix')}El <b>percentatge</b> (%) vol dir «de cada 100». El 25 % vol dir 25 de cada 100: a la quadrícula hi ha 25 quadrets pintats de 100.`+grid(25)+`Els percentatges surten a les rebaixes (−20 %), a la bateria del mòbil (75 %) o a les notícies (el 60 % de la població).`,
+ `${H('Com es calcula, pas a pas')}Per calcular el p % d'un nombre:${ol(['Multiplica el nombre pel percentatge.','Divideix el resultat entre 100.'])}<br>Un percentatge és una fracció amb denominador 100: 25 % = ${F(25,100)} = ${F(1,4)}.`,
+ `${H('Exemples resolts')}${ul(['20 % de 50 → 50 × 20 = 1.000 → 1.000 : 100 = <b>10</b>','15 % de 80 → 80 × 15 = 1.200 → 1.200 : 100 = <b>12</b>','35 % de 240 → 240 × 35 = 8.400 → 8.400 : 100 = <b>84</b>'])}`,
+ `${H('Percentatges fàcils')}`+tb(['Percentatge','Vol dir','Es calcula'],[['100 %','tot','el mateix nombre'],['50 %','la meitat','dividir entre 2'],['25 %','la quarta part','dividir entre 4'],['75 %','tres quartes parts','dividir entre 4 i multiplicar per 3'],['20 %','la cinquena part','dividir entre 5'],['10 %','la desena part','dividir entre 10'],['1 %','la centèsima part','dividir entre 100']]),
+ `${H('Casos especials')}${ul(['Combina percentatges fàcils: 15 % de 80 = 10 % (8) + 5 % (la meitat de 8, que és 4) = 12.','Pot haver-hi més del 100 %: el 150 % de 40 és 60.','Quin percentatge és? Divideix la part entre el total i multiplica per 100: 12 de 48 → 12 : 48 = 0,25 → <b>25 %</b>.'])}`,
+ `${H('Errors típics')}Dividir el nombre entre el percentatge (50 : 20). Pensar que el 20 % de 50 és 20. Confondre el 5 % amb el 50 %.`,
+ `${H('Truc per comprovar')}Compara amb la meitat i la quarta part. El 35 % de 240 ha de ser menys de la meitat (120) i més de la quarta part (60). 84 hi encaixa.`]);
+
+T('mt_fdp',[
+ `${H('Què és i per a què serveix')}Una mateixa quantitat es pot escriure de tres maneres: com a <b>fracció</b>, com a <b>decimal</b> i com a <b>percentatge</b>. «La meitat de la classe» és ${F(1,2)} de la classe, 0,5 de la classe o el 50 % de la classe. Saber passar d'una a l'altra ajuda a comparar i a calcular.`,
+ `${H('Com es passa d\'una a l\'altra')}${ol([`<b>Fracció → decimal:</b> divideix el numerador entre el denominador. ${F(3,4)} = 3 : 4 = 0,75.`,`<b>Decimal → percentatge:</b> multiplica per 100. 0,75 → 75 %.`,`<b>Percentatge → decimal:</b> divideix entre 100. 8 % → 0,08.`,`<b>Percentatge → fracció:</b> posa'l damunt 100 i simplifica. 40 % = ${F(40,100)} = ${F(2,5)}.`,`<b>Fracció → percentatge:</b> busca una equivalent amb denominador 100. ${F(3,5)} = ${F(60,100)} = 60 %.`])}`,
+ `${H('Exemples resolts')}${ul([`${F(3,4)} = 0,75 = 75 %`,`${F(2,5)} = 0,4 = 40 %`,`0,08 = 8 % = ${F(8,100)} = ${F(2,25)}`,`35 % = 0,35 = ${F(35,100)} = ${F(7,20)}`])}`,
+ `${H('Equivalències que convé saber')}`+tb(['Fracció',F(1,2),F(1,4),F(3,4),F(1,5),F(1,10),F(1,100),'1'],[['Decimal','0,5','0,25','0,75','0,2','0,1','0,01','1'],['Percentatge','50 %','25 %','75 %','20 %','10 %','1 %','100 %']]),
+ `${H('Casos especials')}${ul([`${F(1,3)} = 0,333... que és aproximadament el 33 % (no és exacte).`,`Més d'1 vol dir més del 100 %: 1,5 = 150 % = ${F(3,2)}.`,`Mig per cent: 0,5 % = 0,005.`])}`,
+ `${H('Errors típics')}Dir que 0,5 és el ${no('5 %')}: és el <b>50 %</b>. Dir que 0,08 és el ${no('80 %')}: és el <b>8 %</b>. Escriure ${F(1,4)} com ${no('0,4')} o ${no('4 %')}: és 0,25 i 25 %.`,
+ `${H('Truc per comprovar')}Les dues primeres xifres decimals són el percentatge: 0,37 → 37 %. Si només n'hi ha una, afegeix un zero: 0,4 = 0,40 → 40 %.`]);
+
+T('mt_descomptes',[
+ `${H('Què és i per a què serveix')}A les botigues, el preu canvia amb percentatges. Un <b>descompte</b> (rebaixa) fa baixar el preu; un <b>augment</b>, com l'IVA (un impost que a Espanya sol ser del 21 %), el fa pujar.`,
+ `${H('Com es calcula, pas a pas')}${ol(['Calcula el percentatge del preu (preu × percentatge : 100).','Si és un <b>descompte</b>, resta\'l del preu. Si és un <b>augment</b>, suma\'l.'])}`,
+ `${H('Exemples resolts')}${ul(['Uns pantalons de 60 € amb un 25 % de descompte: 25 % de 60 = 15 € → 60 − 15 = <b>45 €</b>.','Un joc de 40 € més el 21 % d\'IVA: 21 % de 40 = 8,40 € → 40 + 8,40 = <b>48,40 €</b>.','Una bicicleta de 250 € puja un 10 %: 10 % de 250 = 25 € → 250 + 25 = <b>275 €</b>.'])}`,
+ `${H('Mètode ràpid')}Si et descompten el 15 %, pagues el 85 % (100 − 15). Una jaqueta de 80 € amb un 15 % de descompte: 80 × 85 : 100 = <b>68 €</b>. Ho pots comprovar: el 15 % de 80 és 12, i 80 − 12 = 68.`,
+ `${H('Casos especials')}${ul(['Quin descompte m\'han fet? Divideix el descompte entre el preu inicial i multiplica per 100: 12 € de descompte sobre 48 € → 12 : 48 × 100 = <b>25 %</b>.','Dos descomptes seguits no se sumen: 100 € amb un 20 % fan 80 €, i un altre 10 % sobre 80 € fa 72 € (no 70 €).'])}`,
+ `${H('Errors típics')}Donar el descompte com si fos el preu final (respondre 15 € en lloc de 45 €). Restar el percentatge com si fossin euros: 60 € amb un 25 % de descompte no és ${no('60 − 25 = 35 €')}. I a l'augment, calcular el 21 % però oblidar sumar-lo.`,
+ `${H('Truc per comprovar')}Amb un descompte, el preu final ha de ser <b>més petit</b>; amb un augment, <b>més gran</b>. I preu final + descompte = preu inicial: 45 + 15 = 60.`]);
+
+T('mt_escales',[
+ `${H('Què és i per a què serveix')}Els mapes i els plànols són dibuixos de la realitat fets més petits. L'<b>escala</b> diu quantes vegades s'ha fet més petit. L'escala 1 : 50.000 vol dir que 1 cm del mapa són 50.000 cm a la realitat (500 m). Pot ser <b>numèrica</b> (1 : 50.000) o <b>gràfica</b> (un segment que indica quants km representa).`,
+ `${H('Com es fa, pas a pas')}${ol(['Mesura la distància al mapa en centímetres.','Multiplica-la pel nombre de l\'escala: distància real = distància al mapa × escala.','Passa el resultat a una unitat còmoda: de cm a m divideix entre 100; de cm a km, entre 100.000.'])}`,
+ `${H('Exemples resolts')}${ul(['Mapa a escala 1 : 200.000. Dues ciutats estan a 3 cm → 3 × 200.000 = 600.000 cm = <b>6 km</b>.','Plànol d\'una casa a escala 1 : 100. Una habitació fa 4 cm → 4 × 100 = 400 cm = <b>4 m</b>.','Al revés: a escala 1 : 50.000, quants cm són 2 km? 2 km = 200.000 cm → 200.000 : 50.000 = <b>4 cm</b>.'])}`,
+ `${H('Casos especials')}${ul(['Escala gràfica: si un segment de 2 cm diu «10 km», cada centímetre del mapa són 5 km.','Escala d\'ampliació: 2 : 1 vol dir que el dibuix és el doble de gran que la realitat (per dibuixar una formiga, per exemple).','Com més gran és el nombre de l\'escala, més petit surt tot i menys detalls hi ha: un mapa a 1 : 1.000.000 mostra un país; un a 1 : 1.000, un barri.'])}`,
+ `${H('Errors típics')}Oblidar canviar les unitats: 600.000 cm no són ${no('600.000 km')}. Multiplicar quan cal dividir (quan passes de la realitat al mapa). Confondre centímetres i metres.`,
+ `${H('Truc per comprovar')}Per passar de cm a km es lleven 5 zeros (km, hm, dam, m, dm, cm: són 5 graons). I mira si el resultat és raonable: una habitació de 40 m o un poble a 6.000 km no tenen sentit!`]);
+
 })();
