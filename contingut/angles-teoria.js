@@ -412,4 +412,46 @@ T('en_voc_daily',[
  H('Errors típics')+'No t\'oblidis la -s amb he / she: '+no('She get up at eight')+' → <i>She get<b>s</b> up</i>. No diguis '+no('I do my bed')+' → <i>I <b>make</b> my bed</i>. No diguis '+no('I go to the bed')+' → <i>I go to bed</i>. <b>Wake up</b> és despertar-se; <b>get up</b> és aixecar-se del llit.',
  H('Truc')+TRUC_VOC+' Explica en veu alta el teu dia, de matí a vespre, amb les paraules <i>first, then, after that, finally</i>.']);
 
+/* =====================================================================
+   UNIT 11 · Me and the world (jo, la família i el món)
+   ===================================================================== */
+T('en_voc_family',[
+ H('Per a què serveix')+'Per presentar la teva família i explicar qui és qui: '+ex('My mum\'s sister is my aunt. Her children are my cousins.','La germana de la mare és la meva tia. Els seus fills són els meus cosins.'),
+ H('Les paraules, agrupades')+vocTb('en_voc_family',[['La família de casa',['mother','father','parents','brother','sister','twins','only child','baby','stepmother']],['Els padrins i els néts',['grandmother','grandfather','grandparents','grandson','granddaughter']],['Altres familiars',['uncle','aunt','cousin','nephew','niece']],['Fills i parella',['son','daughter','children','husband','wife']]]),
+ H('Parelles home / dona')+tb(['Home','Dona','Plural (tots dos)'],[['father (dad)','mother (mum)','parents'],['brother','sister','brothers and sisters'],['grandfather','grandmother','grandparents'],['son','daughter','children'],['uncle','aunt','uncles and aunts'],['nephew','niece','—'],['husband','wife','—']])+'<b>Cousin</b> és igual per a nins i nines.',
+ H('De qui és? (\'s)')+'Per dir de qui és una cosa o una persona, posam <b>\'s</b> darrere del nom de la persona: <i>my brother<b>\'s</b> bike</i> (la bici del meu germà) · <i>Laura<b>\'s</b> dad</i> (el pare de la Laura). Amb un plural acabat en -s, només l\'apòstrof: <i>my parents<b>\'</b> car</i>.',
+ H('Frases útils')+exs([['Have you got any brothers or sisters? — Yes, I\'ve got one sister.','Tens germans? — Sí, tenc una germana.'],['I\'m an only child.','Som fill únic.'],['My grandparents live in Sóller.','Els meus padrins viuen a Sóller.'],['This is my cousin Marc. He\'s my uncle\'s son.','Aquest és el meu cosí Marc. És el fill del meu oncle.']]),
+ H('Errors típics')+'<b>Parents</b> vol dir pare i mare, no «parents» (familiars), que en anglès és <i>relatives</i>. No diguis '+no('my brother\'s')+' quan vols dir «els meus germans» → <i>my brothers</i>. <b>Children</b> ja és plural: no '+no('childrens')+'. I no confonguis '+no('the bike of my brother')+' → <i>my brother\'s bike</i>.',
+ H('Truc')+TRUC_VOC+' Dibuixa el teu arbre genealògic i escriu el nom en anglès de cada relació: <i>grandma, uncle, cousin...</i>']);
+
+const countriesTb=(()=>{const t=((SK.en_voc_countries&&SK.en_voc_countries.teoria)||[]).find(x=>/<table/.test(x));return t?`<div class="tablewrap">${t.replace(/></g,'> <')}</div>`:''})();
+T('en_voc_countries',[
+ H('Per a què serveix')+'Per dir d\'on és algú, quina llengua parla i parlar dels països del món: '+ex('I\'m from Spain. I\'m Spanish.','Som d\'Espanya. Som espanyol.'),
+ H('Països i nacionalitats')+countriesTb,
+ H('País o nacionalitat?')+'Amb el <b>país</b> fem servir <b>from</b>: <i>I\'m <b>from</b> Italy.</i> La <b>nacionalitat</b> va sola, com un adjectiu: <i>I\'m <b>Italian</b>.</i> · <i>an <b>Italian</b> pizza</i>. Moltes llengües es diuen igual que la nacionalitat: <i>She speaks <b>French</b>. He speaks <b>Chinese</b>.</i>',
+ H('Les terminacions')+'Les nacionalitats solen acabar en: <b>-an / -ian</b> (American, Italian, Brazilian, Canadian) · <b>-ish</b> (Spanish, English, Irish, British) · <b>-ese</b> (Chinese, Japanese, Portuguese). N\'hi ha d\'especials: <i>France → French</i>, <i>Greece → Greek</i>, <i>Wales → Welsh</i>.',
+ H('Exemples')+exs([['Where are you from? — I\'m from Majorca.','D\'on ets? — Som de Mallorca.'],['My friend Yuki is Japanese.','La meva amiga Yuki és japonesa.'],['They speak Portuguese in Brazil.','Al Brasil parlen portuguès.'],['Paella is a Spanish dish.','La paella és un plat espanyol.']]),
+ H('On es parla anglès')+'Es parla anglès al Regne Unit (Anglaterra, Escòcia, Gal·les i Irlanda del Nord), a Irlanda, als Estats Units, al Canadà, a Austràlia, a Nova Zelanda i a molts altres països. <b>British</b> vol dir del Regne Unit; <b>English</b>, d\'Anglaterra (i la llengua).',
+ H('Errors típics')+'En anglès, països, nacionalitats i llengües van <b>sempre amb majúscula</b>: '+no('spanish')+' → <i>Spanish</i>. No diguis '+no('I\'m from Spanish')+' → <i>I\'m from <b>Spain</b></i>. Alguns països porten <b>the</b>: <i>the USA, the UK</i>.',
+ H('Truc')+'Aprèn-los en parelles, país + nacionalitat: <i>Spain-Spanish, France-French, China-Chinese</i>. Mira un mapa i digues d\'on són els teus esportistes o cantants preferits.']);
+
+T('en_like_ing',[
+ H('Què és')+'Per parlar dels teus <b>gustos</b> fem servir <b>like, love, enjoy, hate, don\'t mind</b> seguits d\'un verb amb <b>-ing</b>: '+ex('I love dancing.','M\'encanta ballar.'),
+ H('Del que més al que menys')+tb(['Frase','Vol dir'],[['I love ... 😍','M\'encanta'],['I really like / I enjoy ... 😀','M\'agrada molt / gaudeixo'],['I like ... 🙂','M\'agrada'],['I don\'t mind ... 😐','No em fa res, no m\'importa'],['I don\'t like ... 🙁','No m\'agrada'],['I hate ... 😠','Odii, no suport']]),
+ H('Exemples')+exs([['I like reading comics.','M\'agrada llegir còmics.'],['She hates getting up early.','No suporta aixecar-se d\'hora.'],['We enjoy going to the beach.','Gaudim anant a la platja.'],['My dad doesn\'t mind cooking.','Al meu pare no li fa res cuinar.'],['Do you like swimming? — Yes, I do.','T\'agrada nedar? — Sí.'],['What do you like doing at the weekend?','Què t\'agrada fer el cap de setmana?']]),
+ H('Ortografia de -ing')+tb(['El verb acaba en...','Què fem','Exemples'],[['la majoria','+ <b>-ing</b>','read → read<b>ing</b>, play → play<b>ing</b>'],['<b>-e</b>','perd la e','dance → danc<b>ing</b>, ride → rid<b>ing</b>'],['una vocal + una consonant','dobla la consonant','swim → swi<b>mm</b>ing, run → ru<b>nn</b>ing, get → ge<b>tt</b>ing'],['<b>-ie</b>','ie → <b>y</b>','lie → l<b>y</b>ing']]),
+ H('Amb he / she / it')+'El verb de gust porta <b>-s</b> i la negativa és amb <b>doesn\'t</b>: <i>She <b>likes</b> reading. He <b>doesn\'t like</b> cooking. <b>Does</b> she <b>like</b> dancing?</i> Amb <i>like, love</i> i <i>hate</i> també es pot dir «to + verb» (<i>I like to read</i>), però amb <b>enjoy</b> i <b>don\'t mind</b>, sempre -ing.',
+ H('Errors típics')+'No diguis '+no('I like read')+' → <i>I like read<b>ing</b></i>. No diguis '+no('I enjoy to swim')+' → <i>I enjoy swimm<b>ing</b></i>. Compte amb '+no('danceing')+' → <i>dancing</i>, i '+no('swiming')+' → <i>swi<b>mm</b>ing</i>. Per dir «m\'agrada» no diguis '+no('me like')+' → <i><b>I</b> like</i>.',
+ H('Truc')+'Darrere d\'un verb de gust, l\'altre verb porta <b>-ing</b>, com si fos el nom d\'una activitat: <i>swimming, reading, dancing</i>.']);
+
+T('en_connect',[
+ H('Què és')+'Els <b>connectors</b> són paraules que uneixen dues idees. Fan que les frases siguin més llargues, més clares i més ben fetes, sobretot quan escrius un text.',
+ H('Els cinc connectors bàsics')+tb(['Connector','Per a...','Exemple'],[['<b>and</b> (i)','afegir una idea','I\'ve got a brother <b>and</b> a sister.'],['<b>but</b> (però)','dir una cosa contrària','I like cats <b>but</b> I don\'t like dogs.'],['<b>or</b> (o)','triar entre dues coses','Do you want tea <b>or</b> juice?'],['<b>because</b> (perquè)','dir la causa','I\'m happy <b>because</b> it\'s Friday.'],['<b>so</b> (així que, per això)','dir la conseqüència','It was late, <b>so</b> I went to bed.']]),
+ H('Exemples')+exs([['It was sunny, so we went to the beach.','Feia sol, així que vàrem anar a la platja.'],['I didn\'t go out because I was ill.','No vaig sortir perquè estava malalt.'],['She can sing but she can\'t dance.','Sap cantar però no sap ballar.'],['We can play football or go swimming.','Podem jugar a futbol o anar a nedar.'],['I opened the door and the cat came in.','Vaig obrir la porta i el moix va entrar.']]),
+ H('Connectors per ordenar')+'Per explicar una història o una recepta en ordre: <b>first</b> (primer), <b>then</b> (després), <b>next</b> (a continuació), <b>after that</b> (després d\'això), <b>finally</b> (finalment): <i>First I had breakfast, then I brushed my teeth and finally I went to school.</i>',
+ H('Compte!')+'A les llistes de més de dues coses, <b>and</b> va només abans de la darrera: <i>apples, pears <b>and</b> bananas</i>. Davant de <b>so</b> i de <b>but</b> sovint posam una coma. <b>Because</b> respon a una pregunta amb <i>Why?</i>: <i>Why are you tired? — <b>Because</b> I went to bed late.</i>',
+ H('Errors típics')+'No confonguis <b>because</b> i <b>so</b>: '+no('I was tired, because I went to bed')+' → <i>I was tired, <b>so</b> I went to bed</i>. No escriguis '+no('becouse')+' → <i>bec<b>au</b>se</i>. I no repeteixis «and» a cada paraula: '+no('apples and pears and bananas')+'.',
+ H('Truc')+'<b>because</b> mira enrere: explica <b>per què</b> ha passat. <b>so</b> mira endavant: explica <b>què passa després</b>.']);
+
+
 })();
