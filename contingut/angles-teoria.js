@@ -352,5 +352,17 @@ T('en_relative',[
  H('Errors típics')+'No facis servir <b>which</b> per a persones: '+no('the girl which won')+' → <i>the girl <b>who</b> won</i>. No facis servir <b>who</b> per a coses: '+no('the mask who I made')+' → <i>the mask <b>which</b> I made</i>. Per als llocs, <b>where</b>, no '+no('which')+'. I no posis «what» com a relatiu: '+no('the costume what I wore')+'.',
  H('Truc')+'Pregunta-te: és una persona? → <b>who</b> («qui»). És una cosa o un animal? → <b>which</b>. És un lloc? → <b>where</b> («on»).']);
 
+/* =====================================================================
+   UNIT 9 · Get it right! (evita els errors típics)
+   ===================================================================== */
+T('en_word_order',[
+ H('Què és')+'En anglès, l\'ordre de les paraules és molt important i sovint és diferent del català. En aquest tema repassam tres casos que fan equivocar molt: l\'ordre dels <b>adjectius</b>, on va <b>enough</b> i on va <b>very much</b>.',
+ H('Els adjectius van davant')+'En anglès, l\'adjectiu va <b>davant</b> del nom i <b>no porta plural</b>: <i>a <b>red</b> umbrella</i> (un paraigua vermell) · <i>two <b>red</b> umbrellas</i> (no '+no('reds umbrellas')+').',
+ H('L\'ordre de diversos adjectius')+tb(['1 Opinió','2 Mida','3 Edat','4 Forma','5 Color','6 Origen','7 Material','Nom'],[['beautiful','big','old','round','red','Spanish','wooden','guitar'],['nice','small','new','square','blue','Italian','plastic','box']])+exs([['a lovely little dog','un ca petit preciós'],['a big old house','una casa gran i vella'],['a beautiful old Spanish guitar','una guitarra espanyola vella i preciosa'],['a small round plastic table','una tauleta rodona de plàstic']]),
+ H('Enough')+'<b>Enough</b> (prou, suficient) va <b>darrere</b> de l\'adjectiu: <i>big <b>enough</b></i>, <i>old <b>enough</b></i>. Però <b>davant</b> d\'un nom: <i><b>enough</b> money</i>.<br>'+exs([['This tent isn\'t big enough for four people.','Aquesta tenda no és prou gran per a quatre persones.'],['I\'m not old enough to drive.','No som prou gran per conduir.'],['We haven\'t got enough chairs.','No tenim prou cadires.']]),
+ H('Very much')+'<b>Very much</b> (molt) va <b>al final</b> de la frase, darrere del que t\'agrada: <i>I like rock music <b>very much</b>.</i> · <i>Thank you <b>very much</b>.</i> Mai entre el verb i el complement.',
+ H('Errors típics')+'Mai '+no('a umbrella red')+' → <i>a red umbrella</i>. Mai '+no('enough big')+' → <i>big enough</i>. Mai '+no('I like very much rock music')+' → <i>I like rock music very much</i>. Recorda també <b>a</b> / <b>an</b>: davant d\'un so de vocal, <b>an</b> (<i>an old house</i>).',
+ H('Truc')+'Per a l\'ordre dels adjectius, recorda: <b>O-M-E-F-C-O-M</b> (Opinió, Mida, Edat, Forma, Color, Origen, Material). L\'opinió sempre va primer, i el material just abans del nom.']);
+
 
 })();
