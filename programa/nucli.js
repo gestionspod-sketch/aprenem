@@ -75,25 +75,40 @@ async function gemini(contents,{json=false,system=''}={}){
   if(tc&&r.status===400&&/think/i.test(msg))return call(m,false);   // el model no accepta l'opció de pensar: sense
   return{status:r.status,msg,busy:[429,500,502,503,504].includes(r.status)}};
  const wait=ms=>new Promise(res=>setTimeout(res,ms));
- // 1) el model triat, fins a 3 intents si Google està saturat (si tarda massa, es passa directament a un altre model)
- let last;for(const ms of [0,2500,6000]){if(ms)await wait(ms);last=await call(S.cfg.model);if(last.text!=null)return last.text;if(!last.busy||last.slow)break}
- // 2) si continua saturat, es prova amb altres models «flash» del mateix compte
- if(last.busy){for(const m of (await geminiAlts()).slice(0,last.slow?1:3)){const x=await call(m);if(x.text!=null)return x.text;if(!x.busy){last=x;break}last=x;if(x.slow)break;await wait(1500)}}
- if(last.slow)throw new Error('La IA de Google tarda massa a respondre ara mateix. Torneu-ho a provar d\'aquí a una estona, o escriviu un text més curt.');
- if(last.net)throw new Error('No hi ha connexió amb la IA. Comproveu Internet i torneu-ho a provar.');
- if(last.status===429)throw new Error('S\'ha arribat al límit d\'ús gratuït de la IA per ara. Torneu-ho a provar d\'aquí a una estona (el límit es renova cada dia).');
- if(last.busy)throw new Error('Els servidors de la IA de Google estan saturats ara mateix. Ho hem provat diverses vegades i amb altres models. Torneu-ho a provar d\'aquí a uns minuts.');
- throw new Error(last.msg);
+ // Ordre dels models: primer el que va funcionar l'última vegada (es recorda), després el triat i després altres del compte.
+ // 429 = s'ha acabat la quota gratuïta d'AQUELL model (cada model té la seva): es passa de seguida al següent.
+ // 503/500 = model saturat: un segon intent curt i al següent. 404 = el model no existeix per a aquesta clau: al següent.
+ // 400/401/403 = clau no vàlida o sense permís: és igual per a tots els models, s'atura.
+ const fatal=x=>[400,401,403].includes(x.status);
+ const recorda=(m,t)=>{if(S.cfg.okModel!==m){S.cfg.okModel=m;save()}return t};
+ const tried=new Set();let last=null,quota=false,slow=false,net=false;
+ const prova=async(m,intents)=>{tried.add(m);for(let k=0;k<intents;k++){if(k)await wait(2000);const x=await call(m);last=x;
+   if(x.text!=null)return x.text;if(x.status===429)quota=true;if(x.slow)slow=true;if(x.net)net=true;
+   if(!x.busy||x.status===429||x.slow)break}return null};
+ for(const m of [...new Set([S.cfg.okModel,S.cfg.model].filter(Boolean))]){const t=await prova(m,2);if(t!=null)return recorda(m,t);if(fatal(last))break}
+ if(!fatal(last)){const alts=(await geminiAlts()).filter(m=>!tried.has(m)).slice(0,slow?2:5);
+  for(const m of alts){const t=await prova(m,1);if(t!=null)return recorda(m,t);if(fatal(last))break}}
+ const det=last&&last.msg?`\n\n(Detall de Google: ${String(last.msg).slice(0,180)})`:'';
+ if(fatal(last))throw new Error('Google no accepta la clau de la IA. Reviseu-la a Zona famílies → Configuració i pitjau «Provar la connexió».'+det);
+ if(quota)throw new Error('S\'ha arribat al límit d\'ús gratuït de la IA per avui en tots els models provats. Torneu-ho a provar més tard (el límit es renova cada dia).'+det);
+ if(slow)throw new Error('La IA de Google tarda massa a respondre ara mateix. Torneu-ho a provar d\'aquí a una estona, o escriviu un text més curt.');
+ if(net)throw new Error('No hi ha connexió amb la IA. Comproveu Internet i torneu-ho a provar.');
+ if(last&&last.busy)throw new Error('Els servidors de la IA de Google estan saturats ara mateix. Ho hem provat amb diversos models. Torneu-ho a provar d\'aquí a uns minuts.'+det);
+ throw new Error((last&&last.msg)||'No s\'ha pogut connectar amb la IA.');
 }
 // Altres models de Gemini disponibles per a la clau (per si el triat està saturat). Es desa la llista una vegada per sessió.
 let GEM_ALTS=null;
 async function geminiAlts(){if(GEM_ALTS)return GEM_ALTS;
- try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':S.cfg.key}});if(!r.ok)return[];const d=await r.json();
+ const RESERVA=['gemini-flash-latest','gemini-flash-lite-latest'];   // si no es pot llegir la llista de models
+ try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200',{headers:{'x-goog-api-key':S.cfg.key}});if(!r.ok)return RESERVA;const d=await r.json();
   const v=n=>parseFloat((n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1]||0);
+  // Primer els àlies estables («-latest»), després els models estables i al final els «preview» (es saturen més sovint)
+  const rang=n=>/latest/.test(n)?0:/preview/.test(n)?2:1;
   GEM_ALTS=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>m.name.replace(/^models\//,''))
-   .filter(n=>/^gemini-/.test(n)&&/flash/.test(n)&&!/image|tts|audio|live|embed|thinking|exp/.test(n)&&n!==S.cfg.model)
-   .sort((a,b)=>v(b)-v(a)||(/preview/.test(a)-/preview/.test(b))||a.length-b.length)}
- catch(e){GEM_ALTS=[]}return GEM_ALTS}
+   .filter(n=>/^gemini-/.test(n)&&/flash/.test(n)&&!/image|tts|audio|live|embed|thinking|exp/.test(n))
+   .sort((a,b)=>rang(a)-rang(b)||v(b)-v(a)||(/lite/.test(a)-/lite/.test(b))||a.length-b.length);
+  if(!GEM_ALTS.length)GEM_ALTS=RESERVA}
+ catch(e){GEM_ALTS=RESERVA}return GEM_ALTS}
 // Missatge d'espera amb un comptador de segons (s'atura sol quan el missatge desapareix)
 function iaEspera(st,txt){st.innerHTML=`<div class="fb info">${txt} <b class="ia-seg">0 s</b><br><span class="muted">Sol tardar entre 10 i 40 segons. No tanqueu la pàgina.</span></div>`;
  const t0=Date.now(),b=st.querySelector('.ia-seg'),iv=setInterval(()=>{if(!b.isConnected)return clearInterval(iv);b.textContent=Math.round((Date.now()-t0)/1000)+' s'},1000)}
