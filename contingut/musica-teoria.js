@@ -156,4 +156,75 @@ T('mu_completar',[
  `${H('Confusions típiques')}${ul([`Respondre el total del compàs o el que ja hi ha, en lloc del que <b>falta</b>: a un 4/4 amb 3 temps no hi falten ${no('4')} ni ${no('3')}, hi falta <b>1</b>.`,'Oblidar el puntet quan falten 3 temps o 1 i ½.','Oblidar sumar els silencis que ja hi ha.'])}`,
  `${H('Truc per recordar-ho')}Pensa en una capsa d'ous: el compàs és la capsa i té forats fixos. Compta els forats plens i omple els buits, ni més ni menys. Quan acabis, torna a sumar tot el compàs: ha de donar el número de dalt.`]);
 
+/* =====================================================================
+   5 · INTERVALS I ALTERACIONS
+   ===================================================================== */
+T('mu_intervals',[
+ `${H('Què és un interval')}Un <b>interval</b> és la <b>distància</b> entre dues notes. Es mesura comptant les notes que hi ha de la primera a la darrera, <b>totes dues incloses</b>. Per exemple, de do a mi: do (1), re (2), mi (3) → és una <b>tercera</b>.`+
+  notes([{n:0,d:'r',hi:1,w:40},{n:1,d:'r',w:40},{n:2,d:'r',hi:1,w:40}],{max:240}),
+ `${H('Els noms dels intervals')}`+tb(['Interval','Exemple'],[['2a · <b>segona</b>','do-re'],['3a · <b>tercera</b>','do-mi'],['4a · <b>quarta</b>','do-fa'],['5a · <b>quinta</b>','do-sol'],['6a · <b>sexta</b>','do-la'],['7a · <b>sèptima</b>','do-si'],['8a · <b>octava</b>','do-do agut']])+
+  `L'<b>octava</b> va d'una nota a la mateixa nota més aguda: sonen tan semblants que tenen el mateix nom. Si les dues notes són la mateixa, es diu <b>uníson</b>.`,
+ `${H('Com es compta, pas a pas')}${ol(['Escriu el nom de la primera nota.','Escriu les notes seguides fins a arribar a la segona (pujant o baixant, segons on sigui).','Compta-les totes, també la primera i la darrera.','El número que t\'ha sortit és l\'interval.'])}`,
+ `${H('Exemples resolts')}${ul(['De re a la (pujant): re, mi, fa, sol, la → 5 notes → <b>quinta</b>.','De sol a do agut: sol, la, si, do → 4 notes → <b>quarta</b>.','De mi a do (baixant): mi, re, do → 3 notes → <b>tercera descendent</b>.','De fa a fa agut: 8 notes → <b>octava</b>.'])}`,
+ `${H('Ascendent o descendent, melòdic o harmònic')}Si la segona nota és més aguda, l'interval és <b>ascendent</b>; si és més greu, és <b>descendent</b>. Si les dues notes sonen <b>una després de l'altra</b>, és un interval <b>melòdic</b>; si sonen <b>alhora</b> (una damunt l'altra), és <b>harmònic</b>.`+
+  notes([{n:0,d:'r',w:40},{n:4,d:'r',w:60},{n:0,d:'r',w:.01},{n:4,d:'r',w:40}],{max:240})+play([0,4],'Escolta una quinta',{dur:.7,gap:.8}),
+ `${H('Al pentagrama')}Hi ha un truc visual: si les dues notes són a <b>línies</b> seguides (o a espais seguits), l'interval és una <b>tercera</b>; si una és a una línia i l'altra a l'espai de just damunt, és una <b>segona</b>. Les quintes van de línia a línia saltant-ne una (o d'espai a espai saltant-ne un).`,
+ `${H('Confusions típiques')}${ul([`No comptar la primera nota: de do a mi no és ${no('una segona')} (re, mi), és una <b>tercera</b> (do, re, mi).`,'Comptar les passes en lloc de les notes: les passes sempre donen un número de menys.','Confondre la direcció: mira quina nota és més amunt al pentagrama.'])}`,
+ `${H('Truc per recordar-ho')}Compta amb els dits: posa un dit per a cada nota, des de la primera fins a la darrera. Quants dits tens aixecats? Aquest és l'interval. De do a sol: do, re, mi, fa, sol → 5 dits → quinta.`]);
+
+T('mu_alteracions',[
+ `${H('Què són les alteracions')}Les <b>alteracions</b> són signes que es posen <b>davant</b> d'una nota (a l'esquerra, a la mateixa línia o espai) per canviar-ne una mica l'altura. Amb les set notes només no n'hi ha prou per fer tota la música: les alteracions ens donen les notes «del mig».`,
+ `${H('Les tres alteracions')}`+tb(['Signe','Nom','Què fa'],[['♯','<b>sostingut</b>','<b>puja</b> mig to'],['♭','<b>bemoll</b>','<b>baixa</b> mig to'],['♮','<b>becaire</b>','<b>anul·la</b> l\'alteració']])+
+  `D'esquerra a dreta: fa sostingut, si bemoll i fa becaire (torna a ser fa natural).`+notes([{n:3,d:'r',acc:1,w:46},{n:6,d:'r',acc:-1,w:46},{n:3,d:'r',acc:2,w:46}],{max:280}),
+ `${H('Tons i semitons')}El <b>semitò</b> (o mig to) és la distància més petita entre dues notes en la nostra música. Un <b>to</b> són <b>dos semitons</b>. Al piano, d'una tecla a la del costat (blanca o negra) hi ha un semitò. Entre do i re hi ha un to, perquè al mig hi ha una tecla negra: do♯ (do sostingut), que és la mateixa tecla que re♭ (re bemoll).`+
+  play([[0,0],[0,1],[1,0]],'Escolta do, do sostingut i re',{dur:.5,gap:.6}),
+ `${H('Els semitons naturals')}Entre <b>mi i fa</b> i entre <b>si i do</b> només hi ha un <b>semitò</b>, sense cap alteració: per això al piano no hi ha tecla negra entre aquestes notes. Entre totes les altres notes seguides hi ha un to. Per tant, mi♯ (mi sostingut) sona com fa, i do♭ (do bemoll) sona com si.`,
+ `${H('Quant de temps dura una alteració')}Una alteració escrita davant d'una nota afecta aquesta nota i <b>totes les que són al mateix lloc fins al final del compàs</b>. Al compàs següent, la nota torna a ser natural, si no s'hi torna a escriure l'alteració. Si hi ha un <b>becaire</b> dins el mateix compàs, l'alteració s'anul·la des d'allà.`,
+ `${H('L\'armadura')}Quan una alteració s'ha d'aplicar a tota la peça, s'escriu una sola vegada al principi, just després de la clau: és l'<b>armadura</b>. Si a l'armadura hi ha un fa♯ (fa sostingut), tots els fa de la peça són sostinguts.`,
+ `${H('Confusions típiques')}${ul([`Girar-les: el sostingut <b>puja</b> i el bemoll <b>baixa</b>, i no ${no('al revés')}.`,'Escriure l\'alteració darrere la nota: va sempre <b>davant</b>, encara que en parlar la diguem després (do sostingut).','Oblidar dir l\'alteració quan es llegeix la nota.','Pensar que entre mi i fa hi ha una nota negra al piano.'])}`,
+ `${H('Truc per recordar-ho')}El <b>sostingut</b> sembla una escala per pujar (♯): et <b>sosté</b> amunt. El <b>bemoll</b> (♭) sembla una b petita que pesa i fa <b>baixar</b>. I el becaire és el que «ho deixa com era».`]);
+
+/* =====================================================================
+   6 · L'ESCALA
+   ===================================================================== */
+T('mu_escala',[
+ `${H('Què és una escala')}Una <b>escala</b> és una sèrie de notes <b>seguides</b>, pujant o baixant, que comença i acaba amb la mateixa nota (a una octava de distància). L'escala més senzilla és la de <b>do major</b>: do, re, mi, fa, sol, la, si, do. Només fa servir les tecles blanques del piano.`+
+  notes([{n:0,d:'r',w:34},{n:1,d:'r',w:34},{n:2,d:'r',hi:1,w:34},{n:3,d:'r',hi:1,w:34},{n:4,d:'r',w:34},{n:5,d:'r',w:34},{n:6,d:'r',hi:1,w:34},{n:7,d:'r',hi:1,w:34}],{max:380})+
+  play([0,1,2,3,4,5,6,7],'Escolta l\'escala de do',{dur:.42,gap:.45}),
+ `${H('Els graus')}Cada nota de l'escala és un <b>grau</b> i es numera amb <b>números romans</b>:`+
+  tb(['Grau','Nota'],[['I','do'],['II','re'],['III','mi'],['IV','fa'],['V','sol'],['VI','la'],['VII','si']])+
+  `El primer grau, la nota que dona nom a l'escala, és la <b>tònica</b>: és la nota on la música «descansa» i sona acabada.`,
+ `${H('Tons i semitons de l\'escala major')}Entre les notes de l'escala hi ha <b>tons</b> (T) i <b>semitons</b> (S) en aquest ordre: <b>T T S T T T S</b>.`+
+  tb(['De...','Distància'],[['do-re','to'],['re-mi','to'],['mi-fa','<b>semitò</b>'],['fa-sol','to'],['sol-la','to'],['la-si','to'],['si-do','<b>semitò</b>']])+
+  `En total, l'escala major té <b>5 tons i 2 semitons</b>. Al dibuix de més amunt, els dos semitons (mi-fa i si-do) estan marcats en taronja.`,
+ `${H('Per què és tan important')}Totes les escales <b>majors</b> segueixen el mateix ordre T T S T T T S, comencin per la nota que comencin. Si començam per sol, per mantenir l'ordre ens cal un fa♯ (fa sostingut): sol, la, si, do, re, mi, fa♯, sol. Per això cada escala major té les seves alteracions.`,
+ `${H('Escala ascendent i descendent')}Pujant (do, re, mi... do) és <b>ascendent</b>; baixant (do, si, la... do) és <b>descendent</b>. Baixant, els semitons són entre do-si i fa-mi.`,
+ `${H('Confusions típiques')}${ul([`Girar els números: l'escala major té 5 tons i 2 semitons, no ${no('2 tons i 5 semitons')}.`,'Comptar notes en lloc de distàncies: l\'escala té 8 notes (amb el do agut) però 7 distàncies.','Posar els semitons a llocs equivocats: sempre són mi-fa i si-do.'])}`,
+ `${H('Truc per recordar-ho')}Canta l'escala i fixa't que a mi-fa i a si-do el pas és més curtet. L'ordre T T S T T T S es pot recordar així: «dos tons i mig, tres tons i mig».`]);
+
+/* =====================================================================
+   7 · TEMPO I DINÀMICA
+   ===================================================================== */
+T('mu_tempo',[
+ `${H('Què és el tempo')}El <b>tempo</b> (o moviment) és la <b>velocitat</b> d'una peça musical: si s'ha de tocar a poc a poc o de pressa. S'indica al principi de la partitura, damunt el pentagrama, amb paraules <b>italianes</b>, perquè molts músics dels segles passats eren italians i les seves partitures es van fer servir arreu.`,
+ `${H('Els termes, de més lent a més ràpid')}`+tb(['Terme','Significat'],[['<b>Largo</b>','molt lent, ample'],['<b>Lento</b>','lent'],['<b>Adagio</b>','lent i tranquil'],['<b>Andante</b>','al pas d\'una persona que camina'],['<b>Moderato</b>','moderat'],['<b>Allegro</b>','ràpid i alegre'],['<b>Presto</b>','molt ràpid']]),
+ `${H('Canvis de tempo')}De vegades la velocitat canvia dins la mateixa peça:${ul(['<b>Accelerando</b> (accel.): cada vegada més ràpid.','<b>Ritardando</b> (rit.): cada vegada més lent, sovint al final.','<b>A tempo</b>: torna a la velocitat d\'abans.'])}`,
+ `${H('El metrònom')}El <b>metrònom</b> és un aparell que marca el pols amb clics regulars. La velocitat es diu en <b>pulsacions per minut</b>: «negra = 60» vol dir 60 negres per minut, és a dir, un temps cada segon (com el rellotge). «Negra = 120» és el doble de ràpid: dos temps cada segon.`,
+ `${H('Exemples')}Una cançó de bressol sol ser <b>lenta</b> (adagio o andante), perquè ha de fer dormir. Una marxa per caminar és <b>andante</b> o <b>moderato</b>. Una peça per ballar molt animada pot ser <b>allegro</b> o <b>presto</b>.`+
+  play([0,2,4,2,0],'Escolta-ho lent',{dur:.8,gap:.9})+' '+play([0,2,4,2,0],'Escolta-ho ràpid',{dur:.2,gap:.22}),
+ `${H('Confusions típiques')}${ul([`Confondre tempo amb dinàmica: el tempo diu si és <b>ràpid o lent</b>, no si és fort o fluix. Allegro no vol dir ${no('fort')}.`,'Pensar que andante és ràpid: és un pas tranquil, el de caminar.','Girar l\'ordre d\'adagio i allegro: adagio és lent, allegro és ràpid.'])}`,
+ `${H('Truc per recordar-ho')}<b>Allegro</b> sona com «alegre»: les coses alegres són ràpides i saltironejants. <b>Andante</b> ve de l'italià <i>andare</i>, que vol dir caminar. <b>Presto</b> vol dir «aviat», de pressa. I <b>Largo</b>, llarg, molt a poc a poc.`]);
+
+// Reguladors (crescendo i diminuendo) dibuixats sense text
+const hair=svgW(300,40,`<path d="M10 20L130 6M10 20L130 34" fill="none" stroke="${C.l}" stroke-width="3" stroke-linecap="round"/><path d="M170 6L290 20L170 34" fill="none" stroke="${C.o}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,300);
+T('mu_dinamica',[
+ `${H('Què és la dinàmica')}La <b>dinàmica</b> indica la <b>intensitat</b> amb què s'ha de tocar o cantar: fort o fluix. Igual que el tempo, s'escriu amb paraules <b>italianes</b>, però com que surten molt sovint, s'<b>abreugen</b> amb lletres que es posen davall el pentagrama.`,
+ `${H('Els matisos, de més fluix a més fort')}`+tb(['Signe','Nom','Vol dir'],[['<b>pp</b>','pianissimo','molt fluix'],['<b>p</b>','piano','fluix'],['<b>mp</b>','mezzopiano','mig fluix'],['<b>mf</b>','mezzoforte','mig fort'],['<b>f</b>','forte','fort'],['<b>ff</b>','fortissimo','molt fort']]),
+ `${H('Els reguladors')}Per canviar la intensitat a poc a poc s'usen els <b>reguladors</b>, que semblen un angle obert. Si s'obre cap a la dreta, és un <b>crescendo</b> (cada vegada més fort); si es tanca, és un <b>diminuendo</b> (cada vegada més fluix). També es poden escriure amb paraules: <i>cresc.</i> i <i>dim.</i>`+hair+`A l'esquerra, un crescendo; a la dreta, un diminuendo.`,
+ `${H('Un exemple')}Una cançó pot començar <b>p</b> (fluix), fer un <b>crescendo</b> fins al <b>f</b> (fort) a la tornada, i acabar amb un <b>diminuendo</b> fins al <b>pp</b>. Els canvis de dinàmica donen <b>expressió</b> a la música: sense ells, sonaria plana i avorrida.`+
+  muSndBtn([.04,.1,.2,.32,.42].map((v,i)=>({at:i*.5,f:muFreq(4),dur:.45,vol:v})),'Escolta un crescendo'),
+ `${H('Fort no és ràpid ni agut')}La dinàmica només parla de la <b>intensitat</b>. Una peça pot ser lenta i forte, o ràpida i piano. I una nota greu pot ser pianissimo.`,
+ `${H('Confusions típiques')}${ul([`Pensar que <i>piano</i> vol dir el piano instrument: aquí vol dir <b>fluix</b>. I <i>forte</i> vol dir <b>fort</b>, no ${no('ràpid')}.`,'Confondre mp i mf: el que mana és la segona lletra (p = fluix, f = fort); la m (mezzo) vol dir «mig».','Girar els reguladors: si s\'obre, creix; si es tanca, decreix.'])}`,
+ `${H('Truc per recordar-ho')}El piano instrument es diu així perquè va ser un dels primers teclats que podien tocar <b>piano</b> (fluix) i <b>forte</b> (fort) segons la força dels dits: el seu nom complet era <i>pianoforte</i>. I el regulador és com una boca: com més oberta, més fort crida.`]);
+
 })();
