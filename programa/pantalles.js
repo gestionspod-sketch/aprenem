@@ -316,7 +316,8 @@ function pSessio(el){const s=S.sessio,r=recom();let mode=s.mode;
  ${S.cfg.key?'':'<div class="fb warn" style="margin-top:0">Per preparar sessions a partir de fotos cal una clau gratuïta de Google AI Studio (pestanya <b>Configuració</b>). Mentrestant, podeu preparar la sessió manualment aquí davall.</div>'}
  <label>Fotos o documents del llibre o de les fitxes</label><input type="file" id="fi" accept="image/*,application/pdf" multiple>
  <label>Què ha d'estudiar? (podeu escriure o dictar)</label><textarea id="ins" rows="3" placeholder="Ex.: Demà té un examen de fraccions. Té 30 minuts per estudiar. Prepara activitats perquè ho entengui i comprova si està preparat."></textarea>
- <div class="row" style="margin-top:10px"><button id="ai" ${S.cfg.key?'':'disabled'}>Preparar amb IA</button>${micBtn('ins')}</div><div id="aist"></div></div>
+ <p class="muted" style="margin:8px 0 0">La sessió nova substitueix l'anterior. Si heu marcat temes a mà aquí davall, la IA els respecta.</p>
+ <div class="row" style="margin-top:10px"><button id="ai" ${S.cfg.key?'':'disabled'}>Preparar amb IA</button>${micBtn('ins')}<button class="sec" id="nou">Neteja i comença de nou</button></div><div id="aist"></div></div>
  <div class="card"><h3 style="margin-top:0">Sessió d'avui</h3>${s.resum?`<div class="fb info" style="margin-top:0">${esc(s.resum)}</div>`:''}
  <label>Temes</label>${Object.entries(SUBJ).map(([m,sb])=>`<div class="subjh"><span class="tile" style="--c:var(--s-${m});width:36px;height:36px;font-size:18px">${sb.ic}</span>${sb.nom}</div>`+skillsOf(m).map((k,i,a)=>{const v=SK[k];return(v.bloc&&v.bloc!==SK[a[i-1]]?.bloc?`<div class="bloch">${v.bloc}</div>`:'')+`<label class="chk"><input type="checkbox" value="${k}" ${s.skills.includes(k)?'checked':''}><span>${v.ic}</span> ${v.nom} ${badge(k)}</label>`}).join('')).join('')}
  <label>Preguntes de ciències del llibre (opcional, una per línia: <i>pregunta = resposta</i>). Es fan servir al tema «Preguntes del llibre».</label><textarea id="pq" rows="3" placeholder="Quin òrgan bombeja la sang? = cor">${esc((s.preguntes||[]).map(x=>`${x.q} = ${x.a}`).join('\n'))}</textarea>
@@ -329,6 +330,11 @@ function pSessio(el){const s=S.sessio,r=recom();let mode=s.mode;
  <div class="row" style="margin-top:14px;align-items:center"><button id="sv">Desar la sessió</button><span id="svok" class="muted"></span></div></div>
  <div class="card"><h3 style="margin-top:0">Recomanació</h3><p>${r.text}</p><button class="sec" id="ap">Aplicar la recomanació</button></div>`;
  el.querySelectorAll('#md .mode').forEach(b=>b.onclick=()=>{mode=b.dataset.m;el.querySelectorAll('#md .mode').forEach(x=>x.classList.toggle('sel',x===b))});
+ // només compten com a «marcats pels pares» els temes que s'han tocat ara (no els de la sessió anterior)
+ let tocat=false;el.querySelectorAll('label.chk input').forEach(i=>i.onchange=()=>{tocat=true});
+ // buida la sessió anterior (temes, explicació, dictat, preguntes, vocabulari i resum)
+ $('#nou').onclick=()=>{S.sessio={...S.sessio,skills:[],explicacio:'',dictat:'',preguntes:[],vocab:[],resum:''};save();pSessio(el);
+  $('#aist').innerHTML='<div class="fb ok">Sessió anterior esborrada. Ara podeu afegir les fotos o escriure què ha d\'estudiar.</div>';$('#ins').focus()};
  const collect=()=>{S.sessio={...S.sessio,skills:[...el.querySelectorAll('label.chk input:checked')].map(i=>i.value),minuts:+$('#mi').value,mode,explicacio:$('#ex').value.trim(),dictat:$('#dc').value.trim(),dictatLang:$('#dl').value,
   preguntes:$('#pq').value.split('\n').map(l=>{const i=l.lastIndexOf('=');return i<0?null:{q:l.slice(0,i).trim(),a:l.slice(i+1).trim()}}).filter(x=>x&&x.q&&x.a).map(x=>({...x,...((S.sessio.preguntes||[]).find(o=>o.q===x.q&&o.a===x.a)||{})})),
   vocab:$('#vo').value.split('\n').map(l=>l.split('=')).filter(x=>x.length>1&&x[0].trim()&&x[1].trim()).map(([en,ca])=>{en=en.trim();const old=(S.sessio.vocab||[]).find(w=>w.en===en);return{en,ca:ca.trim(),em:old?.em||''}})}};
@@ -337,7 +343,7 @@ function pSessio(el){const s=S.sessio,r=recom();let mode=s.mode;
  $('#ai').onclick=async()=>{const st=$('#aist'),files=[...$('#fi').files],ins=$('#ins').value.trim();
   if(!files.length&&!ins){st.innerHTML='<div class="fb warn">Afegiu alguna foto o escriviu què ha d\'estudiar.</div>';return}
   // es desa el que hi ha marcat al formulari (encara que no s'hagi premut «Desar») i la IA ho respecta
-  collect();const marked=S.sessio.skills.filter(k=>SK[k]);
+  collect();const marked=tocat?S.sessio.skills.filter(k=>SK[k]):[];
   iaEspera(st,'Llegint el material i preparant la sessió...');$('#ai').disabled=true;
   try{const parts=await Promise.all(files.map(fileToPart));
    const nomK=k=>SUBJ[matOf(k)].nom+' – '+SK[k].nom;
@@ -350,11 +356,12 @@ Respon NOMÉS amb JSON:
 Si hi ha un examen proper, prioritza el mode "combinada" (acaba amb comprovació).`});
    const j=parseJSON(await gemini([{role:'user',parts}],{json:true})),sk=(j.habilitats||[]).filter(k=>SK[k]);
    // amb temes marcats, la IA no els canvia (només hi pot sumar «Preguntes del llibre» si n'ha generat)
-   const skills=marked.length?[...new Set([...marked,...(sk.includes('ci_llibre')&&Array.isArray(j.preguntes)&&j.preguntes.length?['ci_llibre']:[])])]:(sk.length?sk:S.sessio.skills);
-   S.sessio={...S.sessio,skills,minuts:+j.minuts||S.sessio.minuts,mode:MODES[j.mode]?j.mode:S.sessio.mode,explicacio:j.explicacio_infant||'',dictat:j.dictat||S.sessio.dictat,dictatLang:j.dictat?(j.dictat_idioma==='en'?'en':'ca'):S.sessio.dictatLang,
-    preguntes:Array.isArray(j.preguntes)&&j.preguntes.length?j.preguntes.filter(x=>x.q&&x.a).map(x=>({q:String(x.q),a:String(x.a),h:x.h||'',ex:x.ex||''})):S.sessio.preguntes,
-    vocab:Array.isArray(j.vocabulari)&&j.vocabulari.length?j.vocabulari.filter(w=>w.en&&w.ca).map(w=>({en:String(w.en).trim(),ca:String(w.ca).trim(),em:w.emoji||''})):S.sessio.vocab,resum:(j.resum_pares||'')+(j.fora_abast?' '+j.fora_abast:'')};
-   save();pSessio(el);$('#svok').textContent=marked.length?`Sessió preparada amb IA i desada. S'han mantingut els ${marked.length} temes que havíeu marcat.`:'Sessió preparada amb IA i desada. Revisau-la si voleu.';
+   const skills=marked.length?[...new Set([...marked,...(sk.includes('ci_llibre')&&Array.isArray(j.preguntes)&&j.preguntes.length?['ci_llibre']:[])])]:sk;
+   // la sessió nova substitueix del tot l'anterior: res del que hi havia abans es conserva
+   S.sessio={...S.sessio,skills,minuts:+j.minuts||S.sessio.minuts,mode:MODES[j.mode]?j.mode:S.sessio.mode,explicacio:j.explicacio_infant||'',dictat:j.dictat||'',dictatLang:j.dictat_idioma==='en'?'en':'ca',
+    preguntes:Array.isArray(j.preguntes)?j.preguntes.filter(x=>x.q&&x.a).map(x=>({q:String(x.q),a:String(x.a),h:x.h||'',ex:x.ex||''})):[],
+    vocab:Array.isArray(j.vocabulari)?j.vocabulari.filter(w=>w.en&&w.ca).map(w=>({en:String(w.en).trim(),ca:String(w.ca).trim(),em:w.emoji||''})):[],resum:(j.resum_pares||'')+(j.fora_abast?' '+j.fora_abast:'')};
+   save();pSessio(el);if(!skills.length){$('#svok').textContent='La IA no ha trobat cap tema de l\'app que hi encaixi: marcau-ne algun a mà i premeu «Desar la sessió».';return}$('#svok').textContent=marked.length?`Sessió preparada amb IA i desada. S'han mantingut els ${marked.length} temes que havíeu marcat.`:'Sessió preparada amb IA i desada. Revisau-la si voleu.';
   }catch(e){st.innerHTML=`<div class="fb ko">No s'ha pogut preparar: ${esc(e.message)}</div>`;$('#ai').disabled=false}};
 }
 
