@@ -37,8 +37,10 @@ const ul=a=>a.map(s=>`• ${s}`).join('<br>');
 // Forma incorrecta ratllada (amb ✗ per a la veu) i forma correcta (✓)
 const no=s=>`<s>${s}</s> ✗`;
 const si=s=>`<b>${s}</b> ✓`;
-// Taula dins un contenidor amb desplaçament horitzontal (els espais separen les cel·les a la veu)
-const tb=(h,rows)=>`<div class="tablewrap"><table class="mini">${h?` <tr>${h.map(x=>` <th>${x}</th>`).join('')} </tr>`:''}${rows.map(r=>` <tr>${r.map(x=>` <td>${x}</td>`).join('')} </tr>`).join('')} </table></div>`;
+// Taula dins un contenidor amb desplaçament horitzontal (els espais separen les cel·les a la veu).
+// Cel·les amb menys marge i sense amplada mínima perquè hi càpiguen a la bombolla estreta del mòbil.
+const cs='style="padding:6px 7px;vertical-align:top;font-size:14px"';
+const tb=(h,rows)=>`<div class="tablewrap"><table class="mini" lang="es" style="min-width:0;width:100%;hyphens:auto;-webkit-hyphens:auto">${h?` <tr>${h.map(x=>` <th ${cs}>${x}</th>`).join('')} </tr>`:''}${rows.map(r=>` <tr>${r.map(x=>` <td ${cs}>${x}</td>`).join('')} </tr>`).join('')} </table></div>`;
 // Catalanisme: forma catalana → forma castellana correcta
 const ct=(mal,bien,cat)=>`${no(mal)} → ${si(bien)}${cat?` <span class="muted">(en catalán: ${cat})</span>`:''}`;
 
