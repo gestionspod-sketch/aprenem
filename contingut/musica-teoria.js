@@ -1,0 +1,159 @@
+/* Aprenem - MÚSICA: teoria ampliada dels temes de 6è (lliçó «Aprendre»)
+   Part de l'app d'estudi. Vegeu CLAUDE.md per a l'estructura i les normes.
+
+   Per què: la teoria de cada tema eren 3-4 frases i, per estudiar un examen, l'infant havia de
+   preguntar-ho tot a la IA. Aquí cada tema té una lliçó completa (5-8 paràgrafs): què és, les idees
+   clau, el vocabulari, taules, exemples, les confusions típiques i un truc per recordar-ho.
+
+   Aquest arxiu es carrega al final del bloc de Música d'index.html i NOMÉS substitueix `teoria` dels
+   temes de Música de Primària (mu_*). No toca generadors, respostes, figures `fig` ni errors típics.
+   Els temes de Llenguatge musical d'elementals (lm_*) no es toquen.
+   - «Llegeix-m'ho» llegeix el text sense etiquetes (`plain`, programa/nucli.js). Per això els dibuixos
+     (pentagrames, figures, reguladors...) són SVG sense cap <text>: la veu no els llegeix. Les xifres
+     dels compassos es dibuixen amb traços, no amb lletra.
+   - Els símbols ♯ ♭ ♮ van sempre acompanyats del seu nom (do♯, do sostingut) perquè la veu els digui.
+   - Alguns temes tenen botons «▶ Escolta» (muSndBtn, contingut/musica.js) per sentir l'exemple.
+   - Taules de 2-3 columnes com a màxim: al mòbil la bombolla de l'òliba és estreta.
+
+   Fonts dels continguts:
+   - Decret 31/2022, d'1 d'agost, currículum de l'educació primària a les Illes Balears, àrea d'Educació
+     Artística, 3r cicle (sabers bàsics de música: el so i les seves qualitats; la veu i els instruments;
+     llenguatge musical; tempo i dinàmica; forma; patrimoni musical de les Illes Balears).
+   - Reial decret 157/2022 (ensenyaments mínims de Primària), annex II, Educació Artística.
+   - Estructura habitual dels llibres de Música de 6è (Santillana, Vicens Vives, Anaya, Cruïlla) i
+     teoria general del llenguatge musical (figures, compassos simples, intervals, escala major).
+   - Classificació d'instruments de Hornbostel i Sachs (1914). Plantilla habitual de l'orquestra simfònica.
+   - Música tradicional: Cançoner popular de Mallorca (Rafel Ginard), declaració de la UNESCO del Cant de
+     la Sibil·la (2010) i informació divulgativa del Consell de Mallorca i del Consell d'Eivissa.
+   Tots els textos i exemples són originals: dels llibres només se'n segueixen els continguts. */
+(()=>{
+// ---------- ajudes (les mateixes que matematiques-teoria.js) ----------
+const T=(k,ps)=>{if(SK[k])SK[k].teoria=ps};
+const H=s=>`<b>${s}</b><br>`;
+const ol=a=>a.map((s,i)=>`${i+1}. ${s}`).join('<br>');
+const ul=a=>a.map(s=>`• ${s}`).join('<br>');
+const no=s=>`<s>${s}</s>`;
+const tb=(h,rows)=>`<div class="tablewrap"><table class="mini"> <tr>${h.map(x=>` <th>${x}</th>`).join('')} </tr>${rows.map(r=>` <tr>${r.map(x=>` <td style="text-align:center">${x}</td>`).join('')} </tr>`).join('')} </table></div>`;
+const C={l:'#8B6CF0',lv:'#E3D9FD',o:'#F2853A',p:'#FDE3B8',t:'#1E1B3A',m:'#D4F1E4',c:'#D6E8FD',r:'#FBDDEB'};
+const svgW=(w,h,inner,max)=>`<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${max}px;height:auto;display:block;margin:8px 0" aria-hidden="true">${inner}</svg> `;
+
+// ---------- pentagrames (fan servir muStaff de contingut/musica.js) ----------
+// Xifres del compàs dibuixades amb traços (2, 3 i 4), perquè la veu no les llegeixi
+const DIG={2:'M2 6C2 0 12 0 12 6C12 10 2 14 2 19H12',3:'M2 3C5 0 12 1 11 6C10 9 7 10 5 10C8 10 12 11 12 15C12 20 4 21 2 17',4:'M10 19V1L1 14H13'};
+const tsSVG=(a,b,x)=>`<g fill="none" stroke="${MU_COL}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(${x-7} 33)" d="${DIG[a]}"/><path transform="translate(${x-7} 57)" d="${DIG[b]}"/></g>`;
+// Pentagrama sense cap text. o.ts:'3/4' dibuixa el compàs amb traços.
+const st=(items,o={})=>{let s=muStaff(items,{...o,aria:''});
+ if(o.ts){const[a,b]=o.ts.split('/');s=s.replace(/<g font-family="Georgia[\s\S]*?<\/g>/,tsSVG(a,b,(o.clef===false?14:50)+8))}
+ return s.replace(/role="img" aria-label=""/,'aria-hidden="true"').replace(/width="(\d+)"/,(m,w)=>`width="${Math.min(+w,o.max||420)}"`)+' '};
+// Notes seguides (posicions: 0 = do greu, 2 = mi 1a línia, 4 = sol 2a línia... 12 = la agut)
+const notes=(ps,o={})=>st(ps.map(p=>typeof p==='object'?p:{n:p,d:o.d||'n',w:o.w||34}),o);
+// Botó per escoltar notes seguides (p = posició, acc = alteració)
+const play=(ps,label,{dur=.55,gap=.6,vol}={})=>muSndBtn(ps.map((p,i)=>{const[n,a]=Array.isArray(p)?p:[p,0];return{at:i*gap,f:muFreq(n,a),dur,vol}}),label);
+
+/* =====================================================================
+   1 · EL SO I LES SEVES QUALITATS
+   ===================================================================== */
+T('mu_qualitats',[
+ `${H('Què és el so')}El <b>so</b> és una <b>vibració</b>. Quan picam un tambor, la pell es mou endavant i enrere molt de pressa; aquest moviment empeny l'aire, l'aire empeny l'aire del costat... i la vibració arriba fins a les nostres <b>orelles</b>. Per això a l'espai, on no hi ha aire, no se sent res. El so viatja per l'aire a uns <b>340 metres per segon</b>: molt més lent que la llum (per això primer veim el llamp i després sentim el tro).`,
+ `${H('El silenci')}El <b>silenci</b> és l'absència de so. En música és tan important com el so: els silencis separen les frases, deixen respirar els cantants i creen sorpresa. A la partitura també s'escriuen i també es compten.`,
+ `${H('Les quatre qualitats')}Tots els sons tenen quatre qualitats. Cada una respon una pregunta diferent:`+
+  tb(['Qualitat','Pregunta'],[['<b>Altura</b>','És agut o greu?'],['<b>Durada</b>','És llarg o curt?'],['<b>Intensitat</b>','És fort o fluix?'],['<b>Timbre</b>','Qui o què sona?']]),
+ `${H('Altura i durada')}L'<b>altura</b> depèn de la rapidesa de la vibració (la <b>freqüència</b>): com més vibracions per segon, més <b>agut</b> és el so. Un ocell fa sons aguts; un camió o un contrabaix, sons greus. La <b>durada</b> és el temps que dura el so: un cop de picarol és curt; una nota de violí aguantada pot ser molt llarga.`+
+  play([0,7],'Escolta un so greu i un d\'agut',{dur:.8,gap:1}),
+ `${H('Intensitat i timbre')}La <b>intensitat</b> depèn de la força de la vibració: un so <b>fort</b> o un so <b>fluix</b> (no confonguis fort amb agut!). Es mesura en <b>decibels</b> (dB), i els sons molt forts poden fer mal a l'oïda. El <b>timbre</b> és el «color» del so: és el que ens permet reconèixer la veu d'un amic pel telèfon o distingir una flauta d'una trompeta encara que toquin la mateixa nota.`+
+  muSndBtn([{at:0,f:muFreq(4),dur:.8,vol:.05},{at:1,f:muFreq(4),dur:.8,vol:.4}],'Escolta un so fluix i un de fort'),
+ `${H('Com s\'escriuen a la partitura')}${ul(['L\'altura, amb les <b>notes</b> (do, re, mi...) i el lloc on es posen al pentagrama.','La durada, amb les <b>figures</b> (rodona, blanca, negra...).','La intensitat, amb els signes de <b>dinàmica</b> (p, f, crescendo...).','El timbre, amb el nom de l\'<b>instrument</b> o la veu que ha de tocar.'])}`,
+ `${H('Confusions típiques')}${ul([`Dir que un so és «alt» quan volem dir fort. En música, <b>alt</b> vol dir <b>agut</b>; si volem dir que sona molt, deim <b>fort</b>. Baixar el volum de la ràdio no és fer-la ${no('més greu')}, és fer-la més fluixa.`,'Pensar que els sons greus són sempre forts: un contrabaix pot tocar molt fluix, i un xiulet molt fort.'])}`,
+ `${H('Truc per recordar-ho')}Recorda la paraula inventada <b>ADIT</b>: <b>A</b>ltura (agut/greu), <b>D</b>urada (llarg/curt), <b>I</b>ntensitat (fort/fluix), <b>T</b>imbre (qui sona). Cada qualitat té la seva parella de paraules: si te les saps, ja ho tens.`]);
+
+T('mu_escolta',[
+ `${H('Què treballam')}En aquest tema entrenam l'<b>orella</b>: escoltam dos o més sons i descobrim quin és més agut, quin dura més o quin sona més fort. Pots pitjar <b>▶ Escolta</b> totes les vegades que vulguis abans de respondre: escoltar bé no és fer trampa, és la feina d'un músic.`,
+ `${H('Escoltar l\'altura')}Imagina una <b>escala de mà</b>: els sons <b>aguts</b> són a dalt i els <b>greus</b>, a baix. Quan sentis dos sons, pregunta't: «el segon puja o baixa?». Si et costa, canta'ls fluix amb la boca tancada: notaràs que per fer el so agut la gola es tensa una mica.`+
+  play([0,2,4,7],'Escolta com puja',{dur:.45,gap:.5})+' '+play([7,4,2,0],'Escolta com baixa',{dur:.45,gap:.5}),
+ `${H('Escoltar la durada')}Per saber quant dura un so, compta el <b>pols</b>: els clics regulars, com les passes quan camines o el tic-tac d'un rellotge. Compta «1, 2, 3, 4» mentre sona la nota i atura't quan s'acaba.`+
+  tb(['Dura...','Figura'],[['1 pols','negra'],['2 polsos','blanca'],['3 polsos','blanca amb puntet'],['4 polsos','rodona']]),
+ `${H('Escoltar la intensitat')}Fixa't en la <b>força</b> del so, no en l'altura: una nota molt aguda pot ser fluixa, i una de greu pot ser fortíssima. Les paraules són <b>fort</b> i <b>fluix</b> (en música, <i>forte</i> i <i>piano</i>).`,
+ `${H('Com escoltar bé, pas a pas')}${ol(['Llegeix què et demanen: altura, durada o intensitat?','Escolta-ho una vegada sencer, sense respondre.','Escolta-ho una altra vegada fixant-te només en allò que et demanen.','Si és durada, compta els polsos amb el dit damunt la taula.','Respon i, si dubtes, torna-ho a escoltar.'])}`,
+ `${H('Confusions típiques')}${ul(['Confondre <b>agut</b> amb <b>fort</b>: un xiulet fluix continua sent agut.','Començar a comptar tard: el primer pols és el moment en què <b>comença</b> la nota, i es compta «1».','Respondre abans que acabi el so: espera el final!'])}`,
+ `${H('Truc per recordar-ho')}Mou la mà mentre escoltes: amunt i avall per a l'altura, oberta o tancada per a la intensitat, i un toc per a cada pols per a la durada. El cos ajuda l'orella.`]);
+
+/* =====================================================================
+   2 · EL PENTAGRAMA I LES NOTES
+   ===================================================================== */
+T('mu_notes',[
+ `${H('Què és el pentagrama')}La música s'escriu damunt el <b>pentagrama</b>: <b>cinc línies</b> i <b>quatre espais</b> (penta vol dir cinc). Les línies i els espais es compten sempre <b>de baix a dalt</b>: la línia de baix és la primera i la de dalt, la cinquena. Com més amunt és una nota, més aguda sona.`+notes([2,3,4,5,6,7,8,9,10],{max:400}),
+ `${H('La clau de sol')}Al principi del pentagrama hi ha una <b>clau</b>. La més usada és la <b>clau de sol</b>: el seu caragol comença a la <b>segona línia</b> i ens diu que en aquesta línia hi ha la nota <b>sol</b>. A partir del sol, podem trobar totes les altres notes pujant o baixant.`,
+ `${H('Les set notes')}Només hi ha <b>set noms</b> de notes, que es repeteixen: <b>do, re, mi, fa, sol, la, si</b>. Després del si torna a venir el do, però més agut.`,
+ `${H('Notes a les línies i als espais')}`+tb(['Lloc','Notes (de baix a dalt)'],[['5 línies','<b>mi, sol, si, re, fa</b>'],['4 espais','<b>fa, la, do, mi</b>']])+
+  `Una nota és en una línia quan la línia li <b>travessa el cap</b>; és en un espai quan el cap queda <b>entre dues línies</b>.`+notes([2,4,6,8,10],{max:300}),
+ `${H('Línies addicionals')}Quan una nota és més greu o més aguda que el pentagrama, s'escriu amb <b>línies addicionals</b>: unes línies curtes només per a aquella nota. El <b>do greu</b> (el do central del piano) té una línia addicional per davall; el <b>re</b> és just davall la primera línia, sense línia addicional. Per damunt, el <b>sol</b> és just damunt la cinquena línia i el <b>la agut</b> té una línia addicional.`+notes([0,1,11,12],{max:260}),
+ `${H('Confusions típiques')}${ul(['Comptar les línies de dalt a baix: es compten <b>de baix a dalt</b>.','Confondre una línia amb l\'espai del costat: mira si la línia travessa el cap de la nota.',`Pensar que la nota de la primera línia és ${no('do')}: és <b>mi</b>. El do greu és a la línia addicional de davall.`])}`,
+ `${H('Truc per recordar-ho')}Les línies van saltant una nota: mi, (fa), sol, (la), si, (do), re, (mi), fa. Les notes que salten són justament les dels espais: <b>fa, la, do, mi</b>, que es diuen com una sola paraula, «falladomi». I si dubtes, parteix de la segona línia (sol, la de la clau) i compta pujant o baixant.`]);
+
+T('mu_ordre',[
+ `${H('Una sèrie que es repeteix')}Les notes van sempre en el mateix ordre, com els dies de la setmana. <b>Pujant</b> (cap a l'agut): do, re, mi, fa, sol, la, si, do... <b>Baixant</b> (cap al greu): do, si, la, sol, fa, mi, re, do... Després de si torna a venir do, i abans de do hi ha si.`+play([0,1,2,3,4,5,6,7],'Escolta les notes pujant',{dur:.4,gap:.45}),
+ `${H('Al pentagrama: línia, espai, línia...')}Cada nota nova va <b>alternant línia i espai</b>. Si una nota és en una línia, la següent (pujant) és a l'espai de just damunt; i la següent, a la línia de damunt. Notes <b>seguides</b> o <b>conjuntes</b> són les que van una darrere l'altra: do-re, mi-fa, sol-la.`+notes([2,3,4,5,6,7,8],{max:320}),
+ `${H('Comptar passes')}Moltes preguntes demanen quina nota hi ha unes quantes passes més amunt o més avall. Cada passa és anar a la nota del costat. La nota de sortida <b>no</b> compta com a passa:`+
+  tb(['Pregunta','Comptam','Resposta'],[['2 passes amunt de do','re (1), mi (2)','<b>mi</b>'],['3 passes avall de sol','fa (1), mi (2), re (3)','<b>re</b>'],['2 passes amunt de si','do (1), re (2)','<b>re</b>']]),
+ `${H('Nota anterior i posterior')}La nota <b>posterior</b> (o següent) és la que ve just després pujant; l'<b>anterior</b> és la que ve just abans. La posterior de mi és fa; l'anterior de do és si. Al pentagrama, la posterior és un lloc més amunt (de línia a espai o d'espai a línia).`,
+ `${H('Confusions típiques')}${ul([`Comptar la nota de sortida com a passa: 2 passes amunt de do no és ${no('re')}, és <b>mi</b>.`,'Oblidar que l\'ordre és circular: després de si no s\'acaba, torna a començar per do.','Saltar-se una nota quan es compta baixant (sobretot entre do i si).'])}`,
+ `${H('Truc per recordar-ho')}Escriu les notes en cercle, com un rellotge: do, re, mi, fa, sol, la, si... i torna a do. Pujar és girar en un sentit i baixar, en l'altre. Assenyala amb el dit i compta les passes en veu alta.`]);
+
+/* =====================================================================
+   3 · FIGURES I SILENCIS
+   ===================================================================== */
+T('mu_figures',[
+ `${H('Què són les figures')}Les <b>figures</b> són els signes que indiquen quant <b>dura</b> un so. El lloc on les posam al pentagrama diu l'altura (quina nota és) i la forma de la figura diu la durada (quant de temps sona).`,
+ `${H('Les parts d\'una figura')}${ul(['El <b>cap</b>: la rodoneta, que pot ser <b>blanca</b> (buida) o <b>negra</b> (plena).','La <b>plica</b>: el pal vertical. Si el cap és a la meitat de baix del pentagrama va cap amunt, a la dreta; si és a dalt, va cap avall, a l\'esquerra.','El <b>corxet</b>: la bandereta que penja de la plica.'])}`,
+ `${H('Les cinc figures')}De la més llarga a la més curta:`+notes([{n:5,d:'r',w:46},{n:5,d:'b',w:46},{n:4,d:'n',w:46},{n:4,d:'c',w:46},{n:4,d:'s',w:46}],{clef:false,max:300})+
+  tb(['Figura','Com és'],[['<b>Rodona</b>','cap blanc, sense plica'],['<b>Blanca</b>','cap blanc amb plica'],['<b>Negra</b>','cap negre amb plica'],['<b>Corxera</b>','cap negre, plica i 1 corxet'],['<b>Semicorxera</b>','cap negre, plica i 2 corxets']]),
+ `${H('Les barres')}Quan hi ha dues corxeres o més seguides, sovint els corxets s'uneixen amb una <b>barra</b> recta: així es llegeixen més fàcilment. Una barra vol dir corxeres; dues barres, semicorxeres. Compten igual que si estiguessin soltes.`,
+ `${H('Confusions típiques')}${ul([`Confondre la <b>blanca</b> amb la <b>negra</b>: les dues tenen plica; només canvia el color del cap.`,`Confondre la <b>rodona</b> amb la <b>blanca</b>: la rodona no té plica.`,`Comptar malament els corxets: un corxet és corxera; dos corxets, semicorxera (${no('tres corxets')} seria una figura encara més curta, la fusa).`])}`,
+ `${H('Truc per recordar-ho')}Com més «coses» té una figura, més curta és: la rodona és només un cap; la blanca hi afegeix la plica; la negra pinta el cap; la corxera hi posa un corxet i la semicorxera, dos. Cada cosa nova li treu la meitat del temps.`]);
+
+T('mu_durades',[
+ `${H('El temps')}Per mesurar la durada de les figures usam el <b>temps</b> (o pols), com si fossin les passes d'un rellotge. Normalment, la <b>negra</b> val <b>1 temps</b>, i les altres figures valen més o menys a partir d'ella.`,
+ `${H('Quant val cada figura')}`+tb(['Figura','Temps'],[['Rodona','<b>4</b>'],['Blanca','<b>2</b>'],['Negra','<b>1</b>'],['Corxera','<b>½</b> (mig temps)'],['Semicorxera','<b>¼</b> (un quart de temps)']])+`Pots escriure mig temps com <b>1/2</b> o <b>0,5</b>, i un quart, com <b>1/4</b> o <b>0,25</b>.`,
+ `${H('Cada figura val el doble que la següent')}1 rodona = 2 blanques = 4 negres = 8 corxeres = 16 semicorxeres. Per tant, una blanca dura el mateix que 2 negres, i una negra, el mateix que 2 corxeres o 4 semicorxeres.`+
+  notes([{n:5,d:'b',w:52},{gap:10},{n:4,d:'n',w:34},{n:4,d:'n',w:34}],{clef:false,max:220}),
+ `${H('El puntet')}Un <b>puntet</b> a la dreta d'una figura li afegeix <b>la meitat del seu valor</b>.`+
+  tb(['Figura amb puntet','Temps'],[['Rodona amb puntet','4 + 2 = <b>6</b>'],['Blanca amb puntet','2 + 1 = <b>3</b>'],['Negra amb puntet','1 + ½ = <b>1 i ½</b>'],['Corxera amb puntet','½ + ¼ = <b>¾</b>']])+
+  notes([{n:5,d:'b',dot:true,w:50},{n:4,d:'n',dot:true,w:50}],{clef:false,max:180}),
+ `${H('Sumar durades')}Per saber quant dura un grup de figures, suma els temps de cada una. Exemple: blanca + negra + corxera + corxera = 2 + 1 + ½ + ½ = <b>4 temps</b>. Truc: dues corxeres sumen 1 temps, i quatre semicorxeres també.`,
+ `${H('Confusions típiques')}${ul([`Girar els valors: la rodona és la més <b>llarga</b> (4 temps), no la més curta.`,`Pensar que el puntet suma sempre 1 temps: a la negra li suma només mig temps. Negra amb puntet no és ${no('2')}, és <b>1 i ½</b>.`,`Pensar que el puntet dobla la figura: blanca amb puntet no és ${no('4')}, és <b>3</b>.`])}`,
+ `${H('Truc per recordar-ho')}Pensa en una pizza: la rodona és la pizza sencera (4 trossos), la blanca és mitja pizza (2), la negra un quart (1 tros), la corxera mig tros i la semicorxera un quart de tros. I el puntet és «afegir-hi la meitat del que ja tens».`]);
+
+T('mu_silencis',[
+ `${H('Què són els silencis')}Els <b>silencis</b> indiquen quant de temps <b>no sona</b> res. Cada figura té el seu silenci, que dura <b>exactament el mateix</b>: el silenci de negra dura 1 temps, com la negra. Durant un silenci el músic no toca, però continua comptant!`,
+ `${H('Els cinc silencis')}D'esquerra a dreta: silenci de rodona, de blanca, de negra, de corxera i de semicorxera.`+notes([{r:'r',w:46},{r:'b',w:46},{r:'n',w:46},{r:'c',w:46},{r:'s',w:46}],{clef:false,max:300})+
+  tb(['Silenci de...','Temps'],[['rodona','4'],['blanca','2'],['negra','1'],['corxera','½'],['semicorxera','¼']]),
+ `${H('Com són')}${ul(['<b>Rodona</b>: un rectangle negre que <b>penja</b> de la quarta línia.','<b>Blanca</b>: un rectangle negre <b>assegut</b> damunt la tercera línia.','<b>Negra</b>: una línia en ziga-zaga, com un llamp.','<b>Corxera</b>: una línia inclinada amb un punt (com un 7).','<b>Semicorxera</b>: igual, però amb dos punts.'])}`,
+ `${H('Silenci de rodona o de blanca?')}Són els que es confonen més, perquè els dos són un rectangle. Mira on és: si <b>penja</b> d'una línia (a sota), és de rodona (4 temps); si està <b>assegut</b> damunt una línia (a sobre), és de blanca (2 temps). A més, el silenci de rodona serveix per indicar un <b>compàs sencer</b> sense sons, sigui quin sigui el compàs.`,
+ `${H('Comptar amb silencis')}Els silencis també ocupen temps dins el compàs. Exemple: negra + silenci de negra + blanca = 1 + 1 + 2 = <b>4 temps</b>. Els silencis també poden dur puntet: silenci de blanca amb puntet = 3 temps.`,
+ `${H('Confusions típiques')}${ul([`Oblidar-se de comptar els silencis quan se sumen els temps d'un compàs.`,`Confondre el silenci de rodona amb el de blanca (mira si penja o seu).`,`Confondre el silenci de negra (ziga-zaga) amb el de corxera (amb un punt).`])}`,
+ `${H('Truc per recordar-ho')}La rodona «pesa» més (4 temps), per això el seu silenci és tan pesat que <b>penja</b> de la línia; el de blanca és més lleuger i s'hi pot <b>asseure</b> a damunt. I com més punts té un silenci, més curt és, com passa amb els corxets.`]);
+
+/* =====================================================================
+   4 · EL COMPÀS
+   ===================================================================== */
+T('mu_compas',[
+ `${H('Què és el compàs')}La música es divideix en trossos petits que tenen el mateix nombre de temps: els <b>compassos</b>. Els separam amb <b>línies divisòries</b> (unes línies verticals) i al final de la peça hi ha una <b>doble barra</b> final. Així és més fàcil llegir, comptar i tocar junts.`,
+ `${H('La xifra del compàs')}Al principi de la partitura, després de la clau, hi ha dos números un damunt l'altre. El número de <b>dalt</b> diu <b>quants temps</b> té cada compàs. El número de <b>baix</b> diu quina figura val un temps: el <b>4</b> vol dir que el temps és una <b>negra</b>. Aquest exemple és en tres per quatre: cada compàs té 3 temps de negra.`+
+  st([{n:4,d:'b',w:52},{n:5,d:'n',w:34},{bar:1},{n:6,d:'n',w:34},{n:7,d:'n',w:34},{n:8,d:'n',w:34},{bar:1},{n:4,d:'b',dot:true,w:58},{end:1}],{ts:'3/4',max:420}),
+ `${H('Els tres compassos més habituals')}`+tb(['Compàs','Temps','Sona com...'],[['2/4 (binari)','2','una marxa: <b>U</b>-dos'],['3/4 (ternari)','3','un vals: <b>U</b>-dos-tres'],['4/4 (quaternari)','4','moltes cançons pop']]),
+ `${H('Temps forts i febles')}El <b>primer temps</b> de cada compàs és el <b>fort</b>: és el que s'accentua, el que marcaríem amb un cop de peu. Els altres són <b>febles</b>. En el 4/4, el tercer temps és una mica fort (<b>semifort</b>). Si escoltes una cançó i comptes «U-dos-tres, U-dos-tres», és un 3/4; si comptes «U-dos, U-dos», és un 2/4.`,
+ `${H('Com saber el compàs, pas a pas')}${ol(['Agafa un compàs (entre dues línies divisòries).','Suma els temps de totes les figures i silencis que hi ha.','El resultat és el número de dalt: si sumen 3, és un 3/4.'])}Exemple: negra + negra + blanca = 1 + 1 + 2 = 4 → compàs de <b>4/4</b>.`,
+ `${H('Quina figura omple un compàs sencer?')}En 2/4, una <b>blanca</b> (2 temps). En 3/4, una <b>blanca amb puntet</b> (3 temps). En 4/4, una <b>rodona</b> (4 temps).`,
+ `${H('Confusions típiques')}${ul([`Llegir el número de baix com els temps: en 3/4 hi ha ${no('4')} <b>3</b> temps; el 4 només diu que el temps és una negra.`,`Oblidar comptar els silencis quan sumes un compàs.`,`Pensar que tots els compassos s'han d'omplir amb la mateixa figura: es pot omplir amb qualsevol combinació que sumi els temps.`])}`,
+ `${H('Truc per recordar-ho')}El número de dalt és el «quants» (quants temps); el de baix és el «quin» (quina figura és el temps). Dalt = quants, baix = quin.`]);
+
+T('mu_completar',[
+ `${H('La norma del compàs')}Cada compàs ha de tenir <b>exactament</b> els temps que indica la xifra del principi: ni un més ni un menys. Si en un 4/4 només hi ha 3 temps escrits, el compàs és incomplet, i hi falta 1 temps.`,
+ `${H('Com es completa, pas a pas')}${ol(['Mira el compàs: quants temps ha de tenir? (el número de dalt)','Suma els temps de les figures i els silencis que ja hi ha.','Resta: temps del compàs − temps que ja hi ha = temps que falten.','Busca una figura (o un silenci) que valgui exactament el que falta.'])}`,
+ `${H('Exemples resolts')}${ul(['4/4 amb blanca + negra: 2 + 1 = 3. Falta 4 − 3 = <b>1 temps</b> → una <b>negra</b> (o un silenci de negra).','3/4 amb negra + corxera: 1 + ½ = 1 i ½. Falta 3 − 1 i ½ = <b>1 i ½</b> → una <b>negra amb puntet</b>.','2/4 amb corxera + corxera: ½ + ½ = 1. Falta <b>1 temps</b> → una <b>negra</b>.','4/4 amb una blanca: falta <b>2 temps</b> → una <b>blanca</b>, o dues negres.'])}`,
+ `${H('Les figures que hi poden anar')}`+tb(['Falta...','Hi pots posar'],[['¼','semicorxera'],['½','corxera'],['1','negra'],['1 i ½','negra amb puntet'],['2','blanca'],['3','blanca amb puntet'],['4','rodona']]),
+ `${H('Més d\'una solució')}Sovint hi ha diverses maneres correctes de completar un compàs: si falten 2 temps, hi pot anar una blanca, dues negres, una negra i dues corxeres... Si et demanen <b>una sola figura</b>, busca la que val exactament el que falta.`,
+ `${H('Confusions típiques')}${ul([`Respondre el total del compàs o el que ja hi ha, en lloc del que <b>falta</b>: a un 4/4 amb 3 temps no hi falten ${no('4')} ni ${no('3')}, hi falta <b>1</b>.`,'Oblidar el puntet quan falten 3 temps o 1 i ½.','Oblidar sumar els silencis que ja hi ha.'])}`,
+ `${H('Truc per recordar-ho')}Pensa en una capsa d'ous: el compàs és la capsa i té forats fixos. Compta els forats plens i omple els buits, ni més ni menys. Quan acabis, torna a sumar tot el compàs: ha de donar el número de dalt.`]);
+
+})();
