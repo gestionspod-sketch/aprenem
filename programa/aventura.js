@@ -5,7 +5,7 @@
      (ILLES.<assig>=ILLES.<assig>||[]).push({id, nom, mapa:{...}, segell:{nom, txt}, estacions:[...]});
    Cada estació és un objecte de joc:
      {id, nom, desc, skills:['id_tema',...], render(el, api)}
-   El motor dibuixa el mapa, fa saltar l'òliba, compta les gemmes, afegeix sempre el SEGELL al final
+   El motor dibuixa el mapa, fa saltar el far, compta les gemmes, afegeix sempre el SEGELL al final
    (exercici escrit, sense pistes, un sol intent, dades noves) i acaba amb la pantalla del tresor.
    Els resultats es guarden amb record()/recErr() (nucli.js), igual que els exercicis normals.
    Aquest arxiu es carrega abans dels blocs de les assignatures: aquí només es defineixen coses;
@@ -133,7 +133,7 @@ const AVENTURA={
    const api={
     k,ks:E.skills.filter(x=>P.ks.includes(x)),lv:Math.max(0,level(k)),curs:+S.perfil.curs,station:E,
     get errors(){return R.errs},
-    // quadre de l'òliba: kind = 'info' | 'ok' | 'warn' | 'err'
+    // quadre del far: kind = 'info' | 'ok' | 'warn' | 'err'
     tip,clear(){fb.innerHTML=''},
     // una ajuda: es mostra i la gemma es perd
     hint(html){R.help=true;ST.help=true;if(CUR){CUR.hints=(CUR.hints||0)+1;if(typeof sessSide==='function')sessSide()}tip(html,'info')},

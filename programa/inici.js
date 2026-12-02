@@ -73,12 +73,12 @@ function subCard(m,big){const U=unitsOf(m),ks=U.flatMap(u=>u[1]),ms=mastery(ks),
 const topicRow=(k,ctx)=>{const v=SK[k],l=level(k);let teo='';try{teo=plain((v.teoria||[]).join(' '))}catch(e){}
  return`<div class="topic5" style="${sujC(matOf(k))}" data-s="${esc(sfold(v.nom+' '+(typeof ctx==='string'?ctx:'')+' '+teo))}"><span class="ab5">${abOf(k)}</span><span class="tn"><b>${v.nom}</b>${ctx&&ctx.show?`<small>${ctx.show}</small>`:''}</span>${lvTag(k)}<span class="tb"><button class="btn2" data-l="${k}">Aprendre</button><button class="btn2${l===0||l===1?' dk':''}" data-p="${k}">Practicar</button></span></div>`};
 function bindModes(root){root.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>start(b.dataset.m))}
-// Consell de l'òliba: a partir de l'error típic més repetit
+// Consell del far: a partir de l'error típic més repetit
 function owlTip(){let best=null;for(const[k,p]of Object.entries(S.prog))if(SK[k])for(const[t,n]of Object.entries(p.errs||{}))if(ERR[t]&&(!best||n>best.n))best={k,t,n};
  const tips=['si t\'equivoques dues vegades, t\'explicaré la solució pas a pas. Equivocar-se també és aprendre!','una mica cada dia val més que molt d\'un sol cop.','abans d\'escriure la resposta, llegeix l\'enunciat dues vegades.','quan un tema et costi, entra a «Aprendre» i mira l\'exemple resolt.'];
  const txt=!best?tips[new Date().getDate()%tips.length]:best.t==='massa_rapid'?'llegeix cada enunciat amb calma abans de respondre. Pensar primer estalvia errors!'
   :`a <b>${SK[best.k].nom}</b> ${best.n>1?`t'has equivocat ${best.n} vegades de la mateixa manera`:`t'has equivocat una vegada`}. Recorda: ${ERR[best.t].kid.replace(/^Gairebé!\s*/,'')}`;
- return`<div class="tip5">${OWLM(40)}<div><b>Consell de l'òliba:</b> ${txt}</div></div>`}
+ return`<div class="tip5">${OWLM(40)}<div><b>Consell del far:</b> ${txt}</div></div>`}
 
 /* ---------- inici ---------- */
 function home(){endSession();PARENT_OK=false;nav('inici');
@@ -112,7 +112,7 @@ function contCard(lt){
  return`<div class="cont5"><div class="cont5-t"><span class="k">Continua on ho deixares</span><h2>${SK[lt].nom}</h2><p>${SUBJ[m].nom}${ui>=0?` · Unitat ${ui+1}: ${esc(un)}`:''} · pas ${pas} de ${nP}</p><button class="go" id="cGo">Continua</button></div>
   <span class="cont5-r">${ring(ms,100,104,['#F2853A','#F7CD8C','#5A3A0E'],ms+'%')}</span></div>`}
 const PLAY5=`<svg class="cont5-r" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="#F7CD8C" stroke-width="6"/><path d="M27 23v18l14-9Z" fill="#F2853A"/></svg>`;
-// Objectiu d'avui i ratxa (targeta lila amb l'òliba)
+// Objectiu d'avui i ratxa (targeta lila amb el far)
 function goalCard(done,goal,st){const q=goal-done;
  return`<div class="goal5"><span class="k">Objectiu d'avui</span><p>${q<=0?'Objectiu complert! Molt bona feina.':`Et ${q===1?'queda':'queden'} ${q} ${q===1?'minut':'minuts'} per completar-lo`}</p>
   <span class="goal5-st">${st?`${st} ${st===1?'dia seguit':'dies seguits'}!`:'Comença la ratxa avui!'}</span><span class="goal5-m" aria-label="${done} de ${goal} minuts avui"><i style="width:${Math.min(100,Math.round(done/(goal||1)*100))}%"></i></span>
