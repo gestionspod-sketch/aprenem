@@ -1,7 +1,7 @@
 /* Aprenem - estils (disseny Suau: targetes pastel, cantons arrodonits, lletra Poppins)
    Part de l'app d'estudi. Vegeu CLAUDE.md per a l'estructura i les normes.
    Normes Suau: lletra Poppins, targetes de colors pastel amb cantons de 18-28 px, molt d'espai en blanc,
-   botons en forma de píndola, ombres suaus només on cal, l'òliba lila com a mascota.
+   botons en forma de píndola, ombres suaus només on cal, el far lila com a mascota.
    L'estructura de les pantalles és la del disseny v5 (menú lateral, barra inferior al mòbil). */
 :root{--bg:#F1F4F8;--surface:#fff;--ink:#1E1B3A;--ink2:#4E4B66;--muted:#75728B;--faint:#B5B3C4;
  --line:#ECEAF3;--line2:#D9D6E4;--line3:#E4E1EE;--soft:#F6F5FA;
@@ -345,7 +345,7 @@ code.k{background:var(--soft);padding:2px 8px;border-radius:8px;font-weight:500}
 .goal5-st{display:inline-flex;margin-top:14px;background:var(--pri-dd);color:#fff;font-size:13px;font-weight:500;padding:7px 14px;border-radius:14px;position:relative;z-index:1}
 .goal5-m{display:block;width:150px;max-width:50%;height:6px;border-radius:3px;background:rgba(255,255,255,.7);margin-top:14px;overflow:hidden;position:relative;z-index:1}
 .goal5-m i{display:block;height:100%;border-radius:3px;background:var(--pri)}
-.goal5 .owl5{position:absolute;right:4px;bottom:-22px}
+.goal5 .owl5{position:absolute;right:8px;bottom:-8px}
 .goal5 .cf1{position:absolute;right:160px;top:24px;width:14px;height:14px;border-radius:4px;background:#FF8FB1;transform:rotate(20deg)}
 .goal5 .cf2{position:absolute;right:34px;top:20px;width:10px;height:10px;border-radius:50%;background:#fff}
 .modes5{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
@@ -582,7 +582,7 @@ code.k{background:var(--soft);padding:2px 8px;border-radius:8px;font-weight:500}
  .goal5 .k{font-size:13px}
  .goal5 p{font-size:19px;max-width:200px}
  .goal5-st{font-size:12px;padding:6px 12px;margin-top:12px}
- .goal5 .owl5{width:118px;height:118px;right:-6px;bottom:-14px}
+ .goal5 .owl5{width:118px;height:118px;right:4px;bottom:-6px}
  .goal5 .cf1{right:120px;top:22px}.goal5 .cf2{right:30px;top:18px}
  .h5,.h5row h2{font-size:18px}
  .modes5{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}

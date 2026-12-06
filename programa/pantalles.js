@@ -1,8 +1,8 @@
 /* Aprenem - pantalles: inici, assignatures, modes, zona families
    Part de l'app d'estudi. Vegeu CLAUDE.md per a l'estructura i les normes. */
 /* ===================== pantalles principals ===================== */
-// Mascota (disseny Suau): l'òliba rodona lila. Els paràmetres bg i beak es mantenen per compatibilitat.
-const OWLM=(s=40,bg,beak)=>`<svg class="owl5" viewBox="0 0 120 120" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="60" cy="72" rx="40" ry="42" fill="#8B6CF0"/><ellipse cx="60" cy="86" rx="25" ry="24" fill="#EDE6FF"/><path d="M26 42 34 22 48 36ZM94 42 86 22 72 36Z" fill="#8B6CF0"/><circle cx="45" cy="56" r="15" fill="#fff"/><circle cx="75" cy="56" r="15" fill="#fff"/><circle cx="47" cy="57" r="6" fill="#1E1B3A"/><circle cx="73" cy="57" r="6" fill="#1E1B3A"/><path d="M55 68h10l-5 8Z" fill="#F2853A"/></svg>`;
+// Mascota (disseny Suau): el far lila. Substitueix l'òliba; els noms OWL/OWLM i els paràmetres bg i beak es mantenen per compatibilitat.
+const OWLM=(s=40,bg,beak)=>`<svg class="owl5" viewBox="0 0 120 120" width="${s}" height="${s}" aria-hidden="true"><path d="M42 30 4 16V48ZM78 30 116 16V48Z" fill="#FFD27A"/><path d="M44 44h32l10 64H34Z" fill="#8B6CF0"/><path d="M39.5 74h41l2 14H37.5Z" fill="#fff"/><rect x="38" y="38" width="44" height="8" rx="4" fill="#4B2FB8"/><rect x="46" y="20" width="28" height="19" fill="#F2853A"/><path d="M42 21 60 6 78 21Z" fill="#4B2FB8"/><circle cx="53" cy="57" r="4" fill="#1E1B3A"/><circle cx="67" cy="57" r="4" fill="#1E1B3A"/><path d="M54 65q6 6 12 0" fill="none" stroke="#1E1B3A" stroke-width="3" stroke-linecap="round"/><rect x="24" y="105" width="72" height="9" rx="4.5" fill="#4B2FB8"/></svg>`;
 const OWL=(s=56)=>OWLM(s);
 const sc=k=>`--c:var(--s-${matOf(k)})`;
 const modeBtn=(k,m,extra='')=>`<button type="button" class="mode${extra}" data-m="${k}"><span class="tile">${m.ic}</span><span><b>${m.nom}</b><small>${m.desc}</small></span></button>`;
