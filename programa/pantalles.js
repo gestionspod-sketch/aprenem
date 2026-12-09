@@ -333,13 +333,13 @@ function pSessio(el){const s=S.sessio,r=recom();let mode=s.mode;
  // només compten com a «marcats pels pares» els temes que s'han tocat ara (no els de la sessió anterior)
  let tocat=false;el.querySelectorAll('label.chk input').forEach(i=>i.onchange=()=>{tocat=true});
  // buida la sessió anterior (temes, explicació, dictat, preguntes, vocabulari i resum)
- $('#nou').onclick=()=>{S.sessio={...S.sessio,skills:[],explicacio:'',dictat:'',preguntes:[],vocab:[],resum:''};save();pSessio(el);
+ $('#nou').onclick=()=>{S.sessio={...S.sessio,skills:[],explicacio:'',dictat:'',preguntes:[],vocab:[],resum:'',nova:Date.now()};save();pSessio(el);
   $('#aist').innerHTML='<div class="fb ok">Sessió anterior esborrada. Ara podeu afegir les fotos o escriure què ha d\'estudiar.</div>';$('#ins').focus()};
  const collect=()=>{S.sessio={...S.sessio,skills:[...el.querySelectorAll('label.chk input:checked')].map(i=>i.value),minuts:+$('#mi').value,mode,explicacio:$('#ex').value.trim(),dictat:$('#dc').value.trim(),dictatLang:$('#dl').value,
   preguntes:$('#pq').value.split('\n').map(l=>{const i=l.lastIndexOf('=');return i<0?null:{q:l.slice(0,i).trim(),a:l.slice(i+1).trim()}}).filter(x=>x&&x.q&&x.a).map(x=>({...x,...((S.sessio.preguntes||[]).find(o=>o.q===x.q&&o.a===x.a)||{})})),
   vocab:$('#vo').value.split('\n').map(l=>l.split('=')).filter(x=>x.length>1&&x[0].trim()&&x[1].trim()).map(([en,ca])=>{en=en.trim();const old=(S.sessio.vocab||[]).find(w=>w.en===en);return{en,ca:ca.trim(),em:old?.em||''}})}};
- $('#sv').onclick=()=>{collect();if(!S.sessio.skills.length&&mode!=='escriptura'){$('#svok').textContent='Triau almenys un tema.';return}save();$('#svok').textContent='Desada. L\'infant ja la té a la seva zona.'};
- $('#ap').onclick=()=>{S.sessio={...S.sessio,skills:r.skills,mode:r.mode};save();pSessio(el);$('#svok').textContent='Recomanació aplicada.'};
+ $('#sv').onclick=()=>{collect();if(!S.sessio.skills.length&&mode!=='escriptura'){$('#svok').textContent='Triau almenys un tema.';return}S.sessio.nova=Date.now();save();$('#svok').textContent='Desada. L\'infant ja la té a la seva zona.'};
+ $('#ap').onclick=()=>{S.sessio={...S.sessio,skills:r.skills,mode:r.mode,nova:Date.now()};save();pSessio(el);$('#svok').textContent='Recomanació aplicada.'};
  $('#ai').onclick=async()=>{const st=$('#aist'),files=[...$('#fi').files],ins=$('#ins').value.trim();
   if(!files.length&&!ins){st.innerHTML='<div class="fb warn">Afegiu alguna foto o escriviu què ha d\'estudiar.</div>';return}
   // es desa el que hi ha marcat al formulari (encara que no s'hagi premut «Desar») i la IA ho respecta
@@ -360,7 +360,7 @@ Si hi ha un examen proper, prioritza el mode "combinada" (acaba amb comprovació
    // la sessió nova substitueix del tot l'anterior: res del que hi havia abans es conserva
    S.sessio={...S.sessio,skills,minuts:+j.minuts||S.sessio.minuts,mode:MODES[j.mode]?j.mode:S.sessio.mode,explicacio:j.explicacio_infant||'',dictat:j.dictat||'',dictatLang:j.dictat_idioma==='en'?'en':'ca',
     preguntes:Array.isArray(j.preguntes)?j.preguntes.filter(x=>x.q&&x.a).map(x=>({q:String(x.q),a:String(x.a),h:x.h||'',ex:x.ex||''})):[],
-    vocab:Array.isArray(j.vocabulari)?j.vocabulari.filter(w=>w.en&&w.ca).map(w=>({en:String(w.en).trim(),ca:String(w.ca).trim(),em:w.emoji||''})):[],resum:(j.resum_pares||'')+(j.fora_abast?' '+j.fora_abast:'')};
+    vocab:Array.isArray(j.vocabulari)?j.vocabulari.filter(w=>w.en&&w.ca).map(w=>({en:String(w.en).trim(),ca:String(w.ca).trim(),em:w.emoji||''})):[],resum:(j.resum_pares||'')+(j.fora_abast?' '+j.fora_abast:''),nova:Date.now()};
    save();pSessio(el);if(!skills.length){$('#svok').textContent='La IA no ha trobat cap tema de l\'app que hi encaixi: marcau-ne algun a mà i premeu «Desar la sessió».';return}$('#svok').textContent=marked.length?`Sessió preparada amb IA i desada. S'han mantingut els ${marked.length} temes que havíeu marcat.`:'Sessió preparada amb IA i desada. Revisau-la si voleu.';
   }catch(e){st.innerHTML=`<div class="fb ko">No s'ha pogut preparar: ${esc(e.message)}</div>`;$('#ai').disabled=false}};
 }
