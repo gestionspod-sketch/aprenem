@@ -19,6 +19,8 @@ function unitLv(ks){const ls=ks.map(level);if(ls.every(l=>l>=2))return 3;if(ls.e
 const dayKey=d=>{const x=new Date(d);return x.getFullYear()+'-'+(x.getMonth()+1)+'-'+x.getDate()};
 function streak(){const days=new Set(S.log.map(l=>dayKey(l.data)));let n=0;const d=new Date();if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}return n}
 const todayMin=()=>Math.round(S.log.filter(l=>dayKey(l.data)===dayKey(Date.now())).reduce((a,b)=>a+b.min,0));
+// A l'inici: l'últim tema fet; si els pares han preparat o netejat la sessió després, cap (surt «La missió d'avui»)
+function homeTopic(){const lt=lastTopic(),n=+S.sessio.nova||0;return lt&&S.prog[lt].last>n?lt:null}
 function lastTopic(m){let best=null,t=0;for(const[k,p]of Object.entries(S.prog))if(SK[k]&&(!m||matOf(k)===m)&&forCurs(SK[k].curs)&&p.last>t){t=p.last;best=k}return best}
 // Unitat on és l'infant: la del darrer tema practicat (si encara no la comprèn tota) o la primera que no comprèn
 function curUnit(m,U){if(!U.length)return 0;const lt=lastTopic(m),ui=lt?U.findIndex(u=>u[1].includes(lt)):-1;
@@ -82,7 +84,7 @@ function owlTip(){let best=null;for(const[k,p]of Object.entries(S.prog))if(SK[k]
 
 /* ---------- inici ---------- */
 function home(){endSession();PARENT_OK=false;nav('inici');
- const nm=S.perfil.nom?esc(S.perfil.nom):'',s=S.sessio,goal=+s.minuts||30,done=todayMin(),st=streak(),lt=lastTopic();
+ const nm=S.perfil.nom?esc(S.perfil.nom):'',s=S.sessio,goal=+s.minuts||30,done=todayMin(),st=streak(),lt=homeTopic();
  app(`<div class="home5"><div class="h5-main">
   <div class="h5-head"><div class="h5-hi"><p>${dateStr()} · ${ORD[S.perfil.curs]} de Primària</p><h1>${greet()}${nm?', '+nm:''}!</h1></div>
    <span class="h5-logo" aria-hidden="true">${OWLM(42)}</span>
