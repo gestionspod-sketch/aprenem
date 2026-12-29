@@ -47,14 +47,50 @@ const app=(h,focus=false)=>{const t=$('#timer');if(t)document.body.appendChild(t
 function plain(h){return String(h).replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,' $1 sobre $2 ').replace(/<br>/g,'. ').replace(/<[^>]+>/g,'').replace(/×/g,' per ').replace(/−/g,' menys ').replace(/ : /g,' entre ').replace(/\s+/g,' ').trim()}
 function say(t,rate=.9,lang='ca-ES'){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang=lang;u.rate=rate;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang.replace('_','-')===lang)||vs.find(v=>v.lang.slice(0,2)===lang.slice(0,2));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 try{speechSynthesis.getVoices()}catch(e){}
-const SRc=()=>window.SpeechRecognition||window.webkitSpeechRecognition;
-const micBtn=id=>SRc()?`<button class="sec" type="button" onclick="dictate('${id}',this)">Dictar</button>`:'';
-function dictate(id,btn){const SR=SRc();if(!SR)return;const r=new SR();r.lang='ca-ES';r.interimResults=false;btn.textContent='Escoltant...';
+// Versió publicada a Claude: el navegador no hi deixa fer servir el micròfon ni connectar amb Google.
+// Claude hi ofereix el seu propi dictat i la seva pròpia IA (capacitats «dictation» i «sample»).
+// El dictat de Claude no existeix a Safari ni a l'app de Claude de l'iPhone: allà serveix el micròfon del teclat.
+let CLAUDE_IA=null,CLAUDE_DICT=null,DICT_ID=null,DICT_LANG='ca';
+if(window.APRENEM_WEB&&window.claude&&claude.use){
+ claude.use('sample').then(s=>{CLAUDE_IA=s||null}).catch(()=>{});
+ claude.use('dictation').then(d=>{if(!d)return;CLAUDE_DICT=d;
+  d.onFinal(({text})=>{const ta=DICT_ID&&document.getElementById(DICT_ID);if(ta&&text)ta.value=(ta.value.trim()?ta.value+text:text.trim())});
+  d.onState(({state})=>document.querySelectorAll('.dict-b').forEach(b=>b.textContent=state==='idle'?'Dictar':'Escoltant... (toca per aturar)'))}).catch(()=>{})}
+const iaOn=()=>!!(CLAUDE_IA||(!window.APRENEM_WEB&&S.cfg.key));
+const SRc=()=>window.APRENEM_WEB?null:(window.SpeechRecognition||window.webkitSpeechRecognition);
+const micBtn=id=>(CLAUDE_DICT||SRc())?`<button class="sec dict-b" type="button" onclick="dictate('${id}',this)">Dictar</button>`:'';
+function dictate(id,btn){
+ if(CLAUDE_DICT){const d=CLAUDE_DICT;if(d.active()){d.stop().catch(()=>{});return}DICT_ID=id;
+  d.start(DICT_LANG?{language:DICT_LANG}:undefined).catch(e=>{if(e&&e.code==='unavailable'&&DICT_LANG){DICT_LANG='';btn.textContent='Torna-ho a tocar'}
+   else if(e&&e.code==='not_granted')btn.textContent='Micròfon no permès'});return}
+ const SR=SRc();if(!SR)return;const r=new SR();r.lang='ca-ES';r.interimResults=false;btn.textContent='Escoltant...';
  r.onresult=e=>{const t=e.results[0][0].transcript,ta=document.getElementById(id);ta.value=(ta.value?ta.value+' ':'')+t};
  r.onend=r.onerror=()=>btn.textContent='Dictar';r.start()}
 
 /* ===================== IA (Google AI Studio / Gemini, pla gratuït) ===================== */
-async function gemini(contents,{json=false,system=''}={}){
+// IA de Claude (només a la versió publicada a Claude). Rep el mateix format que gemini() i torna el text.
+// Gasta l'ús del compte de Claude de qui la fa servir; la primera vegada Claude demana permís.
+async function claudeIA(contents,{json=false,system=''}={}){
+ const imgs=[],turns=[];
+ for(const c of contents){const txt=[];
+  for(const p of c.parts||[]){if(p.text)txt.push(p.text);
+   else if(p.inline_data){const m=p.inline_data.mime_type||'';
+    if(!m.startsWith('image/'))throw new Error('A la versió de Claude la IA només pot llegir fotos (JPG o PNG), no PDF. Feu una foto de la pàgina.');
+    const b=atob(p.inline_data.data),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);imgs.push(new Blob([u],{type:m}))}}
+  if(txt.length||c.role!=='model')turns.push({role:c.role==='model'?'assistant':'user',content:txt.join('\n\n')||'(mira les imatges)'})}
+ if(system)turns.unshift({role:'user',content:'Instruccions:\n'+system});
+ if(json)turns[turns.length-1].content+='\n\nRespon NOMÉS amb l\'objecte JSON, sense cap altre text.';
+ try{const r=await CLAUDE_IA(turns,{cache:false,...(imgs.length?{images:imgs}:{})});return r.text}
+ catch(e){const c=e&&e.code;
+  throw new Error(c==='not_granted'?'No heu donat permís a l\'app per fer servir Claude. Torneu a obrir l\'enllaç i pitjau «Permetre».'
+   :c==='rate_limited'?'S\'ha arribat al límit d\'ús de Claude. Torneu-ho a provar més tard.'
+   :c==='image_rejected'||c==='images_unavailable'?'Claude no ha pogut llegir la foto. Provau amb una altra foto (JPG o PNG).'
+   :c==='session_expired'?'Cal tornar a entrar al compte de Claude.'
+   :c==='sampling_disabled'?'La IA de Claude no està disponible per a aquest compte.'
+   :'No s\'ha pogut connectar amb la IA de Claude. Torneu-ho a provar.')}}
+async function gemini(contents,opts={}){
+ if(CLAUDE_IA)return claudeIA(contents,opts);
+ const {json=false,system=''}=opts;
  if(!S.cfg.key)throw new Error('La IA no està activada. Els pares la poden activar a Zona famílies → Configuració.');
  const body={contents,generationConfig:{temperature:.4}};
  if(json)body.generationConfig.responseMimeType='application/json';

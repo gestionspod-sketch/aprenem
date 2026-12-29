@@ -158,7 +158,7 @@ function mProf(el,done){const ks=CUR.skills;let i=0;
  theory();
 }
 function chatUI(el){
- if(!S.cfg.key){el.innerHTML='<p class="muted" style="font-size:15px">Si els teus pares activen la IA, podràs fer preguntes al Mestre Òliba.</p>';return}
+ if(!iaOn()){el.innerHTML='<p class="muted" style="font-size:15px">Si els teus pares activen la IA, podràs fer preguntes al Mestre Òliba.</p>';return}
  const hist=[];el.innerHTML=`<div class="card"><h3 style="margin-top:0">Tens algun dubte? Pregunta al Mestre Òliba</h3><div class="chat" id="cl"></div><div class="row" style="align-items:center"><input id="cq" placeholder="Escriu la teva pregunta..." style="flex:1;min-width:180px">${micBtn('cq')}<button id="cs">Envia</button></div></div>`;
  const add=(r,t)=>{const d=document.createElement('div');d.className='msg '+(r==='user'?'u':'m');d.textContent=t;$('#cl').appendChild(d);$('#cl').scrollTop=1e9;return d};
  const send=async()=>{const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';add('user',q);hist.push({role:'user',parts:[{text:q}]});const w=add('model','...');
@@ -185,7 +185,7 @@ function justify(el,k,p,next){
  $('#js').onclick=async()=>{const t=$('#jt').value.trim();
   if(t.length<15){$('#jf').innerHTML='<div class="fb warn">Explica-ho una mica més: què has fet primer? I després?</div>';return}
   const rec={data:new Date().toISOString(),k,text:t};S.just.push(rec);save();$('#js').disabled=true;
-  if(S.cfg.key){$('#jf').innerHTML='<div class="fb info">El Mestre Òliba ho està llegint...</div>';
+  if(iaOn()){$('#jf').innerHTML='<div class="fb info">El Mestre Òliba ho està llegint...</div>';
    try{const j=parseJSON(await gemini([{role:'user',parts:[{text:`Un infant de ${ORD[S.perfil.curs]} de Primària ha resolt correctament aquest exercici: "${plain(p.text)}" (solució: ${p.fields.map(ansStr).join(', ')}). Explica com ho ha fet: "${t}". Valora si l'explicació mostra que entén el procediment. Respon NOMÉS amb JSON: {"enten": true o false, "comentari": "1-2 frases en català, amables, adreçades a l'infant; si falta algun pas, fes-li una pregunta"}`}]}],{json:true}));
     rec.ia=j.enten?'entén el procediment':'explicació incompleta';save();$('#jf').innerHTML=`<div class="fb ${j.enten?'ok':'warn'}">${esc(j.comentari)}</div>`}
    catch(e){$('#jf').innerHTML='<div class="fb ok">Gràcies! Els teus pares podran llegir la teva explicació.</div>'}}
@@ -226,7 +226,7 @@ function mWrite(el,done){setBar(null,[],"");const en=S.sessio.dictatLang==='en',
   $('#w').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>say(fr[+b.dataset.f],.7,en?'en-GB':'ca-ES'));$('#cr').onclick=correct};
  $('#td').onclick=()=>{tipus='dictat';show()};$('#tc').onclick=()=>{tipus='copia';show()};show();
  async function correct(){const f=$('#ph').files[0],res=$('#res');
-  if(!S.cfg.key){res.innerHTML=`<div class="card"><h3 style="margin-top:0">Corregeix-ho tu mateix</h3><p>Compara el que has escrit amb el text correcte:</p><div class="card" style="font-size:20px">${esc(txt)}</div><p>Revisa: majúscules accents punts i comes paraules oblidades</p><p class="muted">Amb la IA activada, l'app corregirà la foto automàticament.</p><button id="fi2">He acabat</button></div>`;$('#fi2').onclick=done;return}
+  if(!iaOn()){res.innerHTML=`<div class="card"><h3 style="margin-top:0">Corregeix-ho tu mateix</h3><p>Compara el que has escrit amb el text correcte:</p><div class="card" style="font-size:20px">${esc(txt)}</div><p>Revisa: majúscules accents punts i comes paraules oblidades</p><p class="muted">Amb la IA activada, l'app corregirà la foto automàticament.</p><button id="fi2">He acabat</button></div>`;$('#fi2').onclick=done;return}
   if(!f){res.innerHTML='<div class="fb warn">Primer fes o tria una foto del quadern.</div>';return}
   res.innerHTML='<div class="fb info">El Mestre Òliba està llegint el teu quadern...</div>';
   try{const part=await fileToPart(f);
@@ -273,10 +273,10 @@ function deuWire(el){const all=el.querySelector('#deuAll');if(all)all.onclick=()
 function pDeures(el){const H=S.deures=S.deures||[];
  el.innerHTML=`<div class="card"><h3 style="margin-top:0">Corregir deures amb foto</h3>
  <p class="muted" style="margin-top:0">Feu una foto dels exercicis que ha fet (llibre, fitxa o quadern). L'app diu quins estan bé, quins cal revisar, la solució i com es fa, perquè ho pugueu repassar junts abans de corregir-ho a classe.</p>
- ${S.cfg.key?'':'<div class="fb warn">Per corregir amb foto cal la clau gratuïta de Google AI Studio (pestanya <b>Configuració</b>).</div>'}
+ ${iaOn()?'':'<div class="fb warn">Per corregir amb foto cal la clau gratuïta de Google AI Studio (pestanya <b>Configuració</b>).</div>'}
  <label>Fotos dels exercicis (una o més)</label><input type="file" id="dfi" accept="image/*,application/pdf" multiple>
  <label>Alguna indicació? (opcional)</label><textarea id="dins" rows="2" placeholder="Ex.: Mates, pàgina 45, exercicis 3 a 6. Només els que estan encerclats."></textarea>
- <div class="row" style="margin-top:10px"><button id="dgo" ${S.cfg.key?'':'disabled'}>Corregeix</button>${micBtn('dins')}</div><div id="dst"></div></div>
+ <div class="row" style="margin-top:10px"><button id="dgo" ${iaOn()?'':'disabled'}>Corregeix</button>${micBtn('dins')}</div><div id="dst"></div></div>
  <div id="dres"></div>
  ${H.length?`<div class="card"><h3 style="margin-top:0">Correccions anteriors</h3>${H.map((h,i)=>`<button class="sec" data-dh="${i}" style="margin:0 8px 8px 0">${esc(h.titol||'Correcció')} · ${new Date(h.data).toLocaleDateString('ca-ES',{day:'numeric',month:'short'})}</button>`).join('')}</div>`:''}`;
  const show=j=>{const r=el.querySelector('#dres');r.innerHTML=deuView(j);deuWire(r);r.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -313,11 +313,11 @@ function recom(){const L=Object.keys(SK).map(k=>({k,l:level(k),e:Object.values(S
 
 function pSessio(el){const s=S.sessio,r=recom();let mode=s.mode;
  el.innerHTML=`<div class="card"><h3 style="margin-top:0">Preparar la sessió amb IA</h3>
- ${S.cfg.key?'':'<div class="fb warn" style="margin-top:0">Per preparar sessions a partir de fotos cal una clau gratuïta de Google AI Studio (pestanya <b>Configuració</b>). Mentrestant, podeu preparar la sessió manualment aquí davall.</div>'}
+ ${iaOn()?'':'<div class="fb warn" style="margin-top:0">Per preparar sessions a partir de fotos cal una clau gratuïta de Google AI Studio (pestanya <b>Configuració</b>). Mentrestant, podeu preparar la sessió manualment aquí davall.</div>'}
  <label>Fotos o documents del llibre o de les fitxes</label><input type="file" id="fi" accept="image/*,application/pdf" multiple>
  <label>Què ha d'estudiar? (podeu escriure o dictar)</label><textarea id="ins" rows="3" placeholder="Ex.: Demà té un examen de fraccions. Té 30 minuts per estudiar. Prepara activitats perquè ho entengui i comprova si està preparat."></textarea>
  <p class="muted" style="margin:8px 0 0">La sessió nova substitueix l'anterior. Si heu marcat temes a mà aquí davall, la IA els respecta.</p>
- <div class="row" style="margin-top:10px"><button id="ai" ${S.cfg.key?'':'disabled'}>Preparar amb IA</button>${micBtn('ins')}<button class="sec" id="nou">Neteja i comença de nou</button></div><div id="aist"></div></div>
+ <div class="row" style="margin-top:10px"><button id="ai" ${iaOn()?'':'disabled'}>Preparar amb IA</button>${micBtn('ins')}<button class="sec" id="nou">Neteja i comença de nou</button></div><div id="aist"></div></div>
  <div class="card"><h3 style="margin-top:0">Sessió d'avui</h3>${s.resum?`<div class="fb info" style="margin-top:0">${esc(s.resum)}</div>`:''}
  <label>Temes</label>${Object.entries(SUBJ).map(([m,sb])=>`<div class="subjh"><span class="tile" style="--c:var(--s-${m});width:36px;height:36px;font-size:18px">${sb.ic}</span>${sb.nom}</div>`+skillsOf(m).map((k,i,a)=>{const v=SK[k];return(v.bloc&&v.bloc!==SK[a[i-1]]?.bloc?`<div class="bloch">${v.bloc}</div>`:'')+`<label class="chk"><input type="checkbox" value="${k}" ${s.skills.includes(k)?'checked':''}><span>${v.ic}</span> ${v.nom} ${badge(k)}</label>`}).join('')).join('')}
  <label>Preguntes de ciències del llibre (opcional, una per línia: <i>pregunta = resposta</i>). Es fan servir al tema «Preguntes del llibre».</label><textarea id="pq" rows="3" placeholder="Quin òrgan bombeja la sang? = cor">${esc((s.preguntes||[]).map(x=>`${x.q} = ${x.a}`).join('\n'))}</textarea>
@@ -386,7 +386,7 @@ function pCfg(el){const c=S.cfg,p=S.perfil;
  <div class="row" style="margin-top:14px;align-items:center"><button id="sv0">Desar</button><span id="st0" class="muted"></span></div></div>
  <div class="card"><h3 style="margin-top:0"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> PIN de la zona de famílies</h3><p class="muted" style="margin-top:0">Serveix perquè els infants no puguin entrar aquí.</p><button class="sec" id="cpin">Canviar el PIN</button></div>
  <div class="card"><h3 style="margin-top:0">Intel·ligència artificial <span class="badge bn">opcional</span></h3>
- ${window.APRENEM_WEB?'<div class="fb ko" style="margin-top:0">Esteu fent servir la versió publicada a Claude (la del mòbil). Aquesta versió no pot connectar amb Google, i per tant la IA no hi funciona. Per fer servir la IA, obriu l\'arxiu <b>aprenem-beta.html</b> des de l\'ordinador.</div>':''}
+ ${window.APRENEM_WEB?'<div class="fb ko" style="margin-top:0">Esteu fent servir la versió publicada a Claude. Aquí <b>no cal la clau de Google</b>: la IA la fa Claude, amb el vostre compte de Claude (la primera vegada demana permís). Només llegeix fotos, no PDF. <b>Micròfon:</b> a l\'iPhone, feu servir el micròfon del teclat (la tecla 🎤 en escriure).</div>':''}
  <p><b>No cal configurar res per fer servir l'app.</b> Les explicacions, l'aventura, els exercicis, la comprovació i el seguiment funcionen sense IA.</p>
  <p>La IA és un extra que fa quatre coses:</p>
  <ul class="steps-ai"><li>Llegir les fotos del llibre i preparar la sessió tota sola.</li><li>Respondre els dubtes de l'infant (xat amb el Mestre Òliba).</li><li>🗣️ Valorar si l'infant explica bé com ha resolt un exercici.</li><li>Corregir la foto del quadern (dictats i còpies).</li></ul>
@@ -401,8 +401,8 @@ function pCfg(el){const c=S.cfg,p=S.perfil;
  $('#sv0').onclick=()=>{keep();$('#st0').textContent='Desat.'};
  $('#cpin').onclick=()=>{S.pin='';save();askPin()};
  $('#sv').onclick=()=>{keep();msg('ok',S.cfg.key?'Clau desada. Ara pitjau «Provar la connexió».':'Desat. No hi ha cap clau: l\'app funcionarà sense IA.')};
- $('#ts').onclick=async()=>{keep();if(!S.cfg.key)return msg('warn','Primer enganxau la clau al quadre «Clau de Google» i pitjau «Desar». Si no en teniu, seguiu els 5 passos de dalt.');
+ $('#ts').onclick=async()=>{keep();if(!S.cfg.key&&!CLAUDE_IA)return msg('warn','Primer enganxau la clau al quadre «Clau de Google» i pitjau «Desar». Si no en teniu, seguiu els 5 passos de dalt.');
   msg('info','Provant la connexió amb Google...');
   try{await gemini([{role:'user',parts:[{text:'Respon només amb la paraula: correcte'}]}]);msg('ok','Connexió correcta. La IA ja està activada.')}
-  catch(e){msg('ko',window.APRENEM_WEB?'En aquesta versió publicada la IA no pot funcionar. Feu-la servir des de l\'arxiu de l\'ordinador.':/API key not valid|API_KEY_INVALID/i.test(e.message)?'La clau no és vàlida. Comprovau que l\'heu copiada sencera, sense espais.':/fetch/i.test(e.message)?'No s\'ha pogut connectar. Comprovau la connexió a internet.':'No ha funcionat: '+esc(e.message))}}}
+  catch(e){msg('ko',window.APRENEM_WEB?(CLAUDE_IA?esc(e.message):'En aquest aparell la IA de Claude no està disponible. Feu servir l\'enllaç de GitHub amb la clau de Google.'):/API key not valid|API_KEY_INVALID/i.test(e.message)?'La clau no és vàlida. Comprovau que l\'heu copiada sencera, sense espais.':/fetch/i.test(e.message)?'No s\'ha pogut connectar. Comprovau la connexió a internet.':'No ha funcionat: '+esc(e.message))}}}
 
